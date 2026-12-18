@@ -97,6 +97,31 @@ export function createPartMaterial(source: MeshStandardMaterial): MeshPhysicalMa
   return material
 }
 
+/** Valores a los que tiende el material; `stepPartMaterial` los alcanza con suavidad. */
+interface PartGoal {
+  readonly color: Color
+  readonly sheenColor: Color
+  roughness: number
+  metalness: number
+  sheen: number
+  clearcoat: number
+}
+
+function goalOf(material: MeshPhysicalMaterial): PartGoal {
+  return (material.userData.goal ??= {
+    color: material.color.clone(),
+    sheenColor: material.sheenColor.clone(),
+    roughness: material.roughness,
+    metalness: material.metalness,
+    sheen: material.sheen,
+    clearcoat: material.clearcoat,
+  }) as PartGoal
+}
+
+/**
+ * Fija el estado objetivo de una pieza. El color y el acabado se alcanzan en
+ * `stepPartMaterial`; el relieve y el resaltado cambian al instante.
+ */
 export function applyPartState(
   material: MeshPhysicalMaterial,
   preset: MaterialPreset,
@@ -104,12 +129,13 @@ export function applyPartState(
   hovered: boolean,
   reliefs: ReadonlyMap<string, Texture>,
 ): void {
-  material.color.set(hex)
-  material.roughness = preset.roughness
-  material.metalness = preset.metalness
-  material.sheen = preset.sheen ?? 0
-  material.sheenColor.set(hex).lerp(HOVER_LIGHT, 0.35)
-  material.clearcoat = preset.clearcoat ?? 0
+  const goal = goalOf(material)
+  goal.color.set(hex)
+  goal.sheenColor.set(hex).lerp(HOVER_LIGHT, 0.35)
+  goal.roughness = preset.roughness
+  goal.metalness = preset.metalness
+  goal.sheen = preset.sheen ?? 0
+  goal.clearcoat = preset.clearcoat ?? 0
   material.emissive.copy(HOVER_LIGHT)
   material.emissiveIntensity = hovered ? 0.07 : 0
 
@@ -118,4 +144,38 @@ export function applyPartState(
   uniforms.reliefMap.value = map || FLAT_NORMAL
   uniforms.reliefScale.value = map && preset.relief ? 1 / preset.relief.tile : 1
   uniforms.reliefStrength.value = map && preset.relief ? preset.relief.strength : 0
+}
+
+const EPSILON = 1e-3
+
+/**
+ * Acerca el material a su objetivo una fracción `k` (1 = de golpe).
+ * Devuelve true mientras quede camino por recorrer.
+ */
+export function stepPartMaterial(material: MeshPhysicalMaterial, k: number): boolean {
+  const goal = goalOf(material)
+  material.color.lerp(goal.color, k)
+  material.sheenColor.lerp(goal.sheenColor, k)
+  const scalar = (key: 'roughness' | 'metalness' | 'sheen' | 'clearcoat') => {
+    const next = material[key] + (goal[key] - material[key]) * k
+    // Sheen y clearcoat activan variantes del shader: se cierran a 0 exacto.
+    material[key] = Math.abs(goal[key] - next) < EPSILON ? goal[key] : next
+  }
+  scalar('roughness')
+  scalar('metalness')
+  scalar('sheen')
+  scalar('clearcoat')
+  const c = material.color
+  const offColor = Math.abs(c.r - goal.color.r) + Math.abs(c.g - goal.color.g) + Math.abs(c.b - goal.color.b)
+  if (offColor < EPSILON) {
+    c.copy(goal.color)
+    material.sheenColor.copy(goal.sheenColor)
+  }
+  return (
+    offColor >= EPSILON ||
+    material.roughness !== goal.roughness ||
+    material.metalness !== goal.metalness ||
+    material.sheen !== goal.sheen ||
+    material.clearcoat !== goal.clearcoat
+  )
 }
