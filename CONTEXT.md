@@ -27,6 +27,7 @@ Configurador 3D de producto, neutral respecto a marca y categoría. La primera d
 products/<id>/definition.ts  →  domain/product (tipos)        datos declarativos del producto
 domain/configuration          →  esquema zod versionado, defaults, normalización de datos externos
 store/configurator            →  Zustand: configuración, selección, historial (deshacer/rehacer)
+store/view                    →  Zustand: órdenes de cámara, encuadre automático, comparación y referencia
 scene/ (Fase 3)               →  Canvas R3F; cada pieza se suscribe solo a su estado (usePartState)
 features/ (Fases 2–7)         →  panel, editor contextual, resumen, comparar, compartir, exportar, cotizar
 services/ (Fases 6–7)         →  StorageAdapter (IndexedDB → Supabase), QuoteService (demo → backend)
@@ -95,6 +96,9 @@ Ninguna en esta fase. Supabase y el servicio de cotización se documentarán aqu
 | Relieve de material triplanar en el shader (`onBeforeCompile`) | Las UV del modelo son un atlas con islas de escala desigual; la proyección en coordenadas de mundo da una escala real y uniforme, y un solo programa sirve a todas las piezas | Fase 4 |
 | Relieves generados con un script propio | Sin licencias de terceros y ligeros (~0,7 MB en total) | Decisión del usuario, Fase 4 |
 | Accesorio = mallas que se ocultan + piezas propias editables | Sin cambiar el esquema: la configuración ya guardaba accesorios como booleanos; una pieza de accesorio oculto no se puede seleccionar | Fase 4 |
+| Store de vista aparte (`store/view`) | Cámara, comparación y encuadre no son configuración: no entran en el historial ni en el enlace compartido | Fase 5 |
+| Comparación en el mismo visor | Sin duplicar escena ni coste de render; decisión del usuario | Fase 5 |
+| Transiciones de material por fotograma hacia un objetivo | Sin librería de animación en el visor; se detiene sola (`frameloop="demand"`) | Fase 5 |
 
 ## Requisitos no funcionales
 Ver `PROJECT_BRIEF.md`. Objetivo de peso del GLB < 3 MB; WebGL 2; `prefers-reduced-motion` respetado.

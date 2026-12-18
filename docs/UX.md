@@ -79,3 +79,11 @@ Móvil y tablet (<1024 px)
   - *Cabos con herretes* (activo por defecto): extremos sueltos del cordón con punta de metal o acetato. Los cabos toman el color del cordón; los herretes son una pieza propia.
   - *Placa del talón* (inactivo por defecto): placa conformada al talón con el monograma O en relieve; metal, cuero o acetato.
 - Al activar un accesorio se selecciona su pieza para editarla enseguida. Al desactivarlo, su pieza desaparece de la lista y, si estaba seleccionada, el editor se cierra. Ambas acciones se pueden deshacer.
+
+## 8. Experiencia avanzada (Fase 5)
+
+- **Vistas:** barra inferior del visor con 3/4, Exterior, Interior, Frente, Trasera y Arriba. La cámara vuela en 0,8 s rodeando la zapatilla (interpolación esférica, nunca la atraviesa). Cualquier gesto interrumpe el vuelo. Las vistas se declaran en la definición del producto.
+- **Encuadre de pieza:** al elegir una pieza, la cámara se orienta hacia donde mira la pieza y se acerca según su tamaño y el del lienzo. Las piezas interiores (forro, plantilla) se miran desde arriba. Se desactiva con el interruptor «Encuadrar pieza» (se recuerda entre visitas).
+- **Comparar:** mientras se mantiene pulsado «Comparar» (ratón, toque o Espacio/Intro), el visor muestra el diseño original y un aviso discontinuo en cobalto lo indica. El botón de chincheta fija la combinación actual como referencia; desde entonces se compara con ella. En móvil, Comparar va arriba, junto al interruptor de encuadre.
+- **Transiciones:** el color y el acabado cambian con una transición de ~0,3 s, también al comparar. Con movimiento reducido, cámara y materiales cambian al instante.
+- El texto de ayuda sin pieza elegida sube a la esquina superior izquierda del visor para dejar sitio a la barra.
