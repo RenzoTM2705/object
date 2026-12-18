@@ -1,9 +1,11 @@
 import { useEffect } from 'react'
-import { useLocaleStore, useMessages } from '@/i18n/locale'
-import { LocaleSwitch } from './LocaleSwitch'
+import { useLocaleStore } from '@/i18n/locale'
+import { MobileDrawer } from '@/features/configurator/MobileDrawer'
+import { PartPanel } from '@/features/configurator/PartPanel'
+import { Stage } from '@/features/configurator/Stage'
+import { TopBar } from '@/features/configurator/TopBar'
 
 export function App() {
-  const t = useMessages()
   const locale = useLocaleStore((s) => s.locale)
 
   useEffect(() => {
@@ -11,17 +13,15 @@ export function App() {
   }, [locale])
 
   return (
-    <div className="flex h-full flex-col">
-      <header className="flex items-center justify-between border-b border-linea px-6 py-4">
-        <div className="flex items-baseline gap-3">
-          <span className="font-serif text-xl tracking-tight">OBJECT</span>
-          <span className="text-xs text-tinta-suave">{t.app.tagline}</span>
-        </div>
-        <LocaleSwitch />
-      </header>
-      <main className="grid flex-1 place-items-center px-6">
-        <p className="max-w-md text-center text-sm text-tinta-suave">{t.app.phaseNotice}</p>
-      </main>
+    <div className="flex h-dvh flex-col">
+      <TopBar />
+      <div className="grid min-h-0 flex-1 grid-cols-1 grid-rows-[1fr] lg:grid-cols-[18rem_1fr]">
+        <PartPanel />
+        <main className="flex min-h-0 min-w-0 flex-col">
+          <Stage />
+          <MobileDrawer />
+        </main>
+      </div>
     </div>
   )
 }
