@@ -46,6 +46,23 @@ test('edita material y color de una pieza y deshace el cambio', async ({ page })
   await expect(panel.getByText('Ante, grafito')).toBeVisible()
 })
 
+test('activa un accesorio y edita su pieza', async ({ page }) => {
+  await page.goto('/')
+  const isMobile = (page.viewportSize()?.width ?? 1280) < 1024
+  if (isMobile) await page.getByRole('button', { name: 'Accesorios', exact: true }).click()
+  const plate = page.getByRole('switch', { name: 'Placa del talón' })
+  await expect(plate).not.toBeChecked()
+  await page.getByText('Monograma O en la parte trasera').filter({ visible: true }).click()
+  // Al activarlo se abre su pieza en el editor.
+  await expect(editor(page).getByRole('heading', { name: 'Placa del talón' })).toBeVisible()
+  await editor(page).getByText('Metal pulido', { exact: true }).click()
+  await expect(editor(page).getByText('Metal pulido, plata')).toBeVisible()
+
+  await page.getByRole('button', { name: 'Deshacer' }).click()
+  await page.getByRole('button', { name: 'Deshacer' }).click()
+  await expect(editor(page)).toHaveCount(0)
+})
+
 test('carga la zapatilla en 3D', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('canvas')).toBeVisible()

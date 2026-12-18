@@ -1,6 +1,8 @@
 import type { PartDefinition } from '@/domain/product/types'
 import { useLocalized, useMessages } from '@/i18n/locale'
+import { isPartAvailable } from '@/domain/configuration/configuration'
 import { configuratorStore, useConfigurator, usePartState } from '@/store/configurator'
+import { AccessoryList } from './AccessoryList'
 
 function PartRow({ part }: { part: PartDefinition }) {
   const L = useLocalized()
@@ -42,6 +44,7 @@ export function PartPanel() {
   const t = useMessages()
   const L = useLocalized()
   const product = useConfigurator((s) => s.product)
+  const configuration = useConfigurator((s) => s.configuration)
 
   return (
     <nav
@@ -55,7 +58,7 @@ export function PartPanel() {
           </h2>
           <ul>
             {product.parts
-              .filter((p) => p.groupId === group.id)
+              .filter((p) => p.groupId === group.id && isPartAvailable(product, configuration, p.id))
               .map((part) => (
                 <li key={part.id}>
                   <PartRow part={part} />
@@ -64,6 +67,14 @@ export function PartPanel() {
           </ul>
         </section>
       ))}
+      {product.accessories.length > 0 && (
+        <section aria-labelledby="grupo-accesorios">
+          <h2 id="grupo-accesorios" className="mb-1 text-etiqueta text-tinta-tenue">
+            {t.panel.accessories}
+          </h2>
+          <AccessoryList />
+        </section>
+      )}
     </nav>
   )
 }

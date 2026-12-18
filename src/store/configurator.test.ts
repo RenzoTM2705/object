@@ -64,4 +64,25 @@ describe('configurador', () => {
     }
     expect(store.getState().past).toHaveLength(HISTORY_LIMIT)
   })
+
+  it('un accesorio desactivado no deja su pieza seleccionada', () => {
+    const s = store.getState
+    expect(s().configuration.accessories.placa).toBe(false)
+    s().selectPart('placa')
+    expect(s().selectedPartId).toBeNull()
+
+    s().toggleAccessory('placa')
+    s().selectPart('placa')
+    expect(s().selectedPartId).toBe('placa')
+
+    s().toggleAccessory('placa')
+    expect(s().selectedPartId).toBeNull()
+    s().undo()
+    expect(s().configuration.accessories.placa).toBe(true)
+  })
+
+  it('ignora accesorios desconocidos', () => {
+    store.getState().toggleAccessory('alas')
+    expect(store.getState().past).toHaveLength(0)
+  })
 })

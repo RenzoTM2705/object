@@ -71,3 +71,11 @@ Móvil y tablet (<1024 px)
 - La línea de cota sigue a la pieza al girar: apunta al punto de su superficie más orientado a la cámara y más cercano a su centro.
 - La cámara se ajusta al aspecto del lienzo, de modo que en móvil vertical se aleja para que la zapatilla quepa.
 - **Mientras carga o si falla WebGL** se muestra `public/provisional/zapatilla.webp` en gris, con el progreso o con un aviso. La configuración sigue funcionando desde la lista.
+
+## 7. Motor de personalización (Fase 4)
+
+- **Relieve por material:** cada material tiene su mapa propio (tafetán en la lona, celdas al tresbolillo en la malla, fibra en el ante, grano en el cuero, sarga en el cordón y cepillado en el metal), con su escala real. Al cambiar de material cambia el tacto visible, no solo el brillo.
+- **Accesorios:** sección «Accesorios» al final del panel (en móvil, última pestaña del cajón), con un interruptor por accesorio y una línea que dice qué es.
+  - *Cabos con herretes* (activo por defecto): extremos sueltos del cordón con punta de metal o acetato. Los cabos toman el color del cordón; los herretes son una pieza propia.
+  - *Placa del talón* (inactivo por defecto): placa conformada al talón con el monograma O en relieve; metal, cuero o acetato.
+- Al activar un accesorio se selecciona su pieza para editarla enseguida. Al desactivarlo, su pieza desaparece de la lista y, si estaba seleccionada, el editor se cierra. Ambas acciones se pueden deshacer.

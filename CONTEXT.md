@@ -49,17 +49,26 @@ src/
   store/          stores Zustand
   i18n/           diccionarios y estado de idioma
   styles/         Tailwind y tokens
-scripts/blender/  preparación del modelo (bpy)
+scripts/blender/  preparación del modelo y accesorios (bpy)
+scripts/texturas/ relieves procedurales de material
 e2e/              pruebas Playwright
 public/models/    GLB optimizados
+public/textures/  relieves de material (WebP)
 ```
 
 ## Pipeline del modelo 3D
 ```bash
 E:\Blender\blender.exe -b --factory-startup --python scripts/blender/preparar_zapatilla.py -- <fuente.glb> <tmp>/zapatilla-alta.glb
-pnpm exec gltf-transform optimize <tmp>/zapatilla-alta.glb public/models/zapatilla-alta.glb \
+E:\Blender\blender.exe -b --factory-startup --python scripts/blender/anadir_accesorios.py -- <tmp>/zapatilla-alta.glb <tmp>/zapatilla-acc.glb
+pnpm exec gltf-transform optimize <tmp>/zapatilla-acc.glb public/models/zapatilla-alta.glb \
   --texture-compress webp --texture-size 1024 --compress meshopt \
   --join false --palette false --instance false --flatten false --simplify false
+```
+`anadir_accesorios.py` modela los cabos del cordón, los herretes y la placa del talón (sin UV: el relieve es triplanar).
+
+Relieves de material (mapas de normales propios, 512 px WebP):
+```bash
+E:\Blender\blender.exe -b --factory-startup --python scripts/texturas/generar_relieves.py -- <ruta absoluta>/public/textures/relieves
 ```
 La fuente (Meshy, 9,5 MB) no se versiona. `definition.test.ts` comprueba que las mallas del GLB y la definición coinciden.
 
@@ -83,6 +92,9 @@ Ninguna en esta fase. Supabase y el servicio de cotización se documentarán aqu
 | `frameloop="demand"` y materiales actualizados fuera de React | Sin coste en reposo; cambiar un color no re-renderiza componentes | Fase 3 |
 | Iluminación con `Lightformer` locales | Sin descargar HDRI de terceros | Fase 3 |
 | Cota publicada por un canal propio (`anchorBus`) | Se actualiza por fotograma sin estado de React | Fase 3 |
+| Relieve de material triplanar en el shader (`onBeforeCompile`) | Las UV del modelo son un atlas con islas de escala desigual; la proyección en coordenadas de mundo da una escala real y uniforme, y un solo programa sirve a todas las piezas | Fase 4 |
+| Relieves generados con un script propio | Sin licencias de terceros y ligeros (~0,7 MB en total) | Decisión del usuario, Fase 4 |
+| Accesorio = mallas que se ocultan + piezas propias editables | Sin cambiar el esquema: la configuración ya guardaba accesorios como booleanos; una pieza de accesorio oculto no se puede seleccionar | Fase 4 |
 
 ## Requisitos no funcionales
 Ver `PROJECT_BRIEF.md`. Objetivo de peso del GLB < 3 MB; WebGL 2; `prefers-reduced-motion` respetado.
