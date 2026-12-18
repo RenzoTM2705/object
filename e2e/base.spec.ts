@@ -1,18 +1,49 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
-test('carga la aplicación y cambia de idioma', async ({ page }) => {
+/** El editor visible: flotante en escritorio, cajón en móvil. */
+const editor = (page: Page) => page.locator('section:visible').filter({ has: page.getByRole('radio') })
+
+async function choosePart(page: Page, es: string) {
+  const isMobile = (page.viewportSize()?.width ?? 1280) < 1024
+  const scope = isMobile ? page.getByRole('region', { name: 'Piezas del producto' }) : page.getByRole('navigation', { name: 'Piezas del producto' })
+  await scope.getByRole('button', { name: es, exact: true }).click()
+}
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('object:idioma', 'es'))
+})
+
+test('cambia de idioma y lo recuerda', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByText('OBJECT', { exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Meridiano' })).toBeVisible()
 
   await page.getByRole('button', { name: 'English' }).click()
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
-  await expect(page.getByText('Product configurator')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Undo' })).toBeVisible()
 
-  await page.reload()
-  await expect(page.getByText('Product configurator')).toBeVisible()
-
+  await page.evaluate(() => localStorage.getItem('object:idioma')).then((v) => expect(v).toBe('en'))
   await page.getByRole('button', { name: 'Español' }).click()
-  await expect(page.getByText('Configurador de producto')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Deshacer' })).toBeVisible()
+})
+
+test('edita material y color de una pieza y deshace el cambio', async ({ page }) => {
+  await page.goto('/')
+  const undo = page.getByRole('button', { name: 'Deshacer' })
+  await expect(undo).toBeDisabled()
+
+  await choosePart(page, 'Paneles laterales')
+  const panel = editor(page)
+  await expect(panel.getByRole('heading', { name: 'Paneles laterales' })).toBeVisible()
+
+  await panel.getByTitle('Lacre').click()
+  await panel.getByText('Cuero liso', { exact: true }).click()
+  await expect(panel.getByText('Cuero liso, lacre')).toBeVisible()
+  await expect(panel.getByRole('radio', { name: 'Lacre' })).toBeChecked()
+
+  await undo.click()
+  await expect(panel.getByText('Ante, lacre')).toBeVisible()
+  await page.getByRole('button', { name: 'Restablecer' }).click()
+  await expect(panel.getByText('Ante, grafito')).toBeVisible()
 })
 
 test('no hay errores en consola', async ({ page }) => {
