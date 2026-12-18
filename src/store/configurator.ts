@@ -26,6 +26,10 @@ export interface ConfiguratorState {
   reset: () => void
   /** Sustituye la configuración (ya validada) como un único paso deshacible. */
   load: (configuration: Configuration) => void
+  /** Estado inicial (enlace o borrador): sin historial. */
+  hydrate: (configuration: Configuration) => void
+  /** Nombre del diseño (sin pasar por el historial). */
+  rename: (name: string | undefined) => void
 }
 
 export function createConfiguratorStore(product: ProductDefinition) {
@@ -111,6 +115,10 @@ export function createConfiguratorStore(product: ProductDefinition) {
         commit(configuration)
         dropHiddenSelection()
       },
+      hydrate: (configuration) => {
+        set({ configuration, past: [], future: [], selectedPartId: null, hoveredPartId: null })
+      },
+      rename: (name) => set((s) => ({ configuration: { ...s.configuration, name: name || undefined } })),
     }
   })
 }
