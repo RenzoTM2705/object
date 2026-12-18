@@ -33,7 +33,7 @@ describe('configurador', () => {
     s().setPartColor('upper', '#141414')
     s().setPartMaterial('upper', 'ante')
     s().undo()
-    expect(parts().upper).toEqual({ materialId: 'lona', color: '#141414' })
+    expect(parts().upper).toEqual({ materialId: 'malla-tecnica', color: '#141414' })
     s().undo()
     expect(parts().upper).toEqual(zapatillaAlta.parts.find((p) => p.id === 'upper')?.defaults)
     s().redo()
@@ -53,7 +53,7 @@ describe('configurador', () => {
     const s = store.getState
     s().setPartColor('upper', '#141414')
     s().reset()
-    expect(parts().upper?.color).toBe('#8a161a')
+    expect(parts().upper?.color).toBe('#e4ddd0')
     s().undo()
     expect(parts().upper?.color).toBe('#141414')
   })

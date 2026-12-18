@@ -55,11 +55,11 @@ describe('normalizeConfiguration', () => {
   })
 
   it('exige colores de paleta en piezas sin color libre', () => {
-    const raw = { ...base, parts: { ...base.parts, ojales: { materialId: 'metal-pulido', color: '#123456' } } }
+    const raw = { ...base, parts: { ...base.parts, forro: { materialId: 'malla-tecnica', color: '#123456' } } }
     const result = normalizeConfiguration(zapatillaAlta, raw)
     if (!result.ok) throw new Error('debería ser válida')
-    expect(result.configuration.parts.ojales).toEqual(base.parts.ojales)
-    expect(result.warnings).toContain('color-no-permitido:ojales')
+    expect(result.configuration.parts.forro).toEqual(base.parts.forro)
+    expect(result.warnings).toContain('color-no-permitido:forro')
   })
 
   it('limita la longitud del nombre', () => {
