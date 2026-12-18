@@ -98,3 +98,11 @@ Móvil y tablet (<1024 px)
 - El nombre del diseño viaja en el enlace: quien lo reciba lo verá.
 - **Avisos:** aparecen arriba en el centro, se anuncian a lectores de pantalla y se cierran solos a los 5 s.
 - En móvil, la cabecera muestra solo iconos con nombre accesible.
+
+## 10. Resumen, imágenes y cotización (Fase 7)
+
+- **Cotizar** es la llamada principal: botón cobalto en la cabecera, siempre visible. En móvil el nombre del modelo cede su sitio (queda para lectores de pantalla).
+- Abre «Resumen y cotización», un diálogo con tres partes:
+  - **Tu diseño:** piezas visibles agrupadas, con material y color, y los accesorios activos.
+  - **Descargar imagen:** cuadrada 1080×1080 (redes), horizontal 1920×1080 (presentaciones) y ficha técnica 1240×1754 (imagen, lista de piezas y enlace completo al diseño). Se encuadra la zapatilla entera desde el ángulo actual, con supermuestreo ×2, sin resaltado ni comparación. Sin 3D, se explica que no se puede descargar.
+  - **Solicitar cotización:** nombre, correo, particular o empresa (la empresa se pide solo entonces), pares (1–10.000) y comentario. Validación al enviar, errores bajo cada campo y foco en el primero. La confirmación repite los datos y dice que nada se ha enviado ni guardado.

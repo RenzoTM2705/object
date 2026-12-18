@@ -25,7 +25,9 @@ Configurador 3D de producto, neutral respecto a marca y categoría. La primera d
 ## Arquitectura
 ```
 products/<id>/definition.ts  →  domain/product (tipos)        datos declarativos del producto
-domain/configuration          →  esquema zod versionado, defaults, normalización de datos externos, enlaces (share.ts)
+domain/configuration          →  esquema zod versionado, defaults, normalización de datos externos, enlaces (share.ts), resumen (summary.ts)
+domain/quote                  →  validación de la solicitud de cotización
+features/export               →  composición de los PNG y diálogo de resumen y cotización
 storage/                      →  repositorio de diseños: IndexedDB o memoria
 app/persistence               →  arranque desde enlace o borrador y sincronización de la URL
 store/configurator            →  Zustand: configuración, selección, historial (deshacer/rehacer)
@@ -105,6 +107,8 @@ Ninguna en esta fase. Supabase y el servicio de cotización se documentarán aqu
 | Enlace con solo las diferencias respecto al original, deflate + base64url | Enlaces cortos; se valida con zod y `normalizeConfiguration`; límites de 2 KB de enlace y 8 KB descomprimido contra enlaces manipulados | Fase 6 |
 | IndexedDB sin dependencias tras una interfaz (`storage/designs`) | Se prueba con la implementación en memoria; sin IndexedDB, los diseños duran la sesión | Fase 6 |
 | URL y borrador sincronizados con `replaceState` (300 ms) | El enlace de la barra siempre sirve para compartir y no ensucia el historial | Fase 6 |
+| Exportación con canvas 2D sobre una captura del lienzo WebGL a tamaño fijo | Sin dependencias; el visor registra la captura en `captureBus` y la interfaz no importa three.js | Fase 7 |
+| Cotización solo en el cliente, validada con zod, sin guardar ni enviar | v1 no tiene backend; el formulario no deja datos personales en ningún sitio | Fase 7 |
 
 ## Requisitos no funcionales
 Ver `PROJECT_BRIEF.md`. Objetivo de peso del GLB < 3 MB; WebGL 2; `prefers-reduced-motion` respetado.
