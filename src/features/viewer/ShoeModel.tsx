@@ -1,7 +1,7 @@
-import { useCursor, useGLTF } from '@react-three/drei'
+import { useCursor, useGLTF, useTexture } from '@react-three/drei'
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react'
-import { Mesh, Vector3, type MeshPhysicalMaterial, type MeshStandardMaterial } from 'three'
+import { Mesh, NoColorSpace, RepeatWrapping, Vector3, type MeshPhysicalMaterial, type MeshStandardMaterial, type Texture } from 'three'
 import { configuratorStore, useConfigurator } from '@/store/configurator'
 import { anchorBus } from './anchorBus'
 import { pickAnchor, sampleAnchors, type AnchorCandidates } from './anchors'
@@ -16,11 +16,39 @@ interface PartMesh {
 /** Umbral en píxeles para distinguir un clic de un arrastre de órbita. */
 const CLICK_TOLERANCE = 5
 const projected = new Vector3()
+const noRaycast = () => {}
+
+/** Muestra u oculta una malla; oculta, tampoco intercepta clics ni el cursor. */
+function setMeshEnabled(mesh: Mesh, enabled: boolean) {
+  mesh.visible = enabled
+  mesh.raycast = enabled ? Mesh.prototype.raycast : noRaycast
+}
+
+/** Relieves de los materiales del producto, preparados para repetirse. */
+function useReliefs(urls: readonly string[]): ReadonlyMap<string, Texture> {
+  const textures = useTexture([...urls])
+  return useMemo(() => {
+    const map = new Map<string, Texture>()
+    textures.forEach((texture, i) => {
+      texture.wrapS = texture.wrapT = RepeatWrapping
+      texture.colorSpace = NoColorSpace
+      texture.anisotropy = 4
+      texture.needsUpdate = true
+      map.set(urls[i] as string, texture)
+    })
+    return map
+  }, [textures, urls])
+}
 
 export function ShoeModel() {
   const product = useConfigurator((s) => s.product)
   const { scene } = useGLTF(product.modelUrl, false, true)
   const invalidate = useThree((s) => s.invalidate)
+  const reliefUrls = useMemo(
+    () => [...new Set(Object.values(product.materials).flatMap((m) => (m.relief ? [m.relief.map] : [])))],
+    [product],
+  )
+  const reliefs = useReliefs(reliefUrls)
   const [pointerOver, setPointerOver] = useState(false)
   useCursor(pointerOver)
 
@@ -47,6 +75,18 @@ export function ShoeModel() {
     return () => parts.forEach((p) => p.material.dispose())
   }, [parts])
 
+  // Mallas de cada accesorio, para mostrarlas u ocultarlas.
+  const accessoryMeshes = useMemo(() => {
+    const list: { accessoryId: string; mesh: Mesh }[] = []
+    for (const accessory of product.accessories) {
+      for (const name of accessory.meshNames) {
+        const mesh = scene.getObjectByName(name)
+        if (mesh instanceof Mesh) list.push({ accessoryId: accessory.id, mesh })
+      }
+    }
+    return list
+  }, [scene, product])
+
   // Aplica la configuración a los materiales sin re-renderizar React.
   useEffect(() => {
     const sync = () => {
@@ -54,13 +94,17 @@ export function ShoeModel() {
       for (const { partId, material } of parts) {
         const state = configuration.parts[partId]
         const preset = state && product.materials[state.materialId]
-        if (state && preset) applyPartState(material, preset, state.color, partId === hoveredPartId && partId !== selectedPartId)
+        const hovered = partId === hoveredPartId && partId !== selectedPartId
+        if (state && preset) applyPartState(material, preset, state.color, hovered, reliefs)
+      }
+      for (const { accessoryId, mesh } of accessoryMeshes) {
+        setMeshEnabled(mesh, configuration.accessories[accessoryId] === true)
       }
       invalidate()
     }
     sync()
     return configuratorStore.subscribe(sync)
-  }, [parts, product, invalidate])
+  }, [parts, product, invalidate, reliefs, accessoryMeshes])
 
   // Candidatos de anclaje por pieza, calculados una vez.
   const anchors = useMemo(() => {
