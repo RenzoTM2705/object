@@ -2,10 +2,13 @@ import { useCursor, useGLTF, useTexture } from '@react-three/drei'
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import { Mesh, NoColorSpace, RepeatWrapping, Vector3, type MeshPhysicalMaterial, type MeshStandardMaterial, type Texture } from 'three'
+import { createDefaultConfiguration } from '@/domain/configuration/configuration'
 import { configuratorStore, useConfigurator } from '@/store/configurator'
+import { viewStore } from '@/store/view'
 import { anchorBus } from './anchorBus'
 import { pickAnchor, sampleAnchors, type AnchorCandidates } from './anchors'
-import { applyPartState, createPartMaterial } from './materials'
+import { partRegistry } from './partRegistry'
+import { applyPartState, createPartMaterial, stepPartMaterial } from './materials'
 
 interface PartMesh {
   readonly partId: string
@@ -17,6 +20,8 @@ interface PartMesh {
 const CLICK_TOLERANCE = 5
 const projected = new Vector3()
 const noRaycast = () => {}
+const motionQuery = typeof window === 'undefined' ? null : window.matchMedia('(prefers-reduced-motion: reduce)')
+const reducedMotion = () => motionQuery?.matches === true
 
 /** Muestra u oculta una malla; oculta, tampoco intercepta clics ni el cursor. */
 function setMeshEnabled(mesh: Mesh, enabled: boolean) {
@@ -87,10 +92,14 @@ export function ShoeModel() {
     return list
   }, [scene, product])
 
-  // Aplica la configuración a los materiales sin re-renderizar React.
+  // Aplica la configuración (o la referencia, al comparar) sin re-renderizar React.
   useEffect(() => {
+    let first = true
+    const original = createDefaultConfiguration(product)
     const sync = () => {
-      const { configuration, hoveredPartId, selectedPartId } = configuratorStore.getState()
+      const { hoveredPartId, selectedPartId } = configuratorStore.getState()
+      const { comparing, reference } = viewStore.getState()
+      const configuration = comparing ? (reference ?? original) : configuratorStore.getState().configuration
       for (const { partId, material } of parts) {
         const state = configuration.parts[partId]
         const preset = state && product.materials[state.materialId]
@@ -100,18 +109,42 @@ export function ShoeModel() {
       for (const { accessoryId, mesh } of accessoryMeshes) {
         setMeshEnabled(mesh, configuration.accessories[accessoryId] === true)
       }
+      // La primera vez se aplica de golpe; después, con transición (ver useFrame).
+      if (first) for (const { material } of parts) stepPartMaterial(material, 1)
+      first = false
       invalidate()
     }
     sync()
-    return configuratorStore.subscribe(sync)
+    const unsubConfig = configuratorStore.subscribe(sync)
+    const unsubView = viewStore.subscribe((state, prev) => {
+      if (state.comparing !== prev.comparing || state.reference !== prev.reference) sync()
+    })
+    return () => {
+      unsubConfig()
+      unsubView()
+    }
   }, [parts, product, invalidate, reliefs, accessoryMeshes])
+
+  // Transición de color y acabado (~0,3 s); instantánea con movimiento reducido.
+  useFrame((_, delta) => {
+    const k = reducedMotion() ? 1 : 1 - Math.exp(-delta * 14)
+    let moving = false
+    for (const { material } of parts) moving = stepPartMaterial(material, k) || moving
+    if (moving) invalidate()
+  })
 
   // Candidatos de anclaje por pieza, calculados una vez.
   const anchors = useMemo(() => {
     const map = new Map<string, AnchorCandidates>()
-    for (const { partId, mesh } of parts) map.set(partId, sampleAnchors(mesh))
+    // Con varias mallas por pieza (cordones + cabos) manda la primera declarada.
+    for (const { partId, mesh } of parts) {
+      const primary = product.parts.find((p) => p.id === partId)?.meshNames[0]
+      if (!map.has(partId) || mesh.name === primary) map.set(partId, sampleAnchors(mesh))
+    }
     return map
-  }, [parts])
+  }, [parts, product])
+
+  useEffect(() => partRegistry.set(anchors), [anchors])
 
   useFrame(({ camera, size }) => {
     const selected = configuratorStore.getState().selectedPartId

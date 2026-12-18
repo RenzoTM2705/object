@@ -7,6 +7,7 @@ import { findPart } from './catalog'
 import { Poster } from './Poster'
 import { PartEditorBody } from './PartEditor'
 import { IconClose } from './icons'
+import { AutoFrameToggle, CompareBadge, CompareControls, ViewBar } from './StageControls'
 
 // three.js va en un fragmento aparte: la interfaz se pinta sin esperarlo.
 const loadViewer = () => import('@/features/viewer/Viewer')
@@ -81,6 +82,27 @@ export function Stage() {
             <Viewer />
           </div>
           <ViewerProgress />
+          {/* Controles del visor: solo con 3D disponible. */}
+          <div className="pointer-events-none absolute inset-0 lg:right-[20rem] xl:right-[22rem]">
+            <div className="pointer-events-auto absolute inset-x-3 top-2 flex items-center justify-between gap-2 lg:inset-x-auto lg:top-5 lg:right-5">
+              <div className="lg:hidden">
+                <CompareControls />
+              </div>
+              <AutoFrameToggle />
+            </div>
+            <div className="absolute top-14 left-1/2 -translate-x-1/2 lg:top-6">
+              <CompareBadge />
+            </div>
+            <div className="pointer-events-auto absolute inset-x-0 bottom-2 flex justify-center px-2 lg:bottom-5">
+              <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-pieza bg-mesa/90 px-1 [scrollbar-width:none]">
+                <ViewBar />
+                <span aria-hidden="true" className="mx-1 hidden h-5 w-px shrink-0 bg-linea lg:block" />
+                <div className="hidden lg:block">
+                  <CompareControls />
+                </div>
+              </div>
+            </div>
+          </div>
         </Suspense>
       </ViewerBoundary>
 
@@ -116,7 +138,7 @@ export function Stage() {
           <PartEditorBody part={selected} />
         </section>
       ) : (
-        <p className="pointer-events-none absolute bottom-6 left-10 hidden max-w-xs text-etiqueta text-tinta-suave lg:block">
+        <p className="pointer-events-none absolute top-6 left-8 hidden max-w-[15rem] text-etiqueta text-tinta-suave lg:block xl:max-w-xs">
           {t.editor.empty}
         </p>
       )}

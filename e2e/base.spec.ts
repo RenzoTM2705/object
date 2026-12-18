@@ -63,6 +63,32 @@ test('activa un accesorio y edita su pieza', async ({ page }) => {
   await expect(editor(page)).toHaveCount(0)
 })
 
+test('cambia de vista y compara con el original', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByText(/Cargando la zapatilla/)).toHaveCount(0, { timeout: 15_000 })
+  await page.getByRole('group', { name: 'Vistas' }).getByRole('button', { name: 'Trasera' }).click()
+
+  const compare = page.getByRole('button', { name: 'Comparar' })
+  await compare.hover()
+  await page.mouse.down()
+  await expect(page.getByText('Diseño original', { exact: true })).toBeVisible()
+  await page.mouse.up()
+  await expect(page.getByText('Diseño original', { exact: true })).toHaveCount(0)
+
+  // Con teclado: mantener Espacio.
+  await compare.focus()
+  await page.keyboard.down(' ')
+  await expect(compare).toHaveAttribute('aria-pressed', 'true')
+  await page.keyboard.up(' ')
+  await expect(compare).toHaveAttribute('aria-pressed', 'false')
+
+  await page.getByRole('button', { name: 'Fijar la combinación actual como referencia' }).click()
+  await compare.hover()
+  await page.mouse.down()
+  await expect(page.getByText('Referencia', { exact: true })).toBeVisible()
+  await page.mouse.up()
+})
+
 test('carga la zapatilla en 3D', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('canvas')).toBeVisible()

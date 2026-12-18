@@ -1,5 +1,6 @@
 import { useLocalized } from '@/i18n/locale'
 import { configuratorStore, useConfigurator } from '@/store/configurator'
+import { SwitchTrack } from './SwitchTrack'
 
 /**
  * Interruptores de accesorios. Al activar uno con piezas propias se selecciona
@@ -37,17 +38,7 @@ export function AccessoryList() {
                 checked={on}
                 onChange={() => toggle(accessory.id, accessory.partIds)}
               />
-              <span
-                aria-hidden="true"
-                className="relative mt-1 h-4 w-7 shrink-0 rounded-pieza border-[1.5px] border-control transition-colors peer-checked:border-cobalto peer-checked:bg-cobalto"
-              >
-                <span
-                  className={[
-                    'absolute top-[1.5px] size-2.5 rounded-[1px] transition-[left,background-color] motion-reduce:transition-none',
-                    on ? 'left-[13px] bg-papel' : 'left-[1.5px] bg-control',
-                  ].join(' ')}
-                />
-              </span>
+              <SwitchTrack on={on} className="mt-1" />
             </label>
           </li>
         )

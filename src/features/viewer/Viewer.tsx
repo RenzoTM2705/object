@@ -4,11 +4,12 @@ import { Suspense } from 'react'
 import { AgXToneMapping } from 'three'
 import { Poster } from '@/features/configurator/Poster'
 import { useMessages } from '@/i18n/locale'
-import { CameraFit } from './CameraFit'
+import { CameraRig } from './CameraRig'
 import { ShoeModel } from './ShoeModel'
 
 /** Centro aproximado de la zapatilla (m): la órbita gira alrededor de él. */
 const TARGET = [0, 0.055, 0] as const
+const MIN_DISTANCE = 0.16
 
 export function Viewer({ onReady }: { onReady?: () => void }) {
   return (
@@ -30,7 +31,7 @@ export function Viewer({ onReady }: { onReady?: () => void }) {
       </Environment>
       <ambientLight intensity={0.15} />
       <directionalLight position={[0.6, 1.2, 0.8]} intensity={0.9} />
-      <CameraFit target={TARGET} />
+      <CameraRig target={TARGET} minDistance={MIN_DISTANCE} />
 
       <Suspense fallback={null}>
         <ShoeModel />
@@ -43,7 +44,7 @@ export function Viewer({ onReady }: { onReady?: () => void }) {
         enablePan={false}
         enableDamping
         dampingFactor={0.12}
-        minDistance={0.26}
+        minDistance={MIN_DISTANCE}
         maxDistance={1.2}
         minPolarAngle={0.15}
         maxPolarAngle={Math.PI * 0.86}
