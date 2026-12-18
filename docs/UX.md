@@ -64,7 +64,10 @@ Móvil y tablet (<1024 px)
 - Las marcas sobre la imagen solo existen para el puntero (`tabIndex=-1`): duplican la lista, que es la navegación por teclado.
 - El nombre de cada color es accesible (texto oculto y `title`), y el selector de color libre tiene etiqueta.
 
-## 6. Provisional (se sustituye en la Fase 3)
+## 6. Visor 3D (Fase 3)
 
-- `public/provisional/zapatilla.webp`: render estático del GLB; no refleja los cambios de color.
-- `src/features/configurator/anchors.ts`: posiciones de las marcas en %. En la Fase 3 serán la proyección en pantalla del centro de cada malla.
+- La pieza se elige también con un clic sobre la malla. Un arrastre de más de 5 px gira la cámara y no selecciona.
+- Al pasar el cursor, la pieza recibe un leve tinte cobalto (emisivo 0,05) y el cursor cambia a mano.
+- La línea de cota sigue a la pieza al girar: apunta al punto de su superficie más orientado a la cámara y más cercano a su centro.
+- La cámara se ajusta al aspecto del lienzo, de modo que en móvil vertical se aleja para que la zapatilla quepa.
+- **Mientras carga o si falla WebGL** se muestra `public/provisional/zapatilla.webp` en gris, con el progreso o con un aviso. La configuración sigue funcionando desde la lista.
