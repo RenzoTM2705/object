@@ -89,6 +89,47 @@ test('cambia de vista y compara con el original', async ({ page }) => {
   await page.mouse.up()
 })
 
+test('el enlace reproduce el diseño en otra pestaña', async ({ page, context }) => {
+  await page.goto('/')
+  await choosePart(page, 'Paneles laterales')
+  await editor(page).getByTitle('Lacre').click()
+  await expect(editor(page).getByText('Ante, lacre')).toBeVisible()
+  await expect(page).toHaveURL(/\?c=v1\./, { timeout: 15_000 })
+
+  const other = await context.newPage()
+  await other.goto(page.url())
+  await expect(other.getByText('Diseño cargado desde el enlace.')).toBeVisible()
+  await choosePart(other, 'Paneles laterales')
+  await expect(editor(other).getByText('Ante, lacre')).toBeVisible()
+})
+
+test('un enlace manipulado muestra el original y avisa', async ({ page }) => {
+  await page.goto('/?c=v1.esto-no-vale')
+  await expect(page.getByText('El enlace no es válido. Se muestra el diseño original.')).toBeVisible()
+  await expect(page).not.toHaveURL(/\?c=/)
+})
+
+test('guarda un diseño y lo vuelve a abrir', async ({ page }) => {
+  await page.goto('/')
+  await choosePart(page, 'Paneles laterales')
+  await editor(page).getByTitle('Oliva').click()
+
+  await page.getByRole('button', { name: 'Mis diseños' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Mis diseños' })
+  await dialog.getByLabel('Nombre del diseño').fill('Oliva de prueba')
+  await dialog.getByRole('button', { name: 'Guardar este diseño' }).click()
+  await expect(dialog.getByText('Oliva de prueba')).toBeVisible({ timeout: 15_000 })
+  await dialog.getByRole('button', { name: 'Cerrar' }).click()
+
+  await page.getByRole('button', { name: 'Restablecer' }).click()
+  await page.reload()
+  await page.getByRole('button', { name: 'Mis diseños' }).click()
+  await dialog.getByRole('button', { name: 'Abrir' }).click()
+  await expect(dialog).toBeHidden()
+  await choosePart(page, 'Paneles laterales')
+  await expect(editor(page).getByText('Ante, oliva')).toBeVisible()
+})
+
 test('carga la zapatilla en 3D', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('canvas')).toBeVisible()
