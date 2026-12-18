@@ -8,6 +8,7 @@
 - Tipografía serif editorial + sans de interfaz: excepción aprobada a `docs/UX.md` (que pide una sola familia).
 - Estética clara editorial; interfaz ES/EN con conmutador; nunca mezclar idiomas en pantalla.
 - Personalización limitada a material, color, textura y accesorios. Sin cambios geométricos simulados.
+- Modelo de Meshy elegido por el usuario; el Innerscene CC0 se descartó por calidad. Antes de un uso comercial: revisar la sección 3.2 de los Términos de Meshy o pasar a un plan de pago.
 - Dependencias aprobadas además del stack: zod, fflate, @gltf-transform/cli (dev).
 
 ## Restricciones vigentes
@@ -22,4 +23,4 @@
 
 ## Estado actual
 - Fase: 1 (fundamentos) completada a falta de aprobación.
-- Bloqueo: decisión sobre el modelo 3D base (calidad visual del candidato CC0).
+- Modelo base: Meshy (CC BY 4.0), segmentado en 11 piezas. Atribución a Meshy obligatoria en la app y el README.

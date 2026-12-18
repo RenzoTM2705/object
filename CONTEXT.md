@@ -54,6 +54,15 @@ e2e/              pruebas Playwright
 public/models/    GLB optimizados
 ```
 
+## Pipeline del modelo 3D
+```bash
+E:\Blender\blender.exe -b --factory-startup --python scripts/blender/preparar_zapatilla.py -- <fuente.glb> <tmp>/zapatilla-alta.glb
+pnpm exec gltf-transform optimize <tmp>/zapatilla-alta.glb public/models/zapatilla-alta.glb \
+  --texture-compress webp --texture-size 1024 --compress meshopt \
+  --join false --palette false --instance false --flatten false --simplify false
+```
+La fuente (Meshy, 9,5 MB) no se versiona. `definition.test.ts` comprueba que las mallas del GLB y la definición coinciden.
+
 ## Variables de entorno
 Ninguna en esta fase. Supabase y el servicio de cotización se documentarán aquí al integrarse.
 
@@ -64,7 +73,9 @@ Ninguna en esta fase. Supabase y el servicio de cotización se documentarán aqu
 | Pieza = lista de mallas + materiales permitidos | No ofrecer opciones que el modelo no representa | Fase 1 |
 | Color separado de material | El material define PBR; el color tiñe. Permite paleta + color libre por pieza | Fase 1 |
 | Solo materiales/colores/texturas + accesorios | Sin variantes geométricas en v1 | Decisión del usuario, Fase 0 |
-| Texturas de color del modelo descartables | Son casi planas (desviación ~0,02); el detalle está en los mapas de normales | Spike Fase 1 |
+| Modelo: una malla por pieza, sin textura de color | Selección por raycast trivial y color libre por pieza; elimina grafismos de la referencia | Fase 1 |
+| Materiales del GLB compartidos | gltf-transform deduplica; la escena creará un material por pieza en tiempo de ejecución | Fase 1 |
+| GLB optimizado con meshopt + WebP, sin simplificar | Simplificar por malla abre costuras entre piezas | Fase 1 |
 
 ## Requisitos no funcionales
 Ver `PROJECT_BRIEF.md`. Objetivo de peso del GLB < 3 MB; WebGL 2; `prefers-reduced-motion` respetado.

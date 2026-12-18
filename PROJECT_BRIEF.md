@@ -54,4 +54,5 @@
 - Hosting: Vercel (despliegue solo con autorización).
 
 ## Preguntas abiertas
-- [ ] Modelo 3D definitivo: el candidato CC0 tiene calidad visual baja (ver `docs/IMPLEMENTATION_PLAN.md`). Decide: usuario.
+- [x] Modelo 3D: Meshy (CC BY 4.0), segmentado. Ver `docs/LICENCIAS.md`.
+- [ ] Uso comercial: verificar Términos de Meshy (sección 3.2) o plan de pago.

@@ -11,13 +11,13 @@ Cerrar la Fase 1 (fundamentos) y decidir el modelo 3D base.
 - [x] Repo con `principal`, `desarrollo` y plantilla de la bóveda.
 - [x] Vite + React + TS + Tailwind + oxlint + Vitest + Playwright.
 - [x] Dominio de producto, esquema de configuración, store con historial, i18n ES/EN.
-- [x] Spike del modelo en Blender (ver `docs/IMPLEMENTATION_PLAN.md`).
+- [x] Modelo segmentado en 11 piezas y optimizado (`public/models/zapatilla-alta.glb`).
 
 ## Próxima acción
-Decisión del usuario sobre el modelo 3D; después, merge `--no-ff` a `desarrollo` y Fase 2.
+Aprobación de la Fase 1; después, merge `--no-ff` a `desarrollo` y Fase 2.
 
 ## Bloqueos y decisiones pendientes
-- Modelo 3D base (calidad visual del candidato CC0).
+- Aprobación de la Fase 1.
 
 ## Última actualización
 - Fecha: 2026-12-18
