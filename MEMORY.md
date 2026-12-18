@@ -22,5 +22,5 @@
 - Explicar limitaciones técnicas con alternativas y recomendación, sin ocultarlas.
 
 ## Estado actual
-- Fase: 2 (dirección de arte e interfaz) completada a falta de aprobación. Fase 1 integrada en `desarrollo`.
+- Fase: 3 (escena 3D) completada a falta de aprobación. Fases 1 y 2 integradas en `desarrollo`.
 - Modelo base: Meshy (CC BY 4.0), segmentado en 11 piezas. Atribución a Meshy obligatoria en la app y el README.

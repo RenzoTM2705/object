@@ -79,6 +79,10 @@ Ninguna en esta fase. Supabase y el servicio de cotización se documentarán aqu
 | Dirección de arte: Patronaje + Muestrario | Elegida por el usuario entre 3 maquetas; detalle en `docs/UX.md` | Fase 2 |
 | Fuentes autoalojadas con @fontsource-variable | Sin peticiones a terceros ni cookies; licencia OFL | Fase 2 |
 | Combinación por defecto propia (hueso, grafito, tiza, tinta) | Se aleja del colorway de la referencia | Fase 2 |
+| Visor 3D en fragmento diferido (`lazy`) | La interfaz se pinta sin esperar a three.js (fragmento principal ~100 KB gzip) | Fase 3 |
+| `frameloop="demand"` y materiales actualizados fuera de React | Sin coste en reposo; cambiar un color no re-renderiza componentes | Fase 3 |
+| Iluminación con `Lightformer` locales | Sin descargar HDRI de terceros | Fase 3 |
+| Cota publicada por un canal propio (`anchorBus`) | Se actualiza por fotograma sin estado de React | Fase 3 |
 
 ## Requisitos no funcionales
 Ver `PROJECT_BRIEF.md`. Objetivo de peso del GLB < 3 MB; WebGL 2; `prefers-reduced-motion` respetado.
