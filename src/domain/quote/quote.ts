@@ -15,28 +15,29 @@ export type QuoteErrorCode =
 
 export const QUOTE_LIMITS = { name: 80, company: 80, comment: 500, quantity: 10_000 } as const
 
+const quantitySchema = z.pipe(
+  z.pipe(z.string().check(z.trim(), z.regex(/^\d{1,5}$/, 'cantidad-invalida')), z.transform(Number)),
+  z.number().check(z.gte(1, 'cantidad-invalida'), z.lte(QUOTE_LIMITS.quantity, 'cantidad-invalida')),
+)
+
 const quoteSchema = z
   .object({
-    name: z.string().trim().min(2, 'nombre-requerido').max(QUOTE_LIMITS.name, 'nombre-largo'),
-    email: z.string().trim().max(254, 'correo-invalido').pipe(z.email('correo-invalido')),
+    name: z.string().check(z.trim(), z.minLength(2, 'nombre-requerido'), z.maxLength(QUOTE_LIMITS.name, 'nombre-largo')),
+    email: z.pipe(z.string().check(z.trim(), z.maxLength(254, 'correo-invalido')), z.email('correo-invalido')),
     kind: z.enum(['particular', 'empresa']),
-    company: z.string().trim().max(QUOTE_LIMITS.company, 'empresa-larga'),
-    quantity: z
-      .string()
-      .trim()
-      .regex(/^\d{1,5}$/, 'cantidad-invalida')
-      .transform(Number)
-      .pipe(z.number().int().min(1, 'cantidad-invalida').max(QUOTE_LIMITS.quantity, 'cantidad-invalida')),
-    comment: z.string().trim().max(QUOTE_LIMITS.comment, 'comentario-largo'),
+    company: z.string().check(z.trim(), z.maxLength(QUOTE_LIMITS.company, 'empresa-larga')),
+    quantity: quantitySchema,
+    comment: z.string().check(z.trim(), z.maxLength(QUOTE_LIMITS.comment, 'comentario-largo')),
   })
-  .superRefine((value, ctx) => {
-    if (value.kind === 'empresa' && value.company.length < 2) {
-      ctx.addIssue({ code: 'custom', path: ['company'], message: 'empresa-requerida' })
-    }
-  })
+  .check(
+    z.refine((value) => value.kind !== 'empresa' || value.company.length >= 2, {
+      message: 'empresa-requerida',
+      path: ['company'],
+    }),
+  )
 
 export type QuoteRequest = z.output<typeof quoteSchema>
-export type QuoteField = keyof QuoteRequest
+export type QuoteField = Extract<keyof QuoteRequest, string>
 export type QuoteInput = Record<QuoteField, string>
 
 export type QuoteResult =

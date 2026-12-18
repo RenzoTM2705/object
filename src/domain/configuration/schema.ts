@@ -5,21 +5,17 @@ export const CONFIGURATION_SCHEMA_VERSION = 1
 
 export const HEX_COLOR = /^#[0-9a-f]{6}$/
 
-const idSchema = z
-  .string()
-  .min(1)
-  .max(48)
-  .regex(/^[a-z0-9-]+$/, 'identificador inválido')
+const idSchema = z.string().check(z.minLength(1), z.maxLength(48), z.regex(/^[a-z0-9-]+$/, 'identificador inválido'))
 
 export const partStateSchema = z.object({
   materialId: idSchema,
-  color: z.string().toLowerCase().regex(HEX_COLOR, 'color inválido'),
+  color: z.string().check(z.toLowerCase(), z.regex(HEX_COLOR, 'color inválido')),
 })
 
 export const configurationSchema = z.object({
   schemaVersion: z.literal(CONFIGURATION_SCHEMA_VERSION),
   productId: idSchema,
-  name: z.string().trim().max(60).optional(),
+  name: z.optional(z.string().check(z.trim(), z.maxLength(60))),
   parts: z.record(idSchema, partStateSchema),
   accessories: z.record(idSchema, z.boolean()),
 })

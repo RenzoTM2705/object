@@ -1,4 +1,4 @@
-import { ContactShadows, Environment, Lightformer, OrbitControls, useProgress } from '@react-three/drei'
+import { ContactShadows, OrbitControls, useProgress } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import { Suspense } from 'react'
 import { AgXToneMapping } from 'three'
@@ -7,6 +7,7 @@ import { useMessages } from '@/i18n/locale'
 import { CameraRig } from './CameraRig'
 import { SceneCapture } from './SceneCapture'
 import { ShoeModel } from './ShoeModel'
+import { StudioEnvironment } from './StudioEnvironment'
 
 /** Centro aproximado de la zapatilla (m): la órbita gira alrededor de él. */
 const TARGET = [0, 0.055, 0] as const
@@ -27,12 +28,7 @@ export function Viewer({ onReady }: { onReady?: () => void }) {
       className="touch-none"
     >
       {/* Estudio local: luces de área sintéticas, sin descargar HDRI de terceros. */}
-      <Environment resolution={256} frames={1}>
-        <Lightformer form="rect" intensity={3} position={[0, 2.5, 0.5]} rotation-x={Math.PI / 2} scale={[3, 2, 1]} />
-        <Lightformer form="rect" intensity={1.6} position={[2.5, 0.8, 1.5]} rotation-y={-Math.PI / 3} scale={[2, 1.5, 1]} />
-        <Lightformer form="rect" intensity={0.9} position={[-2.5, 0.6, -1]} rotation-y={Math.PI / 2.5} scale={[2, 1.5, 1]} />
-        <Lightformer form="ring" intensity={0.6} position={[0, 0.4, -3]} scale={2} />
-      </Environment>
+      <StudioEnvironment />
       <ambientLight intensity={0.15} />
       <directionalLight position={[0.6, 1.2, 0.8]} intensity={0.9} />
       <CameraRig target={TARGET} minDistance={MIN_DISTANCE} maxDistance={MAX_DISTANCE} minPolar={MIN_POLAR} maxPolar={MAX_POLAR} />
