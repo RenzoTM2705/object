@@ -8,7 +8,7 @@ Cada fase se trabaja en su rama, se integra en `desarrollo` con `--no-ff` y **re
 | 1 Fundamentos | `configuracion/base-proyecto` | Base funcional, arquitectura de estado, modelo segmentado | Aprobada e integrada |
 | 2 Dirección de arte e interfaz | `diseno/sistema-visual` | Sistema visual, panel, editor contextual, responsive | Aprobada e integrada |
 | 3 Preparación e integración 3D | `funcionalidad/escena-3d` | GLB preparado y optimizado, escena R3F, luces, controles | Aprobada e integrada |
-| 4 Motor de personalización | `funcionalidad/motor-personalizacion` | Selección, color, material, textura, accesorios, resaltado | En curso |
+| 4 Motor de personalización | `funcionalidad/motor-personalizacion` | Selección, color, material, textura, accesorios, resaltado | Hecha, pendiente de aprobación |
 | 5 Experiencia avanzada | `mejora/experiencia-avanzada` | Vistas, inspección, comparación, transiciones | — |
 | 6 Guardado y compartición | `funcionalidad/guardado-compartir` | IndexedDB, enlaces `?c=v1.<deflate+base64url>` | — |
 | 7 Exportación y cotización | `funcionalidad/exportacion-cotizacion` | 3 formatos PNG, resumen, cotización demo | — |
