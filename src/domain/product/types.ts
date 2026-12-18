@@ -18,6 +18,10 @@ export interface MaterialPreset {
   /** Parámetros PBR base (0–1). El color lo aporta la configuración. */
   readonly roughness: number
   readonly metalness: number
+  /** Brillo aterciopelado de tejidos y ante (0–1). */
+  readonly sheen?: number
+  /** Capa de barniz de cueros y gomas brillantes (0–1). */
+  readonly clearcoat?: number
   /** Ruta a un mapa de normales en /public, si el material lo tiene. */
   readonly normalMap?: string
   readonly normalScale?: number
