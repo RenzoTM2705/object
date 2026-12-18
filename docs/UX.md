@@ -87,3 +87,14 @@ Móvil y tablet (<1024 px)
 - **Comparar:** mientras se mantiene pulsado «Comparar» (ratón, toque o Espacio/Intro), el visor muestra el diseño original y un aviso discontinuo en cobalto lo indica. El botón de chincheta fija la combinación actual como referencia; desde entonces se compara con ella. En móvil, Comparar va arriba, junto al interruptor de encuadre.
 - **Transiciones:** el color y el acabado cambian con una transición de ~0,3 s, también al comparar. Con movimiento reducido, cámara y materiales cambian al instante.
 - El texto de ayuda sin pieza elegida sube a la esquina superior izquierda del visor para dejar sitio a la barra.
+
+## 9. Guardado y compartición (Fase 6)
+
+- **El enlace siempre está al día:** cada cambio actualiza la dirección (`?c=v1.…`, ~90 caracteres con varios cambios) sin crear entradas en el historial del navegador. Con el diseño original, la dirección queda limpia.
+- **Compartir** (cabecera): en pantallas táctiles abre la hoja de compartir del sistema; en escritorio copia el enlace y lo confirma con un aviso. Si no se puede copiar, el aviso indica que el enlace está en la barra de direcciones.
+- **Abrir un enlace:** carga el diseño y lo avisa. Si alguna opción ya no existe, se deja como en el original y el aviso lo dice; si el enlace está dañado, se muestra el original y se limpia la dirección.
+- **Borrador:** el último diseño se recuerda en este navegador y se recupera al volver sin enlace.
+- **Mis diseños** (cabecera): diálogo con el nombre del diseño, «Guardar este diseño» y la lista de guardados (franja de colores, fecha, Abrir y Eliminar). Abrir es un paso que se puede deshacer; Eliminar pide confirmación en la propia fila y lleva el foco a Cancelar. Máximo 50 diseños.
+- El nombre del diseño viaja en el enlace: quien lo reciba lo verá.
+- **Avisos:** aparecen arriba en el centro, se anuncian a lectores de pantalla y se cierran solos a los 5 s.
+- En móvil, la cabecera muestra solo iconos con nombre accesible.
