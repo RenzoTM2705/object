@@ -1,0 +1,22 @@
+@import 'tailwindcss';
+
+/* Tokens provisionales: la dirección de arte definitiva se fija en la Fase 2. */
+@theme {
+  --color-papel: #efece6;
+  --color-tinta: #161514;
+  --color-tinta-suave: #5c5853;
+  --color-linea: #d6d1c8;
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-serif: ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-papel text-tinta font-sans antialiased;
+  }
+}
