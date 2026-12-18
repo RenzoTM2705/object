@@ -1,62 +1,70 @@
-# UX_TEMPLATE.md — Plantilla opcional de diseño y estructura de página
+# UX.md: sistema visual e interfaz de OBJECT
 
-> Plantilla maestra opcional. Se copia a `docs/UX.md` solo en proyectos donde el diseño visual y la estructura de página importen de verdad. No duplica `CONTEXT.md` (stack/decisiones), `QUALITY_CHECKLIST.md` (verificación) ni la sección de marca de `PROJECT_BRIEF.md`.
->
-> Regla antes de empezar: **la estructura nace del contenido y de la intención del usuario, no de una receta decorativa**. Si un punto no aplica al proyecto, se omite o se marca N/A con motivo. Nunca se inventan productos, precios, reseñas ni claims.
+> Copia de `UX_TEMPLATE` adaptada al proyecto. Stack y decisiones técnicas: `CONTEXT.md`. Verificación: `QUALITY_CHECKLIST.md`.
 
-## 1. Sistema visual (decidir una vez y reutilizar)
+## 1. Dirección de arte
 
-- **Tipografía:** una sola familia; jerarquía por peso y tamaño, sin mezclar estilos ni cursivas decorativas.
-- **Color:** paleta poco saturada que apoye al contenido; un acento para la acción principal. No saturar para "llamar la atención".
-- **Espaciado y grid:** márgenes uniformes y ejes compartidos; agrupar por proximidad lo que pertenece junto y separar lo que no.
-- **Iconos:** un único estilo y peso en todo el proyecto; mismo tratamiento para iconos de beneficios y de interfaz.
-- **Bordes y superficies:** consistencia de radio (si un elemento va dentro de otro, el radio interior debe ser menor que el exterior en aproximadamente el padding); divisores suaves mejor que bloques pesados.
-- **Números:** tabular nums para precios, cantidades y tablas, para que se alineen al cambiar de valor.
-- **Imagen:** el producto o contenido principal es el foco, sobre fondo limpio; evitar fotos saturadas de elementos irrelevantes; mismos encuadre y estilo en todo el catálogo.
-- **Iconos sobre imagen:** si la imagen puede ser clara u oscura, usar contenedor de fondo sutil o contorno que garantice contraste.
+Mezcla aprobada en la Fase 2 de dos de las tres maquetas:
+- **A «Patronaje»:** panel lateral fijo; la pieza elegida se marca como un patrón de corte (borde discontinuo) y el editor se une a ella con una **línea de cota**.
+- **C «Muestrario»:** los materiales se eligen por su textura, en muestras grandes teñidas con el color actual de la pieza; en móvil, un cajón inferior con pestañas por pieza.
 
-## 2. Jerarquía y texto
+Lo memorable es la línea de cota. Todo lo demás es silencioso: sin sombras de tarjeta ni degradados de adorno, sin mayúsculas en etiquetas y sin numeración.
 
-- Titular específico y legible: ajustar tamaño y peso sin caer en un estilo agresivo.
-- Interlineado cómodo y contraste suficiente en párrafos (objetivo WCAG 2.2 AA).
-- Reducir etiquetas redundantes: si el contexto ya dice "precio", el número habla por sí solo.
-- Nada de palabras en cursiva al azar ni adornos que no comuniquen información.
+## 2. Tokens (`src/styles/index.css`, `@theme`)
 
-## 3. Estructura de página
+| Token | Valor | Uso | Contraste sobre `mesa` |
+|---|---|---|---|
+| `mesa` | `#e4e6e3` | Fondo general (gris frío de mesa de corte) | — |
+| `papel` | `#f3f4f2` | Superficies elevadas: editor y cajón | — |
+| `tinta` | `#1b1d1f` | Texto principal | 13,5:1 |
+| `tinta-suave` | `#454a50` | Texto secundario | 7,1:1 |
+| `tinta-tenue` | `#5c6268` | Etiquetas de grupo y descripciones | 4,9:1 |
+| `linea` | `#c3c7c2` | Divisores decorativos | — |
+| `control` | `#777d78` | Bordes de controles | ≥3:1 |
+| `cobalto` | `#2f45c8` | Único acento: selección, cota y foco | 6,0:1 |
 
-1. Definir primero el propósito de la página y la acción principal (CTA); después decidir secciones y orden por intención del usuario.
-2. Un H1 claro por página y una jerarquía H2/H3 lógica; nada de secciones que no aporten al propósito.
-3. CTA principal siempre visible y enfatizado; los CTA secundarios no compiten con él.
-4. Estados definidos para cada bloque: carga, vacío, error, éxito (ver `QUALITY_CHECKLIST.md`).
-5. Revisar el resultado en móvil, tablet y escritorio: la jerarquía debe sobrevivir al responsive.
+- **Tipografía:** Schibsted Grotesk (interfaz) y Newsreader (nombre del modelo y título de la pieza). Ambas son variables y OFL, autoalojadas con `@fontsource-variable`.
+- **Escala:** `etiqueta` 13 px, `cuerpo` 15 px y `titulo` 24 px.
+- **Radio:** `pieza` de 2 px. Las muestras de color son círculos y las de material, cuadradas.
+- **Monograma:** una «O» con una línea de corte discontinua interior en cobalto (`src/components/Monograma.tsx`, `public/favicon.svg`).
+- **Nombre del modelo:** Meridiano (propio, no se traduce).
 
-## 4. Patrón opcional: ficha de producto (ecommerce)
+## 3. Estructura
 
-Aplicar solo si el proyecto vende productos y haya datos reales que lo justifiquen:
+```
+Escritorio (≥1024 px)
+┌ OBJECT  Meridiano ─────────── Deshacer Rehacer Restablecer  ES EN ┐
+│ Base        │                                  ┌ Editor ───────┐  │
+│  Suela   ●  │          zapatilla ·──────────────│ Pieza (serif) │  │
+│ Cuerpo      │      ○ marcas de pieza            │ Material ▢▢▢▢ │  │
+│ ┆Paneles┆ ● │                                   │ Color ●●●●●●  │  │
+│ …           │                                   └───────────────┘  │
+└─────────────┴──────────────────────────────────────────────────────┘
 
-- Valoración/reviews cerca del título para dar confianza pronto; **nunca reseñas inventadas**.
-- Cantidad separada del nombre del producto (especialmente si hay pesos o variantes).
-- Selector de cantidad y botón de compra juntos; mostrar el precio total en el propio botón para reducir incertidumbre.
-- Cantidades predefinidas solo con **datos reales de compra**; mantener el selector manual como alternativa.
-- Barra de compra fija al desplazarse, o tarjeta de detalles que se desliza manteniendo la imagen y el título visibles: elegir **una** de las dos, no ambas.
-- Insignias de descuento simples y escaneables; eliminar las que no aporten información real.
+Móvil y tablet (<1024 px)
+┌ ◎ Meridiano     ↶ ↷ ⟲  ES EN ┐
+│        zapatilla             │
+├ Suela  Empeine [Paneles] …   ┤  ← pestañas con desplazamiento horizontal
+│ Paneles laterales            │
+│ Material ▢▢▢▢  Color ●●●●    │
+└──────────────────────────────┘
+```
 
-## 5. Movimiento (reglas cortas)
+## 4. Interacción
 
-- Animar solo si aporta feedback, dirección o continuidad; decorar con movimiento es ruido.
-- Duraciones cortas y coherentes entre componentes; sin rebotes en interfaz cotidiana.
-- Respetar `prefers-reduced-motion` y no animar mientras el usuario está interactuando.
-- Animaciones de scroll (pin/scrub, secuencias, 3D, scrollytelling) solo si el proyecto lo pide explícitamente; por defecto, fuera.
+- La pieza se elige en la lista, en las pestañas (móvil) o en las marcas sobre la zapatilla; con `Esc` o el botón de cerrar se deselecciona.
+- Al pasar el cursor por una pieza de la lista se resalta su marca, y al revés.
+- Cada cambio de material o color es un paso deshacible. «Restablecer» también se puede deshacer.
+- El resumen «Material, color» se anuncia con `aria-live`.
+- **Movimiento:** solo responde a acciones del usuario. La línea de cota se traza en 360 ms al seleccionar, y la animación se desactiva con `prefers-reduced-motion`.
 
-## 6. Principios de interacción (resumen, no reglas rígidas)
+## 5. Accesibilidad
 
-- Objetivos táctiles amplios (especialmente en móvil).
-- Pocas opciones por pantalla; agrupar decisiones en pasos.
-- Usar patrones familiares antes que soluciones nuevas: el usuario no debe aprender la interfaz.
-- Respuesta rápida y feedback visible: si algo tarda, mostrar estado.
+- Material y color son grupos de radio nativos (`fieldset` y `legend`) que se recorren con las flechas, con foco visible en cobalto.
+- Las marcas sobre la imagen solo existen para el puntero (`tabIndex=-1`): duplican la lista, que es la navegación por teclado.
+- El nombre de cada color es accesible (texto oculto y `title`), y el selector de color libre tiene etiqueta.
 
-## 7. Qué NO copiar aquí
+## 6. Provisional (se sustituye en la Fase 3)
 
-- Listas de animación clásica (squash, staging, follow-through...): solo para animación de personajes/ilustración, no para UI normal.
-- Valores exactos de ms, escalas, staggers o curvas importados de otro proyecto: se ajustan al sistema real del proyecto.
-- Duplicar reglas de accesibilidad, seguridad o legal: esas viven en sus propios checklists.
+- `public/provisional/zapatilla.webp`: render estático del GLB; no refleja los cambios de color.
+- `src/features/configurator/anchors.ts`: posiciones de las marcas en %. En la Fase 3 serán la proyección en pantalla del centro de cada malla.

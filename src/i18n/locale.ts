@@ -36,3 +36,9 @@ export const useLocaleStore = create<LocaleState>()((set) => ({
 export function useMessages(): Messages {
   return messages[useLocaleStore((s) => s.locale)]
 }
+
+/** Devuelve el texto de catálogo en el idioma activo. */
+export function useLocalized(): (text: Readonly<Record<Locale, string>>) => string {
+  const locale = useLocaleStore((s) => s.locale)
+  return (text) => text[locale]
+}

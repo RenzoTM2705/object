@@ -12,6 +12,7 @@ import type { ProductDefinition } from '@/domain/product/types'
  */
 export const zapatillaAlta: ProductDefinition = {
   id: 'zapatilla-alta',
+  name: 'Meridiano',
   label: { es: 'Zapatilla de running', en: 'Running sneaker' },
   modelUrl: '/models/zapatilla-alta.glb',
   groups: [
@@ -45,17 +46,17 @@ export const zapatillaAlta: ProductDefinition = {
     { id: 'plata', label: { es: 'Plata', en: 'Silver' }, hex: '#c4c4c6' },
   ],
   parts: [
-    { id: 'suela', groupId: 'base', label: { es: 'Suela exterior', en: 'Outsole' }, meshNames: ['suela'], materialIds: ['goma-vulcanizada', 'goma-brillante'], allowCustomColor: true, defaults: { materialId: 'goma-vulcanizada', color: '#3a3936' } },
-    { id: 'mediasuela', groupId: 'base', label: { es: 'Mediasuela', en: 'Midsole' }, meshNames: ['mediasuela'], materialIds: ['goma-vulcanizada', 'goma-brillante'], allowCustomColor: true, defaults: { materialId: 'goma-vulcanizada', color: '#f4f2ec' } },
-    { id: 'upper', groupId: 'cuerpo', label: { es: 'Empeine', en: 'Vamp' }, meshNames: ['upper'], materialIds: ['malla-tecnica', 'lona', 'cuero-liso', 'ante'], allowCustomColor: true, defaults: { materialId: 'malla-tecnica', color: '#e4ddd0' } },
-    { id: 'laterales', groupId: 'cuerpo', label: { es: 'Paneles laterales', en: 'Side panels' }, meshNames: ['laterales'], materialIds: ['malla-tecnica', 'lona', 'cuero-liso', 'ante'], allowCustomColor: true, defaults: { materialId: 'ante', color: '#b5532f' } },
-    { id: 'puntera', groupId: 'cuerpo', label: { es: 'Puntera', en: 'Toe box' }, meshNames: ['puntera'], materialIds: ['malla-tecnica', 'lona', 'cuero-liso', 'ante'], allowCustomColor: true, defaults: { materialId: 'malla-tecnica', color: '#e4ddd0' } },
-    { id: 'talon', groupId: 'cuerpo', label: { es: 'Talón', en: 'Heel counter' }, meshNames: ['talon'], materialIds: ['cuero-liso', 'ante', 'malla-tecnica', 'lona'], allowCustomColor: true, defaults: { materialId: 'cuero-liso', color: '#1f2a44' } },
-    { id: 'lengueta', groupId: 'cuerpo', label: { es: 'Lengüeta', en: 'Tongue' }, meshNames: ['lengueta'], materialIds: ['malla-tecnica', 'lona', 'cuero-liso', 'ante'], allowCustomColor: true, defaults: { materialId: 'malla-tecnica', color: '#e4ddd0' } },
-    { id: 'forro', groupId: 'interior', label: { es: 'Forro', en: 'Lining' }, meshNames: ['forro'], materialIds: ['lona', 'malla-tecnica'], allowCustomColor: false, defaults: { materialId: 'lona', color: '#e4ddd0' } },
-    { id: 'plantilla', groupId: 'interior', label: { es: 'Plantilla', en: 'Insole' }, meshNames: ['plantilla'], materialIds: ['lona', 'cuero-liso'], allowCustomColor: false, defaults: { materialId: 'lona', color: '#1f2a44' } },
-    { id: 'cordones', groupId: 'detalles', label: { es: 'Cordones', en: 'Laces' }, meshNames: ['cordones'], materialIds: ['cordon-plano'], allowCustomColor: true, defaults: { materialId: 'cordon-plano', color: '#f4f2ec' } },
-    { id: 'tirador', groupId: 'detalles', label: { es: 'Tirador', en: 'Pull tab' }, meshNames: ['tirador'], materialIds: ['cordon-plano', 'cuero-liso', 'goma-brillante'], allowCustomColor: true, defaults: { materialId: 'cordon-plano', color: '#b5532f' } },
+    { id: 'suela', groupId: 'base', label: { es: 'Suela exterior', en: 'Outsole' }, description: { es: 'Goma en contacto con el suelo', en: 'Rubber that meets the ground' }, meshNames: ['suela'], materialIds: ['goma-vulcanizada', 'goma-brillante'], allowCustomColor: true, defaults: { materialId: 'goma-vulcanizada', color: '#141414' } },
+    { id: 'mediasuela', groupId: 'base', label: { es: 'Mediasuela', en: 'Midsole' }, description: { es: 'Espuma entre la suela y el cuerpo', en: 'Foam between outsole and body' }, meshNames: ['mediasuela'], materialIds: ['goma-vulcanizada', 'goma-brillante'], allowCustomColor: true, defaults: { materialId: 'goma-vulcanizada', color: '#f4f2ec' } },
+    { id: 'upper', groupId: 'cuerpo', label: { es: 'Empeine', en: 'Vamp' }, description: { es: 'Parte superior, de la puntera a la lengüeta', en: 'Top of the shoe, from toe box to tongue' }, meshNames: ['upper'], materialIds: ['malla-tecnica', 'lona', 'cuero-liso', 'ante'], allowCustomColor: true, defaults: { materialId: 'malla-tecnica', color: '#e4ddd0' } },
+    { id: 'laterales', groupId: 'cuerpo', label: { es: 'Paneles laterales', en: 'Side panels' }, description: { es: 'Los dos costados', en: 'Both sides' }, meshNames: ['laterales'], materialIds: ['malla-tecnica', 'lona', 'cuero-liso', 'ante'], allowCustomColor: true, defaults: { materialId: 'ante', color: '#3a3936' } },
+    { id: 'puntera', groupId: 'cuerpo', label: { es: 'Puntera', en: 'Toe box' }, description: { es: 'Zona delantera de los dedos', en: 'Front of the toes' }, meshNames: ['puntera'], materialIds: ['malla-tecnica', 'lona', 'cuero-liso', 'ante'], allowCustomColor: true, defaults: { materialId: 'malla-tecnica', color: '#e4ddd0' } },
+    { id: 'talon', groupId: 'cuerpo', label: { es: 'Talón', en: 'Heel counter' }, description: { es: 'Refuerzo trasero y cuello', en: 'Rear counter and collar' }, meshNames: ['talon'], materialIds: ['cuero-liso', 'ante', 'malla-tecnica', 'lona'], allowCustomColor: true, defaults: { materialId: 'cuero-liso', color: '#3a3936' } },
+    { id: 'lengueta', groupId: 'cuerpo', label: { es: 'Lengüeta', en: 'Tongue' }, description: { es: 'Pieza bajo los cordones', en: 'Piece under the laces' }, meshNames: ['lengueta'], materialIds: ['malla-tecnica', 'lona', 'cuero-liso', 'ante'], allowCustomColor: true, defaults: { materialId: 'malla-tecnica', color: '#e4ddd0' } },
+    { id: 'forro', groupId: 'interior', label: { es: 'Forro', en: 'Lining' }, description: { es: 'Interior en contacto con el pie', en: 'Inside, against the foot' }, meshNames: ['forro'], materialIds: ['lona', 'malla-tecnica'], allowCustomColor: false, defaults: { materialId: 'lona', color: '#e4ddd0' } },
+    { id: 'plantilla', groupId: 'interior', label: { es: 'Plantilla', en: 'Insole' }, description: { es: 'Base interior del pie', en: 'Inner footbed' }, meshNames: ['plantilla'], materialIds: ['lona', 'cuero-liso'], allowCustomColor: false, defaults: { materialId: 'lona', color: '#3a3936' } },
+    { id: 'cordones', groupId: 'detalles', label: { es: 'Cordones', en: 'Laces' }, description: { es: 'Cordones planos', en: 'Flat laces' }, meshNames: ['cordones'], materialIds: ['cordon-plano'], allowCustomColor: true, defaults: { materialId: 'cordon-plano', color: '#f4f2ec' } },
+    { id: 'tirador', groupId: 'detalles', label: { es: 'Tirador', en: 'Pull tab' }, description: { es: 'Lazo trasero para calzarse', en: 'Rear loop for pulling on' }, meshNames: ['tirador'], materialIds: ['cordon-plano', 'cuero-liso', 'goma-brillante'], allowCustomColor: true, defaults: { materialId: 'cordon-plano', color: '#3a3936' } },
   ],
   accessories: [],
 }

@@ -9,7 +9,7 @@ export function LocaleSwitch() {
   const setLocale = useLocaleStore((s) => s.setLocale)
 
   return (
-    <fieldset className="flex text-xs tracking-wide">
+    <fieldset className="flex text-etiqueta">
       <legend className="sr-only">{t.locale.label}</legend>
       {LOCALES.map((code) => (
         <button
@@ -19,7 +19,7 @@ export function LocaleSwitch() {
           aria-pressed={locale === code}
           aria-label={t.locale[code]}
           onClick={() => setLocale(code)}
-          className="px-2 py-1 uppercase text-tinta-suave aria-pressed:text-tinta aria-pressed:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-tinta"
+          className="px-2 py-1 uppercase text-tinta-suave aria-pressed:text-tinta aria-pressed:underline underline-offset-4 decoration-cobalto decoration-2"
         >
           {code}
         </button>

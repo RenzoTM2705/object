@@ -45,7 +45,7 @@ describe('configurador', () => {
     const s = store.getState
     s().setPartColor('upper', '#141414')
     s().undo()
-    s().setPartColor('suela', '#141414')
+    s().setPartColor('suela', '#c4c4c6')
     expect(s().future).toHaveLength(0)
   })
 
