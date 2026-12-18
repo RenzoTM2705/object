@@ -25,8 +25,11 @@ Configurador 3D de producto, neutral respecto a marca y categoría. La primera d
 ## Arquitectura
 ```
 products/<id>/definition.ts  →  domain/product (tipos)        datos declarativos del producto
-domain/configuration          →  esquema zod versionado, defaults, normalización de datos externos
+domain/configuration          →  esquema zod versionado, defaults, normalización de datos externos, enlaces (share.ts)
+storage/                      →  repositorio de diseños: IndexedDB o memoria
+app/persistence               →  arranque desde enlace o borrador y sincronización de la URL
 store/configurator            →  Zustand: configuración, selección, historial (deshacer/rehacer)
+store/designs, store/notice    →  Zustand: diseños guardados (validados al leer) y avisos
 store/view                    →  Zustand: órdenes de cámara, encuadre automático, comparación y referencia
 scene/ (Fase 3)               →  Canvas R3F; cada pieza se suscribe solo a su estado (usePartState)
 features/ (Fases 2–7)         →  panel, editor contextual, resumen, comparar, compartir, exportar, cotizar
@@ -99,6 +102,9 @@ Ninguna en esta fase. Supabase y el servicio de cotización se documentarán aqu
 | Store de vista aparte (`store/view`) | Cámara, comparación y encuadre no son configuración: no entran en el historial ni en el enlace compartido | Fase 5 |
 | Comparación en el mismo visor | Sin duplicar escena ni coste de render; decisión del usuario | Fase 5 |
 | Transiciones de material por fotograma hacia un objetivo | Sin librería de animación en el visor; se detiene sola (`frameloop="demand"`) | Fase 5 |
+| Enlace con solo las diferencias respecto al original, deflate + base64url | Enlaces cortos; se valida con zod y `normalizeConfiguration`; límites de 2 KB de enlace y 8 KB descomprimido contra enlaces manipulados | Fase 6 |
+| IndexedDB sin dependencias tras una interfaz (`storage/designs`) | Se prueba con la implementación en memoria; sin IndexedDB, los diseños duran la sesión | Fase 6 |
+| URL y borrador sincronizados con `replaceState` (300 ms) | El enlace de la barra siempre sirve para compartir y no ensucia el historial | Fase 6 |
 
 ## Requisitos no funcionales
 Ver `PROJECT_BRIEF.md`. Objetivo de peso del GLB < 3 MB; WebGL 2; `prefers-reduced-motion` respetado.

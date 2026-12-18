@@ -49,3 +49,19 @@ export const IconPin = () => (
     <path d="M7 3.5h6M8 3.5v5l-2.5 3h9L12 8.5v-5M10 11.5v5" />
   </svg>
 )
+
+export const IconShare = () => (
+  <svg {...base}>
+    <path d="M10 12.5V3.5M6.5 7 10 3.5 13.5 7" />
+    <path d="M5 10H4v6.5h12V10h-1" />
+  </svg>
+)
+
+export const IconDesigns = () => (
+  <svg {...base}>
+    <rect x="3.5" y="3.5" width="5.5" height="5.5" rx="0.5" />
+    <rect x="11" y="3.5" width="5.5" height="5.5" rx="0.5" />
+    <rect x="3.5" y="11" width="5.5" height="5.5" rx="0.5" />
+    <path d="M13.75 11v5.5M11 13.75h5.5" />
+  </svg>
+)
