@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { zapatillaAlta } from './definition'
 
@@ -34,6 +34,21 @@ describe('definición de la zapatilla', () => {
       if (!part.allowCustomColor) {
         expect(zapatillaAlta.palette.map((c) => c.hex)).toContain(part.defaults.color)
       }
+    }
+  })
+
+  it('los accesorios apuntan a mallas y piezas existentes', () => {
+    const meshes = meshNamesFromGlb('public/models/zapatilla-alta.glb')
+    const partIds = zapatillaAlta.parts.map((p) => p.id)
+    for (const accessory of zapatillaAlta.accessories) {
+      for (const name of accessory.meshNames) expect(meshes).toContain(name)
+      for (const id of accessory.partIds) expect(partIds).toContain(id)
+    }
+  })
+
+  it('cada relieve existe en public', () => {
+    for (const material of Object.values(zapatillaAlta.materials)) {
+      if (material.relief) expect(existsSync(`public${material.relief.map}`)).toBe(true)
     }
   })
 })

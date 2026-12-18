@@ -68,3 +68,18 @@ export function normalizeConfiguration(
     warnings,
   }
 }
+
+/** Accesorio al que pertenece una pieza, si es una pieza de accesorio. */
+export function accessoryOfPart(product: ProductDefinition, partId: string) {
+  return product.accessories.find((a) => a.partIds.includes(partId))
+}
+
+/** Una pieza se puede ver y editar si no depende de un accesorio desactivado. */
+export function isPartAvailable(
+  product: ProductDefinition,
+  configuration: Configuration,
+  partId: string,
+): boolean {
+  const accessory = accessoryOfPart(product, partId)
+  return !accessory || configuration.accessories[accessory.id] === true
+}

@@ -2,7 +2,7 @@ import { createStore } from 'zustand/vanilla'
 import { useStore } from 'zustand'
 import type { PartState, ProductDefinition } from '@/domain/product/types'
 import type { Configuration } from '@/domain/configuration/schema'
-import { createDefaultConfiguration } from '@/domain/configuration/configuration'
+import { createDefaultConfiguration, isPartAvailable } from '@/domain/configuration/configuration'
 import { zapatillaAlta } from '@/products/zapatilla-alta/definition'
 
 /** Límite del historial de deshacer para acotar memoria. */
@@ -41,6 +41,16 @@ export function createConfiguratorStore(product: ProductDefinition) {
       })
     }
 
+    /** Si la pieza seleccionada deja de existir (accesorio desactivado), se deselecciona. */
+    const dropHiddenSelection = () => {
+      const { configuration, selectedPartId, hoveredPartId } = get()
+      const visible = (id: string | null) => id === null || isPartAvailable(product, configuration, id)
+      set({
+        selectedPartId: visible(selectedPartId) ? selectedPartId : null,
+        hoveredPartId: visible(hoveredPartId) ? hoveredPartId : null,
+      })
+    }
+
     const updatePart = (partId: string, patch: Partial<PartState>) => {
       const { configuration } = get()
       const current = configuration.parts[partId]
@@ -60,7 +70,10 @@ export function createConfiguratorStore(product: ProductDefinition) {
       selectedPartId: null,
       hoveredPartId: null,
 
-      selectPart: (partId) => set({ selectedPartId: partId }),
+      selectPart: (partId) => {
+        if (partId && !isPartAvailable(product, get().configuration, partId)) return
+        set({ selectedPartId: partId })
+      },
       hoverPart: (partId) => set({ hoveredPartId: partId }),
       setPartColor: (partId, color) => updatePart(partId, { color: color.toLowerCase() }),
       setPartMaterial: (partId, materialId) => updatePart(partId, { materialId }),
@@ -74,21 +87,30 @@ export function createConfiguratorStore(product: ProductDefinition) {
             [accessoryId]: !configuration.accessories[accessoryId],
           },
         })
+        dropHiddenSelection()
       },
       undo: () => {
         const { past, configuration, future } = get()
         const previous = past.at(-1)
         if (!previous) return
         set({ configuration: previous, past: past.slice(0, -1), future: [configuration, ...future] })
+        dropHiddenSelection()
       },
       redo: () => {
         const { past, configuration, future } = get()
         const [next, ...rest] = future
         if (!next) return
         set({ configuration: next, past: [...past, configuration], future: rest })
+        dropHiddenSelection()
       },
-      reset: () => commit(createDefaultConfiguration(product)),
-      load: (configuration) => commit(configuration),
+      reset: () => {
+        commit(createDefaultConfiguration(product))
+        dropHiddenSelection()
+      },
+      load: (configuration) => {
+        commit(configuration)
+        dropHiddenSelection()
+      },
     }
   })
 }

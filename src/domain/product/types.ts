@@ -22,9 +22,17 @@ export interface MaterialPreset {
   readonly sheen?: number
   /** Capa de barniz de cueros y gomas brillantes (0–1). */
   readonly clearcoat?: number
-  /** Ruta a un mapa de normales en /public, si el material lo tiene. */
-  readonly normalMap?: string
-  readonly normalScale?: number
+  /** Relieve propio del material (mapa de normales repetible). */
+  readonly relief?: MaterialRelief
+}
+
+export interface MaterialRelief {
+  /** Ruta al mapa de normales en /public. */
+  readonly map: string
+  /** Lado del mosaico en metros reales (la zapatilla mide 0,29 m). */
+  readonly tile: number
+  /** Intensidad del relieve (0–1). */
+  readonly strength: number
 }
 
 export interface ColorSwatch {
@@ -54,10 +62,16 @@ export interface PartDefinition {
   readonly defaults: PartState
 }
 
+/**
+ * Accesorio: mallas que se muestran u ocultan juntas. Si tiene piezas propias
+ * (`partIds`), solo se pueden editar mientras está activado.
+ */
 export interface AccessoryDefinition {
   readonly id: string
   readonly label: LocalizedText
+  readonly description: LocalizedText
   readonly meshNames: readonly string[]
+  readonly partIds: readonly string[]
   readonly enabledByDefault: boolean
 }
 
