@@ -31,7 +31,16 @@ Candidato: Innerscene "High-top sneaker" (CC0, ver `docs/LICENCIAS.md`). Archivo
 - Paneles laterales y talón (forman parte del upper; habría que cortar caras).
 - Logotipo (no existe; se añadiría como calcomanía).
 
-**Decisión pendiente del usuario:** usar este modelo con limpieza en Blender, buscar/comprar otro modelo de mayor calidad, o modelar una zapatilla propia.
+### Candidato 2: modelo aportado por el usuario
+
+Archivo fuera del repo: `D:\Archivos\Fotos\zapatilla-ejemplo.glb` (9,5 MB, generado con pygltflib; sin licencia ni autor en los metadatos).
+
+- **Calidad visual — buena:** zapatilla de running con silueta moderna, mediasuela esculpida, tirador trasero y textura de malla.
+- **Estructura — no apta tal cual:** una sola malla y un solo material (~81.000 triángulos). Las 107 "islas" son trozos de UV, no piezas. Color, cordones, ojales y grafismos están horneados en un atlas de 2048 px. Patrón típico de modelo generado por IA o fotogrametría.
+- **Implicación:** la personalización por piezas exige segmentarlo (asignar cada cara a una pieza en Blender) y sustituir el color horneado por luminancia × color elegido en el shader. Cordones y ojales están fundidos con el upper: su separación será aproximada.
+- **Riesgos:** origen y licencia sin verificar; pseudo-texto en el talón y franjas laterales que conviene neutralizar para no evocar una marca real.
+
+**Decisión pendiente del usuario:** origen/licencia del candidato 2 y estrategia de segmentación.
 
 ## Riesgos
 1. Calidad del modelo base (ver arriba).
