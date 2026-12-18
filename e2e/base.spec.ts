@@ -46,6 +46,13 @@ test('edita material y color de una pieza y deshace el cambio', async ({ page })
   await expect(panel.getByText('Ante, grafito')).toBeVisible()
 })
 
+test('carga la zapatilla en 3D', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('canvas')).toBeVisible()
+  await expect(page.getByText(/Cargando la zapatilla/)).toHaveCount(0, { timeout: 15_000 })
+  await expect(page.getByText('Este navegador no puede mostrar la vista 3D', { exact: false })).toHaveCount(0)
+})
+
 test('no hay errores en consola', async ({ page }) => {
   const errors: string[] = []
   page.on('console', (msg) => msg.type() === 'error' && errors.push(msg.text()))
