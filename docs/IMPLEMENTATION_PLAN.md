@@ -11,7 +11,7 @@ Cada fase se trabaja en su rama, se integra en `develop` con `--no-ff` y **requi
 | 4 Motor de personalización | `feat/motor-personalizacion` | Selección, color, material, textura, accesorios, resaltado | Aprobada e integrada |
 | 5 Experiencia avanzada | `feat/experiencia-avanzada` | Vistas, encuadre de pieza, comparación, transiciones | Aprobada e integrada |
 | 6 Guardado y compartición | `feat/guardado-compartir` | IndexedDB, enlaces `?c=v1.<deflate+base64url>` | Aprobada e integrada |
-| 7 Exportación y cotización | `feat/exportacion-cotizacion` | 3 formatos PNG, resumen, cotización demo | Hecha, pendiente de aprobación |
+| 7 Exportación y cotización | `feat/exportacion-cotizacion` | 3 formatos PNG, resumen, cotización demo | Aprobada e integrada |
 | 8 Calidad y optimización | `fix/calidad`, `feat/optimizacion` | QA, accesibilidad, rendimiento | — |
 | 9 Documentación y despliegue | `doc/despliegue` | README, Vercel (con autorización) | — |
 
