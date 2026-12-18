@@ -15,7 +15,7 @@ function HistoryButton(props: { label: string; icon: ReactNode; disabled?: boole
       onClick={props.onClick}
       disabled={props.disabled}
       aria-label={props.label}
-      className="flex items-center gap-1.5 rounded-pieza px-1.5 py-1.5 text-tinta-suave lg:px-2 hover:text-tinta disabled:text-tinta-tenue/60 disabled:hover:text-tinta-tenue/60"
+      className="flex items-center gap-1.5 rounded-pieza px-1 py-1.5 text-tinta-suave min-[360px]:px-1.5 lg:px-2 hover:text-tinta disabled:text-tinta-tenue/60 disabled:hover:text-tinta-tenue/60"
     >
       {props.icon}
       <span className="hidden xl:inline" aria-hidden="true">
@@ -35,7 +35,7 @@ export function TopBar() {
   const [quoteOpen, setQuoteOpen] = useState(false)
 
   return (
-    <header className="flex h-14 shrink-0 items-center gap-1.5 border-b border-linea px-3 sm:gap-3 sm:px-4 lg:h-16 lg:gap-7 lg:px-7">
+    <header className="flex h-14 shrink-0 items-center gap-1 border-b border-linea px-2.5 min-[360px]:gap-1.5 min-[360px]:px-3 sm:gap-3 sm:px-4 lg:h-16 lg:gap-7 lg:px-7">
       <div className="flex shrink-0 items-center gap-2">
         <Monograma className="size-6" />
         <span className="hidden text-lg font-extrabold tracking-[-0.045em] sm:inline">OBJECT</span>
@@ -56,7 +56,7 @@ export function TopBar() {
       <button
         type="button"
         onClick={() => setQuoteOpen(true)}
-        className="shrink-0 rounded-pieza bg-cobalto px-3 py-1.5 text-etiqueta text-papel hover:bg-cobalto/90 lg:px-4"
+        className="shrink-0 rounded-pieza bg-cobalto px-2 py-1.5 text-etiqueta min-[360px]:px-3 text-papel hover:bg-cobalto/90 lg:px-4"
       >
         {t.quote.cta}
       </button>

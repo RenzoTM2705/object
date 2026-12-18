@@ -100,7 +100,7 @@ export function AutoFrameToggle() {
   const t = useMessages()
   const on = useView((s) => s.autoFrame)
   return (
-    <label className="flex cursor-pointer items-center gap-2 rounded-pieza px-1 py-1 text-etiqueta whitespace-nowrap text-tinta-suave has-focus-visible:outline-2 has-focus-visible:outline-cobalto">
+    <label className="flex cursor-pointer items-center gap-2 rounded-pieza px-1 py-1 text-etiqueta whitespace-nowrap text-tinta-suave">
       <input
         type="checkbox"
         role="switch"

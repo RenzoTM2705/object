@@ -11,6 +11,9 @@ import { ShoeModel } from './ShoeModel'
 /** Centro aproximado de la zapatilla (m): la órbita gira alrededor de él. */
 const TARGET = [0, 0.055, 0] as const
 const MIN_DISTANCE = 0.16
+const MAX_DISTANCE = 1.2
+const MIN_POLAR = 0.15
+const MAX_POLAR = Math.PI * 0.86
 
 export function Viewer({ onReady }: { onReady?: () => void }) {
   return (
@@ -32,7 +35,7 @@ export function Viewer({ onReady }: { onReady?: () => void }) {
       </Environment>
       <ambientLight intensity={0.15} />
       <directionalLight position={[0.6, 1.2, 0.8]} intensity={0.9} />
-      <CameraRig target={TARGET} minDistance={MIN_DISTANCE} />
+      <CameraRig target={TARGET} minDistance={MIN_DISTANCE} maxDistance={MAX_DISTANCE} minPolar={MIN_POLAR} maxPolar={MAX_POLAR} />
       <SceneCapture />
 
       <Suspense fallback={null}>
@@ -47,9 +50,9 @@ export function Viewer({ onReady }: { onReady?: () => void }) {
         enableDamping
         dampingFactor={0.12}
         minDistance={MIN_DISTANCE}
-        maxDistance={1.2}
-        minPolarAngle={0.15}
-        maxPolarAngle={Math.PI * 0.86}
+        maxDistance={MAX_DISTANCE}
+        minPolarAngle={MIN_POLAR}
+        maxPolarAngle={MAX_POLAR}
       />
     </Canvas>
   )

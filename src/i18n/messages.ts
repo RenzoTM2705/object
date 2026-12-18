@@ -27,6 +27,7 @@ const es = {
   },
   stage: {
     alt: (model: string) => `Zapatilla ${model}`,
+    canvas: (model: string) => `Zapatilla ${model} en 3D. Usa las flechas para girarla y las teclas más y menos para acercarla o alejarla.`,
     loading: 'Cargando la zapatilla…',
     fallback: 'Este navegador no puede mostrar la vista 3D. Puedes seguir configurando con la lista de piezas.',
     hint: 'Arrastra para girar, rueda o pellizca para acercar y haz clic en una pieza para editarla.',
@@ -151,6 +152,7 @@ const en: Messages = {
   },
   stage: {
     alt: (model: string) => `${model} sneaker`,
+    canvas: (model: string) => `${model} sneaker in 3D. Use the arrow keys to rotate it and the plus and minus keys to zoom in or out.`,
     loading: 'Loading the sneaker…',
     fallback: 'This browser can’t show the 3D view. You can keep configuring from the parts list.',
     hint: 'Drag to rotate, scroll or pinch to zoom, and click a part to edit it.',
