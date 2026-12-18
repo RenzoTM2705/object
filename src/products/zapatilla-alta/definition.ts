@@ -1,19 +1,23 @@
 import type { ProductDefinition } from '@/domain/product/types'
 
 /**
- * Zapatilla de caña alta — primera demostración.
+ * Zapatilla de running — primera demostración.
  *
- * PROVISIONAL: los `meshNames` corresponden a los nombres que tendrá el GLB
- * preparado en Blender (scripts/blender). El modelo base sigue pendiente de
- * aprobación (ver docs/IMPLEMENTATION_PLAN.md, spike de Fase 1).
+ * Los `meshNames` coinciden con las mallas de public/models/zapatilla-alta.glb,
+ * generado por scripts/blender/preparar_zapatilla.py. Modelo base: Meshy AI
+ * (CC BY 4.0, atribución obligatoria; ver docs/LICENCIAS.md).
+ *
+ * El diseño por defecto es propio de OBJECT y no reproduce el colorway de la
+ * zapatilla de referencia.
  */
 export const zapatillaAlta: ProductDefinition = {
   id: 'zapatilla-alta',
-  label: { es: 'Zapatilla de caña alta', en: 'High-top sneaker' },
+  label: { es: 'Zapatilla de running', en: 'Running sneaker' },
   modelUrl: '/models/zapatilla-alta.glb',
   groups: [
     { id: 'base', label: { es: 'Base', en: 'Base' } },
     { id: 'cuerpo', label: { es: 'Cuerpo', en: 'Body' } },
+    { id: 'interior', label: { es: 'Interior', en: 'Interior' } },
     { id: 'detalles', label: { es: 'Detalles', en: 'Details' } },
   ],
   materials: {
@@ -41,15 +45,17 @@ export const zapatillaAlta: ProductDefinition = {
     { id: 'plata', label: { es: 'Plata', en: 'Silver' }, hex: '#c4c4c6' },
   ],
   parts: [
-    { id: 'suela', groupId: 'base', label: { es: 'Suela exterior', en: 'Outsole' }, meshNames: ['suela'], materialIds: ['goma-vulcanizada', 'goma-brillante'], allowCustomColor: true, defaults: { materialId: 'goma-vulcanizada', color: '#96602c' } },
+    { id: 'suela', groupId: 'base', label: { es: 'Suela exterior', en: 'Outsole' }, meshNames: ['suela'], materialIds: ['goma-vulcanizada', 'goma-brillante'], allowCustomColor: true, defaults: { materialId: 'goma-vulcanizada', color: '#3a3936' } },
     { id: 'mediasuela', groupId: 'base', label: { es: 'Mediasuela', en: 'Midsole' }, meshNames: ['mediasuela'], materialIds: ['goma-vulcanizada', 'goma-brillante'], allowCustomColor: true, defaults: { materialId: 'goma-vulcanizada', color: '#f4f2ec' } },
-    { id: 'puntera', groupId: 'base', label: { es: 'Puntera', en: 'Toe cap' }, meshNames: ['puntera'], materialIds: ['goma-vulcanizada', 'goma-brillante', 'cuero-liso'], allowCustomColor: true, defaults: { materialId: 'goma-vulcanizada', color: '#f4f2ec' } },
-    { id: 'upper', groupId: 'cuerpo', label: { es: 'Upper', en: 'Upper' }, meshNames: ['upper'], materialIds: ['lona', 'cuero-liso', 'ante', 'malla-tecnica'], allowCustomColor: true, defaults: { materialId: 'lona', color: '#8a161a' } },
-    { id: 'lengueta', groupId: 'cuerpo', label: { es: 'Lengüeta', en: 'Tongue' }, meshNames: ['lengueta'], materialIds: ['lona', 'cuero-liso', 'ante', 'malla-tecnica'], allowCustomColor: true, defaults: { materialId: 'lona', color: '#8a161a' } },
-    { id: 'forro', groupId: 'cuerpo', label: { es: 'Forro', en: 'Lining' }, meshNames: ['forro'], materialIds: ['lona', 'malla-tecnica'], allowCustomColor: false, defaults: { materialId: 'lona', color: '#e4ddd0' } },
-    { id: 'plantilla', groupId: 'cuerpo', label: { es: 'Plantilla', en: 'Insole' }, meshNames: ['plantilla'], materialIds: ['lona', 'cuero-liso'], allowCustomColor: false, defaults: { materialId: 'lona', color: '#e4ddd0' } },
+    { id: 'upper', groupId: 'cuerpo', label: { es: 'Empeine', en: 'Vamp' }, meshNames: ['upper'], materialIds: ['malla-tecnica', 'lona', 'cuero-liso', 'ante'], allowCustomColor: true, defaults: { materialId: 'malla-tecnica', color: '#e4ddd0' } },
+    { id: 'laterales', groupId: 'cuerpo', label: { es: 'Paneles laterales', en: 'Side panels' }, meshNames: ['laterales'], materialIds: ['malla-tecnica', 'lona', 'cuero-liso', 'ante'], allowCustomColor: true, defaults: { materialId: 'ante', color: '#b5532f' } },
+    { id: 'puntera', groupId: 'cuerpo', label: { es: 'Puntera', en: 'Toe box' }, meshNames: ['puntera'], materialIds: ['malla-tecnica', 'lona', 'cuero-liso', 'ante'], allowCustomColor: true, defaults: { materialId: 'malla-tecnica', color: '#e4ddd0' } },
+    { id: 'talon', groupId: 'cuerpo', label: { es: 'Talón', en: 'Heel counter' }, meshNames: ['talon'], materialIds: ['cuero-liso', 'ante', 'malla-tecnica', 'lona'], allowCustomColor: true, defaults: { materialId: 'cuero-liso', color: '#1f2a44' } },
+    { id: 'lengueta', groupId: 'cuerpo', label: { es: 'Lengüeta', en: 'Tongue' }, meshNames: ['lengueta'], materialIds: ['malla-tecnica', 'lona', 'cuero-liso', 'ante'], allowCustomColor: true, defaults: { materialId: 'malla-tecnica', color: '#e4ddd0' } },
+    { id: 'forro', groupId: 'interior', label: { es: 'Forro', en: 'Lining' }, meshNames: ['forro'], materialIds: ['lona', 'malla-tecnica'], allowCustomColor: false, defaults: { materialId: 'lona', color: '#e4ddd0' } },
+    { id: 'plantilla', groupId: 'interior', label: { es: 'Plantilla', en: 'Insole' }, meshNames: ['plantilla'], materialIds: ['lona', 'cuero-liso'], allowCustomColor: false, defaults: { materialId: 'lona', color: '#1f2a44' } },
     { id: 'cordones', groupId: 'detalles', label: { es: 'Cordones', en: 'Laces' }, meshNames: ['cordones'], materialIds: ['cordon-plano'], allowCustomColor: true, defaults: { materialId: 'cordon-plano', color: '#f4f2ec' } },
-    { id: 'ojales', groupId: 'detalles', label: { es: 'Ojales', en: 'Eyelets' }, meshNames: ['ojales'], materialIds: ['metal-cepillado', 'metal-pulido'], allowCustomColor: false, defaults: { materialId: 'metal-cepillado', color: '#c4c4c6' } },
+    { id: 'tirador', groupId: 'detalles', label: { es: 'Tirador', en: 'Pull tab' }, meshNames: ['tirador'], materialIds: ['cordon-plano', 'cuero-liso', 'goma-brillante'], allowCustomColor: true, defaults: { materialId: 'cordon-plano', color: '#b5532f' } },
   ],
   accessories: [],
 }
