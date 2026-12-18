@@ -1,40 +1,23 @@
 # CURRENT_TASK.md
 
-> Estado de la tarea activa. Actualízalo al terminar un bloque importante. No dupliques aquí decisiones permanentes (`MEMORY.md`/`CONTEXT.md`) ni el traspaso completo (`HANDOFF.md`).
-
 ## Objetivo actual
-
-`[definir en una o dos frases]`
+Cerrar la Fase 1 (fundamentos) y decidir el modelo 3D base.
 
 ## Estado
-
-- Fase: `[idea / diseño / desarrollo / QA / bloqueado / completado]`
-- Agente actual: `[Architect / Developer / QA / Context Manager]`
-- Modelo actual: `[modelo]`
+- Fase: desarrollo — Fase 1 terminada, pendiente de aprobación.
+- Rama: `configuracion/base-proyecto` (sin merge a `desarrollo`).
 
 ## Trabajo completado
-
-- [ ] `[resultado verificable]`
-
-## Trabajo pendiente
-
-- [ ] `[siguiente tarea concreta]`
-
-## Archivos afectados
-
-| Archivo | Cambio |
-|---|---|
-| `[ruta]` | `[qué cambió]` |
+- [x] Repo con `principal`, `desarrollo` y plantilla de la bóveda.
+- [x] Vite + React + TS + Tailwind + oxlint + Vitest + Playwright.
+- [x] Dominio de producto, esquema de configuración, store con historial, i18n ES/EN.
+- [x] Spike del modelo en Blender (ver `docs/IMPLEMENTATION_PLAN.md`).
 
 ## Próxima acción
-
-`[acción concreta, con comando o archivo si aplica]`
+Decisión del usuario sobre el modelo 3D; después, merge `--no-ff` a `desarrollo` y Fase 2.
 
 ## Bloqueos y decisiones pendientes
-
-- `[bloqueo o decisión que requiere aprobación]`
+- Modelo 3D base (calidad visual del candidato CC0).
 
 ## Última actualización
-
-- Fecha: `[YYYY-MM-DD]`
-- Actualizado por: `[agente/modelo]`
+- Fecha: 2026-12-18

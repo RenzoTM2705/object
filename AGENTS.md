@@ -84,12 +84,14 @@ El sistema usa cuatro agentes especializados. No es obligatorio invocarlos todos
 ## Comandos
 Usa los scripts definidos en `package.json`; no asumas que todos existen.
 
-- Instalar: `pnpm install` 
-- Desarrollo: `pnpm run dev` (solo si existe)
-- Lint: `pnpm run lint` (solo si existe)
-- Typecheck: `pnpm run typecheck` (solo si existe)
-- Tests: `pnpm test` (solo si existe)
-- Build: `pnpm run build` (solo si existe)
+- Instalar: `pnpm install`
+- Desarrollo: `pnpm run dev`
+- Lint: `pnpm run lint` (oxlint)
+- Typecheck: `pnpm run typecheck`
+- Tests unitarios: `pnpm test` (Vitest)
+- Tests e2e: `pnpm run test:e2e` (Playwright, escritorio + móvil; compila y sirve en :4173)
+- Build: `pnpm run build`
+- Blender (preparación del modelo): `E:\Blender\blender.exe -b --python scripts/blender/<script>.py -- <args>`
 
 Si el proyecto usa pnpm o yarn, usa el comando equivalente definido por su lockfile y scripts. No generes ni mezcles lockfiles. En proyectos backend, los comandos de migración, seed y tests que existan en `package.json` (o Makefile/scripts equivalentes) aplican de la misma forma; no inventes comandos ni ejecutes migraciones contra producción sin aprobación.
 
@@ -110,11 +112,14 @@ Si el proyecto usa pnpm o yarn, usa el comando equivalente definido por su lockf
 - En backend, valida y autoriza en servidor siempre; el frontend es solo UX. Nunca confíes en datos que vienen del cliente.
 
 ## Git
-- Commits: Conventional Commits en inglés, por ejemplo `feat: add contact form`, `fix: handle submit errors`, `docs: update setup guide`.
-- No hagas commit, push, merge, release ni deploy sin solicitud explícita.
+Nomenclatura obligatoria en español (divergencia de la plantilla registrada en `MEMORY.md`).
+
+- Ramas: `principal` (estable, solo recibe merges al cierre), `desarrollo` (integración) y ramas de tarea con prefijo `funcionalidad/`, `correccion/`, `mejora/`, `diseno/`, `optimizacion/`, `documentacion/`, `pruebas/`, `configuracion/`. Minúsculas y guiones, nombres descriptivos.
+- Commits: `tipo: descripción` con tipos `añadir`, `corregir`, `mejorar`, `diseñar`, `optimizar`, `documentar`, `probar`, `configurar`, `refactorizar`, `eliminar`. Pequeños, un cambio por commit, sin co-autorías automáticas.
+- Merges a `desarrollo` con `--no-ff`. Nunca se desarrolla sobre `principal`.
+- No hagas push, merge, release ni deploy sin autorización explícita. Cada fase del roadmap requiere aprobación antes de empezar.
 - No reescribas historial compartido ni uses `git push --force` sin autorización expresa.
 - No incluyas archivos `.env`, credenciales, datos reales de clientes ni artefactos generados innecesarios.
-- Pull request: incluir propósito, cambios, pruebas ejecutadas, capturas cuando aporten valor, riesgos y configuración/migraciones requeridas.
 
 ## Entrega
 Al terminar, informa:

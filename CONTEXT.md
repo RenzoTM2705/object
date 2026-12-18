@@ -1,74 +1,70 @@
 # CONTEXT.md
 
-> Documento vivo de arquitectura y decisiones estructurales. Actualízalo cuando cambien el stack, los módulos, las integraciones o las decisiones de arquitectura; no por cada ajuste pequeño.
+> Arquitectura y decisiones estructurales de OBJECT (equivale a ARCHITECTURE.md).
 
 ## Propósito
-[Describe en 1–3 frases qué producto se construye, para quién y qué problema resuelve.]
-
-## Alcance y usuarios
-- Usuarios principales: [definir]
-- Problema / necesidad: [definir]
-- Funcionalidades incluidas: [definir]
-- Fuera de alcance: [definir]
+Configurador 3D de producto, neutral respecto a marca y categoría. La primera demo es una zapatilla de caña alta personalizable por piezas.
 
 ## Stack
-- Framework y versión: [definir]
-- Lenguaje: [definir]
-- Estilos/UI: [definir]
-- Routing: [definir]
-- Formularios/validación: [definir]
-- Backend/API: [definir o N/A]
-- Base de datos: [definir o N/A]
-- Hosting/deploy: [definir]
-- Testing: [definir]
-- Analítica: [definir o pendiente de consentimiento]
+| Pieza | Elección |
+|---|---|
+| Framework | React 19.3 + Vite 8.4 |
+| Lenguaje | TypeScript 7 (strict, `noUncheckedIndexedAccess`) |
+| Estilos | Tailwind CSS 4.3 (`@tailwindcss/vite`, tokens en `@theme`) |
+| 3D | three 0.187, @react-three/fiber 9.8, @react-three/drei 10.7 |
+| Animación | motion 15 |
+| Estado | zustand 5.1 |
+| Validación | zod 4.6 |
+| Compresión URL | fflate 0.8 |
+| Lint | oxlint (react, typescript, jsx-a11y) |
+| Testing | Vitest 5 (unitarias, entorno node) + Playwright 1.66 (e2e, escritorio y móvil) |
+| Modelo 3D | Blender 5.3 (`E:\Blender`) por línea de comandos + @gltf-transform/cli |
+| Hosting | Vercel (pendiente) |
+| Gestor | pnpm 11 |
 
 ## Arquitectura
-[Describe el flujo y las capas. Ejemplo: páginas/rutas → componentes → hooks/servicios → API.]
-[Si hay base de datos, incluye el modelo de datos de alto nivel (entidades principales y relaciones) y el flujo de migraciones.]
+```
+products/<id>/definition.ts  →  domain/product (tipos)        datos declarativos del producto
+domain/configuration          →  esquema zod versionado, defaults, normalización de datos externos
+store/configurator            →  Zustand: configuración, selección, historial (deshacer/rehacer)
+scene/ (Fase 3)               →  Canvas R3F; cada pieza se suscribe solo a su estado (usePartState)
+features/ (Fases 2–7)         →  panel, editor contextual, resumen, comparar, compartir, exportar, cotizar
+services/ (Fases 6–7)         →  StorageAdapter (IndexedDB → Supabase), QuoteService (demo → backend)
+i18n/                         →  diccionarios ES/EN tipados; idioma persistido en localStorage
+```
 
-## Agentes y herramientas
-
-| Agente | Modelo | Permisos | Invocación |
-|---|---|---|---|
-| `architect` | Modelo de razonamiento avanzado | Lectura/planificación; edición bajo aprobación | Seleccionar en el entorno de agentes |
-| `developer` | Modelo de ejecución económico (gratuito) | Edición y shell; operaciones destructivas requieren aprobación | Agente por defecto |
-| `qa` | Modelo de razonamiento avanzado | Sin edición de código; solo `QA_REPORT.md` y checks permitidos | Seleccionar para auditar |
-| `context-manager` | Modelo de ejecución económico (gratuito) | Solo documentación y `.agent-state/` | Bajo demanda |
-
-La configuración concreta de agentes depende del entorno que uses; esta plantilla describe roles y permisos. El agente de ejecución por defecto es `developer`. El estado vivo está en `.agent-state/`. Las reglas completas y el protocolo de transferencia están en `AGENTS.md`.
+Principios:
+- **Producto como datos.** Las piezas se mapean a nombres de malla del GLB; añadir una categoría es añadir una definición.
+- **Datos externos nunca confiables.** Todo lo que llega de URL o almacenamiento pasa por `normalizeConfiguration`: esquema → producto → valores permitidos; lo desconocido se descarta con aviso y lo que falta toma su valor por defecto.
+- **Esquema versionado.** `schemaVersion` literal; subirla exige una migración explícita.
+- **Renderizado granular.** La escena no se suscribe a toda la configuración, solo a cada pieza.
+- **Historial acotado** a 50 pasos; restablecer y cargar son pasos deshacibles.
 
 ## Estructura de carpetas
 ```text
 src/
-  app/          # configuración, providers y rutas
-  pages/        # vistas/rutas
-  components/   # componentes reutilizables
-  features/     # funcionalidades agrupadas por dominio
-  services/     # clientes API e integraciones
-  hooks/        # hooks compartidos
-  utils/        # funciones puras y helpers
-  styles/       # estilos globales y tokens
-  assets/       # recursos locales
+  app/            shell, conmutador de idioma
+  domain/         product (tipos), configuration (esquema, normalización)
+  products/       una carpeta por producto
+  store/          stores Zustand
+  i18n/           diccionarios y estado de idioma
+  styles/         Tailwind y tokens
+scripts/blender/  preparación del modelo (bpy)
+e2e/              pruebas Playwright
+public/models/    GLB optimizados
 ```
-Adapta este árbol al proyecto real; no crees carpetas vacías solo para cumplir una plantilla.
 
-## Integraciones y variables de entorno
-| Variable | Uso | Expuesta al cliente | Obligatoria |
-|---|---|---:|---:|
-| [VITE_PUBLIC_API_URL] | [URL pública de API] | Sí, no es secreto | [Sí/No] |
-
-Documenta nombres y propósito, nunca valores secretos. Mantén `.env.example` actualizado.
+## Variables de entorno
+Ninguna en esta fase. Supabase y el servicio de cotización se documentarán aquí al integrarse.
 
 ## Decisiones técnicas
-| Decisión | Motivo | Fecha / contexto |
+| Decisión | Motivo | Contexto |
 |---|---|---|
-| [Decisión] | [Razón] | [Contexto] |
+| Store vanilla (`createStore`) + hook | Testeable sin React; una instancia por producto | Fase 1 |
+| Pieza = lista de mallas + materiales permitidos | No ofrecer opciones que el modelo no representa | Fase 1 |
+| Color separado de material | El material define PBR; el color tiñe. Permite paleta + color libre por pieza | Fase 1 |
+| Solo materiales/colores/texturas + accesorios | Sin variantes geométricas en v1 | Decisión del usuario, Fase 0 |
+| Texturas de color del modelo descartables | Son casi planas (desviación ~0,02); el detalle está en los mapas de normales | Spike Fase 1 |
 
 ## Requisitos no funcionales
-- Responsive: móvil, tablet y escritorio.
-- Accesibilidad: objetivo WCAG 2.2 AA cuando sea viable.
-- Rendimiento: imágenes optimizadas, carga diferida cuando corresponda y evitar JS innecesario.
-- Seguridad: validación server-side, mínimo privilegio y secretos fuera del cliente.
-- SEO: metadatos por ruta cuando el sitio sea indexable.
-- Observabilidad (si hay backend): logs útiles en producción, health check y alertas básicas; errores sin trazas sensibles.
+Ver `PROJECT_BRIEF.md`. Objetivo de peso del GLB < 3 MB; WebGL 2; `prefers-reduced-motion` respetado.

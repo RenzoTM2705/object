@@ -1,0 +1,42 @@
+# Plan de implementación (roadmap)
+
+Cada fase se trabaja en su rama, se integra en `desarrollo` con `--no-ff` y **requiere aprobación explícita** antes de empezar.
+
+| Fase | Rama | Entregable | Estado |
+|---|---|---|---|
+| 0 Inspección y planificación | — | Plan y decisiones | Aprobada |
+| 1 Fundamentos | `configuracion/base-proyecto` | Base funcional, arquitectura de estado, spike del modelo | Pendiente de aprobación |
+| 2 Dirección de arte e interfaz | `diseno/sistema-visual` | Sistema visual, panel, editor contextual, responsive | — |
+| 3 Preparación e integración 3D | `funcionalidad/modelo-3d` | GLB preparado y optimizado, escena R3F, luces, controles | — |
+| 4 Motor de personalización | `funcionalidad/motor-personalizacion` | Selección, color, material, textura, accesorios, resaltado | — |
+| 5 Experiencia avanzada | `mejora/experiencia-avanzada` | Vistas, inspección, comparación, transiciones | — |
+| 6 Guardado y compartición | `funcionalidad/guardado-compartir` | IndexedDB, enlaces `?c=v1.<deflate+base64url>` | — |
+| 7 Exportación y cotización | `funcionalidad/exportacion-cotizacion` | 3 formatos PNG, resumen, cotización demo | — |
+| 8 Calidad y optimización | `pruebas/calidad`, `optimizacion/…` | QA, accesibilidad, rendimiento | — |
+| 9 Documentación y despliegue | `documentacion/despliegue` | README, Vercel (con autorización) | — |
+
+## Spike del modelo 3D (Fase 1)
+
+Candidato: Innerscene "High-top sneaker" (CC0, ver `docs/LICENCIAS.md`). Archivo fuente fuera del repo: `E:\Proyectos\_modelos\innerscene\high-top-sneaker.glb`.
+
+**Estructura — apta**
+- Par de zapatillas, 7 mallas por pie, ~7.400 triángulos por pie, UVs en todas.
+- Piezas: suela, banda vulcanizada (mediasuela), puntera, upper (lona + forro como materiales separados), lengüeta (lona + forro), cordones + ojales (materiales separados), plantilla.
+- 11 texturas JPEG 2048 px (10,8 MB). Las de color son casi planas (desviación ~0,02): se pueden descartar y teñir por color; los mapas de normales aportan el tejido.
+
+**Calidad visual — insuficiente para "premium"**
+- Silueta en bloque, puntera facetada con picos sueltos en la punta, banda de goma arrugada, cordones gruesos y poligonales, cuello con bordes dentados.
+
+**Faltan respecto al brief**
+- Paneles laterales y talón (forman parte del upper; habría que cortar caras).
+- Logotipo (no existe; se añadiría como calcomanía).
+
+**Decisión pendiente del usuario:** usar este modelo con limpieza en Blender, buscar/comprar otro modelo de mayor calidad, o modelar una zapatilla propia.
+
+## Riesgos
+1. Calidad del modelo base (ver arriba).
+2. Peso de texturas: objetivo < 3 MB con WebP 1024 + meshopt.
+3. Longitud de URL al compartir: solo ids y colores hex.
+4. Rendimiento en equipos modestos: niveles de calidad (DPR, sombras, entorno).
+5. Memoria WebGL en iOS al exportar en alta resolución.
+6. Sin backend: guardado y cotización son demostrativos.

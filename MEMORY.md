@@ -1,28 +1,25 @@
 # MEMORY.md
 
-> Conserva solo información estable que evite repetir contexto. No es un diario ni un changelog.
+> Información estable de OBJECT. No es un diario.
 
 ## Decisiones cerradas
-- [Decisión aprobada] — [razón breve].
+- Git en español (`principal`, `desarrollo`, prefijos y tipos de commit en español). Diverge de la plantilla de la bóveda, que usa Conventional Commits en inglés: el proyecto lo exige.
+- Documentación según la bóveda: `CONTEXT.md` = arquitectura, `docs/IMPLEMENTATION_PLAN.md` = roadmap, `docs/UX.md` = sistema visual. Sin duplicar.
+- Tipografía serif editorial + sans de interfaz: excepción aprobada a `docs/UX.md` (que pide una sola familia).
+- Estética clara editorial; interfaz ES/EN con conmutador; nunca mezclar idiomas en pantalla.
+- Personalización limitada a material, color, textura y accesorios. Sin cambios geométricos simulados.
+- Dependencias aprobadas además del stack: zod, fflate, @gltf-transform/cli (dev).
 
 ## Restricciones vigentes
-- [Restricción de cliente, producto, datos o infraestructura].
-
-## Errores resueltos relevantes
-- [Síntoma] — [causa raíz] — [solución / prevención].
+- Cada fase requiere aprobación explícita antes de empezar; el silencio no autoriza.
+- Sin push, merge a `principal`, release ni despliegue sin autorización.
+- Recursos externos solo con licencia verificada y registrada.
+- Funciones locales (guardado, cotización, perfil) se presentan como demostración.
 
 ## Preferencias de colaboración
-- Preferir cambios pequeños y explicaciones claras.
-- Antes de decisiones irreversibles o fuera del alcance, pedir confirmación.
-- No asumir datos reales, secretos, contenido legal ni servicios contratados.
+- Respuestas en español; informe de 8 puntos al cerrar cada fase.
+- Explicar limitaciones técnicas con alternativas y recomendación, sin ocultarlas.
 
 ## Estado actual
-- Fase: [idea / diseño / desarrollo / QA / lanzamiento / mantenimiento].
-- Hecho: [resumen breve].
-- Próximo: [siguiente paso].
-- Bloqueos: [ninguno o detalle].
-
-## Mantenimiento
-Eliminar notas obsoletas. Mover decisiones arquitectónicas vigentes a `CONTEXT.md`; registrar cambios temporales en el sistema de issues/PR, no aquí.
-
-El estado vivo (tarea activa, traspasos y auditorías) no se guarda aquí: vive en `.agent-state/CURRENT_TASK.md`, `.agent-state/HANDOFF.md` y `.agent-state/QA_REPORT.md`. No dupliques esa información en este archivo.
+- Fase: 1 (fundamentos) completada a falta de aprobación.
+- Bloqueo: decisión sobre el modelo 3D base (calidad visual del candidato CC0).
