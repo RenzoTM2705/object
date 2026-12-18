@@ -10,8 +10,8 @@ Cada fase se trabaja en su rama, se integra en `develop` con `--no-ff` y **requi
 | 3 Preparación e integración 3D | `feat/escena-3d` | GLB preparado y optimizado, escena R3F, luces, controles | Aprobada e integrada |
 | 4 Motor de personalización | `feat/motor-personalizacion` | Selección, color, material, textura, accesorios, resaltado | Aprobada e integrada |
 | 5 Experiencia avanzada | `feat/experiencia-avanzada` | Vistas, encuadre de pieza, comparación, transiciones | Aprobada e integrada |
-| 6 Guardado y compartición | `feat/guardado-compartir` | IndexedDB, enlaces `?c=v1.<deflate+base64url>` | Hecha, pendiente de aprobación |
-| 7 Exportación y cotización | `feat/exportacion-cotizacion` | 3 formatos PNG, resumen, cotización demo | — |
+| 6 Guardado y compartición | `feat/guardado-compartir` | IndexedDB, enlaces `?c=v1.<deflate+base64url>` | Aprobada e integrada |
+| 7 Exportación y cotización | `feat/exportacion-cotizacion` | 3 formatos PNG, resumen, cotización demo | Hecha, pendiente de aprobación |
 | 8 Calidad y optimización | `fix/calidad`, `feat/optimizacion` | QA, accesibilidad, rendimiento | — |
 | 9 Documentación y despliegue | `doc/despliegue` | README, Vercel (con autorización) | — |
 

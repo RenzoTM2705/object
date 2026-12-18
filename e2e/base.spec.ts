@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import { expect, test, type Page } from '@playwright/test'
 
 /** El editor visible: flotante en escritorio, cajón en móvil. */
@@ -128,6 +129,46 @@ test('guarda un diseño y lo vuelve a abrir', async ({ page }) => {
   await expect(dialog).toBeHidden()
   await choosePart(page, 'Paneles laterales')
   await expect(editor(page).getByText('Ante, oliva')).toBeVisible()
+})
+
+test('descarga la ficha técnica en PNG', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('canvas')).toBeVisible()
+  await page.getByRole('button', { name: 'Cotizar' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Resumen y cotización' })
+  await expect(dialog.getByText('Paneles laterales')).toBeVisible()
+
+  const download = page.waitForEvent('download')
+  await dialog.getByRole('button', { name: /Ficha técnica/ }).click()
+  const file = await download
+  expect(file.suggestedFilename()).toBe('meridiano-ficha.png')
+  const bytes = await readFile((await file.path())!)
+  // Cabecera PNG y tamaño de la ficha (ancho y alto en la cabecera IHDR).
+  expect(bytes.subarray(1, 4).toString()).toBe('PNG')
+  expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([1240, 1754])
+})
+
+test('valida la solicitud de cotización y confirma que es una demo', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Cotizar' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Resumen y cotización' })
+
+  await dialog.getByRole('button', { name: 'Preparar solicitud' }).click()
+  await expect(dialog.getByText('Revisa los campos marcados.')).toBeVisible()
+  await expect(dialog.getByLabel('Nombre')).toBeFocused()
+
+  await dialog.getByLabel('Nombre').fill('Ana Ruiz')
+  await dialog.getByLabel('Correo electrónico').fill('ana@ejemplo.com')
+  await dialog.getByLabel('Empresa', { exact: true }).check()
+  await dialog.getByRole('button', { name: 'Preparar solicitud' }).click()
+  await expect(dialog.getByText('Escribe el nombre de la empresa.')).toBeVisible()
+
+  await dialog.getByRole('textbox', { name: 'Empresa' }).fill('Taller Sur')
+  await dialog.getByLabel('Pares').fill('24')
+  await dialog.getByRole('button', { name: 'Preparar solicitud' }).click()
+  await expect(dialog.getByText('Solicitud preparada')).toBeVisible()
+  await expect(dialog.getByText('Ana Ruiz, Taller Sur')).toBeVisible()
+  await expect(dialog.getByText(/24 pares/)).toBeVisible()
 })
 
 test('carga la zapatilla en 3D', async ({ page }) => {

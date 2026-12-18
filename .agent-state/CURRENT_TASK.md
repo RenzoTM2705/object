@@ -1,25 +1,25 @@
 # CURRENT_TASK.md
 
 ## Objetivo actual
-Fase 6: guardado y compartición.
+Fase 7: exportación y cotización.
 
 ## Estado
-- Fase: desarrollo — Fase 6 terminada, pendiente de aprobación.
-- Rama: `feat/guardado-compartir` (sin merge a `develop`).
+- Fase: desarrollo — Fase 7 terminada, pendiente de aprobación.
+- Rama: `feat/exportacion-cotizacion` (sin merge a `develop`).
 
 ## Trabajo completado
-- [x] Fase 5 integrada en `develop`; ramas renombradas a main, develop y feat/fix/doc.
-- [x] Enlaces `?c=v1.` con diferencias comprimidas, validados y acotados.
-- [x] URL y borrador sincronizados; arranque desde enlace o borrador.
-- [x] Mis diseños en IndexedDB (guardar, abrir deshacible, eliminar con confirmación).
-- [x] Compartir (hoja nativa o portapapeles) y avisos accesibles.
-- [x] Pruebas unitarias (enlaces, diseños) y e2e (enlace, enlace dañado, guardar y abrir).
+- [x] Fase 6 integrada en `develop`.
+- [x] Resumen del diseño por idioma (`summary.ts`).
+- [x] Captura del visor a tamaño fijo y composición de 3 PNG (cuadrada, horizontal, ficha).
+- [x] Cotización de demostración validada, sin guardar ni enviar.
+- [x] Botón Cotizar en la cabecera y diálogo Resumen y cotización.
+- [x] Pruebas unitarias (resumen, cotización) y e2e (descarga de ficha, formulario).
 
 ## Próxima acción
-Aprobación de la Fase 6; después, merge `--no-ff` a `develop` y Fase 7 (exportación y cotización).
+Aprobación de la Fase 7; después, merge `--no-ff` a `develop` y Fase 8 (calidad y optimización).
 
 ## Bloqueos y decisiones pendientes
-- Aprobación de la Fase 6.
+- Aprobación de la Fase 7.
 
 ## Última actualización
 - Fecha: 2026-12-18

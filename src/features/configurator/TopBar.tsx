@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { DesignsDialog } from '@/features/designs/DesignsDialog'
+import { QuoteDialog } from '@/features/export/QuoteDialog'
 import { shareCurrentDesign } from '@/features/designs/share'
 import { LocaleSwitch } from '@/app/LocaleSwitch'
 import { Monograma } from '@/components/Monograma'
@@ -31,6 +32,7 @@ export function TopBar() {
   const canRedo = useConfigurator((s) => s.future.length > 0)
   const { undo, redo, reset } = configuratorStore.getState()
   const [designsOpen, setDesignsOpen] = useState(false)
+  const [quoteOpen, setQuoteOpen] = useState(false)
 
   return (
     <header className="flex h-14 shrink-0 items-center gap-1.5 border-b border-linea px-3 sm:gap-3 sm:px-4 lg:h-16 lg:gap-7 lg:px-7">
@@ -39,7 +41,8 @@ export function TopBar() {
         <span className="hidden text-lg font-extrabold tracking-[-0.045em] sm:inline">OBJECT</span>
         <span className="sr-only sm:hidden">OBJECT</span>
       </div>
-      <h1 className="min-w-0 truncate font-serif text-xl lg:text-titulo">{modelName}</h1>
+      {/* En móvil el nombre del modelo cede su sitio a la llamada principal. */}
+      <h1 className="sr-only min-w-0 truncate font-serif text-xl sm:not-sr-only lg:text-titulo">{modelName}</h1>
 
       <nav aria-label={t.history.label} className="ml-auto flex items-center lg:gap-2">
         <HistoryButton label={t.history.undo} icon={<IconUndo />} disabled={!canUndo} onClick={undo} />
@@ -50,7 +53,15 @@ export function TopBar() {
         <HistoryButton label={t.designs.open} icon={<IconDesigns />} onClick={() => setDesignsOpen(true)} />
         <HistoryButton label={t.share.button} icon={<IconShare />} onClick={() => void shareCurrentDesign(t.share.title(modelName))} />
       </div>
+      <button
+        type="button"
+        onClick={() => setQuoteOpen(true)}
+        className="shrink-0 rounded-pieza bg-cobalto px-3 py-1.5 text-etiqueta text-papel hover:bg-cobalto/90 lg:px-4"
+      >
+        {t.quote.cta}
+      </button>
       <DesignsDialog open={designsOpen} onClose={() => setDesignsOpen(false)} />
+      <QuoteDialog open={quoteOpen} onClose={() => setQuoteOpen(false)} />
       <LocaleSwitch />
     </header>
   )

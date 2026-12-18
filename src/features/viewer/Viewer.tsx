@@ -5,6 +5,7 @@ import { AgXToneMapping } from 'three'
 import { Poster } from '@/features/configurator/Poster'
 import { useMessages } from '@/i18n/locale'
 import { CameraRig } from './CameraRig'
+import { SceneCapture } from './SceneCapture'
 import { ShoeModel } from './ShoeModel'
 
 /** Centro aproximado de la zapatilla (m): la órbita gira alrededor de él. */
@@ -32,6 +33,7 @@ export function Viewer({ onReady }: { onReady?: () => void }) {
       <ambientLight intensity={0.15} />
       <directionalLight position={[0.6, 1.2, 0.8]} intensity={0.9} />
       <CameraRig target={TARGET} minDistance={MIN_DISTANCE} />
+      <SceneCapture />
 
       <Suspense fallback={null}>
         <ShoeModel />
