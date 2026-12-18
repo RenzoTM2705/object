@@ -4,6 +4,7 @@ import { MobileDrawer } from '@/features/configurator/MobileDrawer'
 import { PartPanel } from '@/features/configurator/PartPanel'
 import { Stage } from '@/features/configurator/Stage'
 import { TopBar } from '@/features/configurator/TopBar'
+import { NoticeToast } from './NoticeToast'
 
 export function App() {
   const locale = useLocaleStore((s) => s.locale)
@@ -22,6 +23,7 @@ export function App() {
           <MobileDrawer />
         </main>
       </div>
+      <NoticeToast />
     </div>
   )
 }

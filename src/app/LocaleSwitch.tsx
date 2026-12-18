@@ -19,7 +19,7 @@ export function LocaleSwitch() {
           aria-pressed={locale === code}
           aria-label={t.locale[code]}
           onClick={() => setLocale(code)}
-          className="px-2 py-1 uppercase text-tinta-suave aria-pressed:text-tinta aria-pressed:underline underline-offset-4 decoration-cobalto decoration-2"
+          className="px-1.5 py-1 uppercase text-tinta-suave sm:px-2 aria-pressed:text-tinta aria-pressed:underline underline-offset-4 decoration-cobalto decoration-2"
         >
           {code}
         </button>
