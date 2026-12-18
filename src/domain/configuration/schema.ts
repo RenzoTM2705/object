@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z } from '@/domain/zod'
 
 /** Versión actual del esquema. Cambiarla exige añadir una migración. */
 export const CONFIGURATION_SCHEMA_VERSION = 1

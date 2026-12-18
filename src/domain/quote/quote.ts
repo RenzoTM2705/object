@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z } from '@/domain/zod'
 
 /**
  * Solicitud de cotización de demostración. Se valida en el cliente y no se

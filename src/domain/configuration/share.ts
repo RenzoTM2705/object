@@ -1,5 +1,5 @@
 import { deflateSync, inflateSync, strFromU8, strToU8 } from 'fflate'
-import { z } from 'zod'
+import { z } from '@/domain/zod'
 import type { ProductDefinition } from '@/domain/product/types'
 import { createDefaultConfiguration, normalizeConfiguration, type NormalizeResult } from './configuration'
 import { CONFIGURATION_SCHEMA_VERSION, type Configuration } from './schema'
