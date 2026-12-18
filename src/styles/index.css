@@ -16,6 +16,7 @@
   --color-linea: #c3c7c2;       /* divisores decorativos */
   --color-control: #777d78;     /* bordes de controles (≥3:1) */
   --color-cobalto: #2f45c8;     /* selección y foco (6:1) */
+  --color-error: #a4262c;       /* errores de formulario (6,4:1 sobre papel) */
 
   --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'Newsreader Variable', ui-serif, Georgia, serif;
