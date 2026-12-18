@@ -66,13 +66,18 @@ public/textures/  relieves de material (WebP)
 ```bash
 E:\Blender\blender.exe -b --factory-startup --python scripts/blender/preparar_zapatilla.py -- <fuente.glb> <tmp>/zapatilla-alta.glb
 E:\Blender\blender.exe -b --factory-startup --python scripts/blender/anadir_accesorios.py -- <tmp>/zapatilla-alta.glb <tmp>/zapatilla-acc.glb
-pnpm exec gltf-transform optimize <tmp>/zapatilla-acc.glb public/models/zapatilla-alta.glb \
+pnpm exec gltf-transform optimize <tmp>/zapatilla-acc.glb <tmp>/opt.glb \
   --texture-compress webp --texture-size 1024 --compress meshopt \
   --join false --palette false --instance false --flatten false --simplify false
+# Fase 8: mitad de vértices con error ≤ 0,05 % y bordes fijos (sin grietas entre piezas),
+# y oclusión a 512 px (es de baja frecuencia). 722 KB → 464 KB, 0,1 % de píxeles distintos.
+pnpm exec gltf-transform simplify <tmp>/opt.glb <tmp>/simp.glb --ratio 0.5 --error 0.0005 --lock-border true
+pnpm exec gltf-transform resize <tmp>/simp.glb <tmp>/res.glb --width 512 --height 512 --pattern oclusion
+pnpm exec gltf-transform meshopt <tmp>/res.glb public/models/zapatilla-alta.glb
 ```
 `anadir_accesorios.py` modela los cabos del cordón, los herretes y la placa del talón (sin UV: el relieve es triplanar).
 
-Relieves de material (mapas de normales propios, 512 px WebP):
+Relieves de material (mapas de normales propios; se calculan a 512 px y se guardan a 256 px WebP, 125 KB los seis):
 ```bash
 E:\Blender\blender.exe -b --factory-startup --python scripts/texturas/generar_relieves.py -- <ruta absoluta>/public/textures/relieves
 ```
