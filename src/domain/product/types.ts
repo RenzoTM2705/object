@@ -75,6 +75,14 @@ export interface AccessoryDefinition {
   readonly enabledByDefault: boolean
 }
 
+/** Vista de cámara predefinida. */
+export interface CameraView {
+  readonly id: string
+  readonly label: LocalizedText
+  /** Dirección desde el centro del producto hacia la cámara (coordenadas de escena, Y arriba). */
+  readonly direction: readonly [number, number, number]
+}
+
 export interface ProductDefinition {
   readonly id: string
   /** Nombre propio del modelo (no se traduce). */
@@ -86,6 +94,8 @@ export interface ProductDefinition {
   readonly accessories: readonly AccessoryDefinition[]
   readonly materials: Readonly<Record<string, MaterialPreset>>
   readonly palette: readonly ColorSwatch[]
+  /** La primera es la vista inicial. */
+  readonly views: readonly CameraView[]
 }
 
 /** Estado elegido para una pieza. */

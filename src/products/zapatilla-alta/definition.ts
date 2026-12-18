@@ -61,6 +61,15 @@ export const zapatillaAlta: ProductDefinition = {
     { id: 'herretes', groupId: 'detalles', label: { es: 'Herretes', en: 'Aglets' }, description: { es: 'Puntas rígidas de los cordones', en: 'Rigid lace tips' }, meshNames: ['herretes'], materialIds: ['metal-cepillado', 'metal-pulido', 'acetato'], allowCustomColor: true, defaults: { materialId: 'metal-cepillado', color: '#c4c4c6' } },
     { id: 'placa', groupId: 'detalles', label: { es: 'Placa del talón', en: 'Heel plate' }, description: { es: 'Placa trasera con el monograma O', en: 'Rear plate with the O monogram' }, meshNames: ['placa'], materialIds: ['metal-cepillado', 'metal-pulido', 'cuero-liso', 'acetato'], allowCustomColor: true, defaults: { materialId: 'metal-cepillado', color: '#c4c4c6' } },
   ],
+  // La punta mira a +X y el costado exterior a +Z.
+  views: [
+    { id: 'tres-cuartos', label: { es: '3/4', en: '3/4' }, direction: [0.5, 0.19, 0.86] },
+    { id: 'lateral', label: { es: 'Exterior', en: 'Outer side' }, direction: [0, 0.08, 1] },
+    { id: 'medial', label: { es: 'Interior', en: 'Inner side' }, direction: [0, 0.08, -1] },
+    { id: 'frontal', label: { es: 'Frente', en: 'Front' }, direction: [1, 0.2, 0] },
+    { id: 'trasera', label: { es: 'Trasera', en: 'Back' }, direction: [-1, 0.2, 0] },
+    { id: 'superior', label: { es: 'Arriba', en: 'Top' }, direction: [0.02, 1, 0.2] },
+  ],
   accessories: [
     { id: 'herretes', label: { es: 'Cabos con herretes', en: 'Lace ends with aglets' }, description: { es: 'Extremos sueltos del cordón con punta', en: 'Loose lace ends with tips' }, meshNames: ['cabos', 'herretes'], partIds: ['herretes'], enabledByDefault: true },
     { id: 'placa', label: { es: 'Placa del talón', en: 'Heel plate' }, description: { es: 'Monograma O en la parte trasera', en: 'O monogram on the back' }, meshNames: ['placa'], partIds: ['placa'], enabledByDefault: false },
