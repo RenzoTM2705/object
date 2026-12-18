@@ -5,10 +5,10 @@ Fase 5: experiencia avanzada.
 
 ## Estado
 - Fase: desarrollo — Fase 5 terminada, pendiente de aprobación.
-- Rama: `mejora/experiencia-avanzada` (sin merge a `desarrollo`).
+- Rama: `feat/experiencia-avanzada` (sin merge a `develop`).
 
 ## Trabajo completado
-- [x] Fase 4 integrada en `desarrollo` (merge `--no-ff`).
+- [x] Fase 4 integrada en `develop` (merge `--no-ff`).
 - [x] Vistas predefinidas con vuelo de cámara.
 - [x] Encuadre automático de la pieza elegida (desactivable y persistente).
 - [x] Comparación antes/después con referencia fijable.
@@ -16,7 +16,7 @@ Fase 5: experiencia avanzada.
 - [x] Pruebas unitarias (cámara) y e2e (vistas y comparación).
 
 ## Próxima acción
-Aprobación de la Fase 5; después, merge `--no-ff` a `desarrollo` y Fase 6 (guardado y compartición).
+Aprobación de la Fase 5; después, merge `--no-ff` a `develop` y Fase 6 (guardado y compartición).
 
 ## Bloqueos y decisiones pendientes
 - Aprobación de la Fase 5.

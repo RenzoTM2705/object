@@ -112,11 +112,11 @@ Si el proyecto usa pnpm o yarn, usa el comando equivalente definido por su lockf
 - En backend, valida y autoriza en servidor siempre; el frontend es solo UX. Nunca confíes en datos que vienen del cliente.
 
 ## Git
-Nomenclatura obligatoria en español (divergencia de la plantilla registrada en `MEMORY.md`).
+Ramas con nombres estándar y descripción en español; commits en español (divergencia de la plantilla registrada en `MEMORY.md`).
 
-- Ramas: `principal` (estable, solo recibe merges al cierre), `desarrollo` (integración) y ramas de tarea con prefijo `funcionalidad/`, `correccion/`, `mejora/`, `diseno/`, `optimizacion/`, `documentacion/`, `pruebas/`, `configuracion/`. Minúsculas y guiones, nombres descriptivos.
+- Ramas: `main` (estable, solo recibe merges al cierre), `develop` (integración) y ramas de tarea `feat/`, `fix/` o `doc/` seguidas de un nombre en español, en minúsculas y con guiones (p. ej. `feat/guardado-compartir`, `fix/cota-movil`).
 - Commits: `tipo: descripción` con tipos `añadir`, `corregir`, `mejorar`, `diseñar`, `optimizar`, `documentar`, `probar`, `configurar`, `refactorizar`, `eliminar`. Pequeños, un cambio por commit, sin co-autorías automáticas.
-- Merges a `desarrollo` con `--no-ff`. Nunca se desarrolla sobre `principal`.
+- Merges a `develop` con `--no-ff`. Nunca se desarrolla sobre `main`.
 - No hagas push, merge, release ni deploy sin autorización explícita. Cada fase del roadmap requiere aprobación antes de empezar.
 - No reescribas historial compartido ni uses `git push --force` sin autorización expresa.
 - No incluyas archivos `.env`, credenciales, datos reales de clientes ni artefactos generados innecesarios.

@@ -1,19 +1,19 @@
 # Plan de implementación (roadmap)
 
-Cada fase se trabaja en su rama, se integra en `desarrollo` con `--no-ff` y **requiere aprobación explícita** antes de empezar.
+Cada fase se trabaja en su rama, se integra en `develop` con `--no-ff` y **requiere aprobación explícita** antes de empezar.
 
 | Fase | Rama | Entregable | Estado |
 |---|---|---|---|
 | 0 Inspección y planificación | — | Plan y decisiones | Aprobada |
-| 1 Fundamentos | `configuracion/base-proyecto` | Base funcional, arquitectura de estado, modelo segmentado | Aprobada e integrada |
-| 2 Dirección de arte e interfaz | `diseno/sistema-visual` | Sistema visual, panel, editor contextual, responsive | Aprobada e integrada |
-| 3 Preparación e integración 3D | `funcionalidad/escena-3d` | GLB preparado y optimizado, escena R3F, luces, controles | Aprobada e integrada |
-| 4 Motor de personalización | `funcionalidad/motor-personalizacion` | Selección, color, material, textura, accesorios, resaltado | Aprobada e integrada |
-| 5 Experiencia avanzada | `mejora/experiencia-avanzada` | Vistas, encuadre de pieza, comparación, transiciones | Hecha, pendiente de aprobación |
-| 6 Guardado y compartición | `funcionalidad/guardado-compartir` | IndexedDB, enlaces `?c=v1.<deflate+base64url>` | — |
-| 7 Exportación y cotización | `funcionalidad/exportacion-cotizacion` | 3 formatos PNG, resumen, cotización demo | — |
-| 8 Calidad y optimización | `pruebas/calidad`, `optimizacion/…` | QA, accesibilidad, rendimiento | — |
-| 9 Documentación y despliegue | `documentacion/despliegue` | README, Vercel (con autorización) | — |
+| 1 Fundamentos | `feat/base-proyecto` | Base funcional, arquitectura de estado, modelo segmentado | Aprobada e integrada |
+| 2 Dirección de arte e interfaz | `feat/sistema-visual` | Sistema visual, panel, editor contextual, responsive | Aprobada e integrada |
+| 3 Preparación e integración 3D | `feat/escena-3d` | GLB preparado y optimizado, escena R3F, luces, controles | Aprobada e integrada |
+| 4 Motor de personalización | `feat/motor-personalizacion` | Selección, color, material, textura, accesorios, resaltado | Aprobada e integrada |
+| 5 Experiencia avanzada | `feat/experiencia-avanzada` | Vistas, encuadre de pieza, comparación, transiciones | Aprobada e integrada |
+| 6 Guardado y compartición | `feat/guardado-compartir` | IndexedDB, enlaces `?c=v1.<deflate+base64url>` | En curso |
+| 7 Exportación y cotización | `feat/exportacion-cotizacion` | 3 formatos PNG, resumen, cotización demo | — |
+| 8 Calidad y optimización | `fix/calidad`, `feat/optimizacion` | QA, accesibilidad, rendimiento | — |
+| 9 Documentación y despliegue | `doc/despliegue` | README, Vercel (con autorización) | — |
 
 ## Spike del modelo 3D (Fase 1)
 
