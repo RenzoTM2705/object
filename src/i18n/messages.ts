@@ -15,6 +15,7 @@ const es = {
   },
   panel: {
     label: 'Piezas del producto',
+    accessories: 'Accesorios',
   },
   editor: {
     material: 'Material',
@@ -51,6 +52,7 @@ const en: Messages = {
   },
   panel: {
     label: 'Product parts',
+    accessories: 'Accessories',
   },
   editor: {
     material: 'Material',
