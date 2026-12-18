@@ -67,7 +67,7 @@ Móvil y tablet (<1024 px)
 ## 6. Visor 3D (Fase 3)
 
 - La pieza se elige también con un clic sobre la malla. Un arrastre de más de 5 px gira la cámara y no selecciona.
-- Al pasar el cursor, la pieza recibe un leve tinte cobalto (emisivo 0,05) y el cursor cambia a mano.
+- Al pasar el cursor, la pieza se aclara levemente (emisivo blanco 0,07), salvo si ya está seleccionada; así nunca falsea el color elegido y el cursor cambia a mano.
 - La línea de cota sigue a la pieza al girar: apunta al punto de su superficie más orientado a la cámara y más cercano a su centro.
 - La cámara se ajusta al aspecto del lienzo, de modo que en móvil vertical se aleja para que la zapatilla quepa.
 - **Mientras carga o si falla WebGL** se muestra `public/provisional/zapatilla.webp` en gris, con el progreso o con un aviso. La configuración sigue funcionando desde la lista.

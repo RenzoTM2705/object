@@ -1,7 +1,8 @@
 import { Color, MeshPhysicalMaterial, type MeshStandardMaterial } from 'three'
 import type { MaterialPreset } from '@/domain/product/types'
 
-const HOVER_TINT = new Color('#2f45c8')
+/** El resaltado aclara la pieza sin teñirla: el color que se ve es el elegido. */
+const HOVER_LIGHT = new Color('#ffffff')
 
 /**
  * Material propio de una pieza: hereda del GLB los mapas de relieve y
@@ -34,6 +35,6 @@ export function applyPartState(
   material.sheen = preset.sheen ?? 0
   material.sheenColor.set(hex).lerp(new Color('#ffffff'), 0.35)
   material.clearcoat = preset.clearcoat ?? 0
-  material.emissive.copy(HOVER_TINT)
-  material.emissiveIntensity = hovered ? 0.05 : 0
+  material.emissive.copy(HOVER_LIGHT)
+  material.emissiveIntensity = hovered ? 0.07 : 0
 }

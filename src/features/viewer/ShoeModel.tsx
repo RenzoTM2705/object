@@ -50,11 +50,11 @@ export function ShoeModel() {
   // Aplica la configuración a los materiales sin re-renderizar React.
   useEffect(() => {
     const sync = () => {
-      const { configuration, hoveredPartId } = configuratorStore.getState()
+      const { configuration, hoveredPartId, selectedPartId } = configuratorStore.getState()
       for (const { partId, material } of parts) {
         const state = configuration.parts[partId]
         const preset = state && product.materials[state.materialId]
-        if (state && preset) applyPartState(material, preset, state.color, partId === hoveredPartId)
+        if (state && preset) applyPartState(material, preset, state.color, partId === hoveredPartId && partId !== selectedPartId)
       }
       invalidate()
     }
