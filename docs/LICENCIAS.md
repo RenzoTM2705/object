@@ -3,6 +3,6 @@
 | Recurso | Fuente | Licencia | Uso | Estado |
 |---|---|---|---|---|
 | High-top sneaker (GLB) | [Innerscene](https://www.innerscene.com/tools/library/3d-parts/high-top-sneaker-4b72f763) | CC0 1.0 (declarada en la ficha y en los metadatos del GLB) | Candidato a modelo base | En evaluación; no incluido en el repo |
-| zapatilla-ejemplo.glb | Aportado por el usuario | Sin verificar | Candidato a modelo base | Pendiente de origen y licencia; no incluido en el repo |
+| zapatilla-ejemplo.glb | Generado por el usuario con Meshy AI (plan gratuito), editado con IA a partir de una zapatilla original | CC BY 4.0 según la ayuda y la página de precios de Meshy: uso comercial permitido **con atribución a Meshy**. Los Términos de Uso (sección 3.2) podrían atribuir la propiedad a Meshy en el plan gratuito: por verificar antes de un uso comercial | Modelo base elegido | Atribución obligatoria en la app y el README. Pendiente: confirmar qué zapatilla sirvió de referencia (riesgo de diseño de marca) |
 
 Ningún recurso externo se incorpora al repositorio sin aprobación y sin registrarse aquí.
