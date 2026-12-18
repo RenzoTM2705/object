@@ -38,6 +38,8 @@ export interface PartGroup {
 export interface PartDefinition {
   readonly id: string
   readonly label: LocalizedText
+  /** Qué abarca la pieza, en una frase. */
+  readonly description: LocalizedText
   readonly groupId: string
   /** Nombres de las mallas del GLB que forman esta pieza. */
   readonly meshNames: readonly string[]
@@ -57,6 +59,8 @@ export interface AccessoryDefinition {
 
 export interface ProductDefinition {
   readonly id: string
+  /** Nombre propio del modelo (no se traduce). */
+  readonly name: string
   readonly label: LocalizedText
   readonly modelUrl: string
   readonly groups: readonly PartGroup[]
