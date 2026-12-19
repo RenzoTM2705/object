@@ -106,3 +106,12 @@ Móvil y tablet (<1024 px)
   - **Tu diseño:** piezas visibles agrupadas, con material y color, y los accesorios activos.
   - **Descargar imagen:** cuadrada 1080×1080 (redes), horizontal 1920×1080 (presentaciones) y ficha técnica 1240×1754 (imagen, lista de piezas y enlace completo al diseño). Se encuadra la zapatilla entera desde el ángulo actual, con supermuestreo ×2, sin resaltado ni comparación. Sin 3D, se explica que no se puede descargar.
   - **Solicitar cotización:** nombre, correo, particular o empresa (la empresa se pide solo entonces), pares (1–10.000) y comentario. Validación al enviar, errores bajo cada campo y foco en el primero. La confirmación repite los datos y dice que nada se ha enviado ni guardado.
+
+## 11. Accesibilidad y dispositivos (Fase 8)
+
+- **Visor con teclado:** el lienzo 3D es enfocable (Tab). Flechas: girar 15° en horizontal y 10° en vertical; + y −: acercar o alejar. Respeta los mismos límites que el ratón.
+- **Ayuda del visor:** en pantallas táctiles dice «toca» y «pellizca»; con ratón, menciona las flechas.
+- **Idioma:** los botones muestran «ES» y «EN» y se anuncian como «ES, Español» y «EN, English».
+- **Interruptores:** foco visible en la propia pista.
+- **Pantallas de 320 px:** la cabecera se compacta sin desplazamiento horizontal.
+- **Tableta:** en vertical usa el cajón inferior; en horizontal, el panel lateral, con interacción táctil.
