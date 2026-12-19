@@ -1,6 +1,7 @@
 import {
   Color,
   DataTexture,
+  FrontSide,
   MeshPhysicalMaterial,
   NoColorSpace,
   RGBAFormat,
@@ -72,14 +73,15 @@ if (reliefStrength > 0.0) {
  */
 export function createPartMaterial(source: MeshStandardMaterial): MeshPhysicalMaterial {
   const material = new MeshPhysicalMaterial({
-    normalMap: source.normalMap,
-    normalScale: source.normalScale.clone(),
-    aoMap: source.aoMap,
+    // Un modelo importado puede traer materiales sin mapas (p. ej. MeshBasicMaterial).
+    normalMap: source.normalMap ?? null,
+    aoMap: source.aoMap ?? null,
     aoMapIntensity: 1,
-    side: source.side,
+    side: source.side ?? FrontSide,
     sheenRoughness: 0.75,
     clearcoatRoughness: 0.35,
   })
+  if (source.normalScale) material.normalScale.copy(source.normalScale)
   material.name = source.name
   const uniforms: ReliefUniforms = {
     reliefMap: { value: FLAT_NORMAL },

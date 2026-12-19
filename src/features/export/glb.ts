@@ -5,6 +5,7 @@ import {
   Matrix4,
   Mesh,
   MeshPhysicalMaterial,
+  PropertyBinding,
   Scene,
   type MeshStandardMaterial,
   type Object3D,
@@ -52,12 +53,17 @@ function asPng(texture: Texture, cache: Map<Texture, Texture>): Texture {
 
 const SHEEN_LIGHT = new Color('#ffffff')
 
-/** Nombre único dentro del archivo («Cordones», «Cordones 2»…). */
-function uniqueName(name: string, used: Set<string>): string {
+/**
+ * Nombre único dentro del archivo («Cordones», «Cordones 2»…). Se compara tal
+ * como lo dejará GLTFLoader al reabrirlo (espacios → «_»), que es el nombre
+ * que se guarda en la definición de un modelo importado.
+ */
+function uniqueName(name: string, used: Set<string>): { name: string; loaded: string } {
   let candidate = name
-  for (let n = 2; used.has(candidate); n++) candidate = `${name} ${n}`
-  used.add(candidate)
-  return candidate
+  for (let n = 2; used.has(PropertyBinding.sanitizeNodeName(candidate)); n++) candidate = `${name} ${n}`
+  const loaded = PropertyBinding.sanitizeNodeName(candidate)
+  used.add(loaded)
+  return { name: candidate, loaded }
 }
 
 export interface GlbExport {
@@ -124,10 +130,11 @@ export async function exportDesignGlb(
       if (original.aoMap) material.aoMap = asPng(original.aoMap, textures)
       const geometry = plainGeometry(source.geometry as BufferGeometry)
       const mesh = new Mesh(geometry, material)
-      mesh.name = uniqueName(row.part, used)
+      const unique = uniqueName(row.part, used)
+      mesh.name = unique.name
       new Matrix4().multiplyMatrices(toModel, source.matrixWorld).decompose(mesh.position, mesh.quaternion, mesh.scale)
       scene.add(mesh)
-      names.push(mesh.name)
+      names.push(unique.loaded)
       created.push({ geometry, material })
     }
     renamed.set(part.id, names)

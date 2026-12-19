@@ -5,17 +5,19 @@ import { MobileDrawer } from '@/features/configurator/MobileDrawer'
 import { PartPanel } from '@/features/configurator/PartPanel'
 import { Stage } from '@/features/configurator/Stage'
 import { TopBar } from '@/features/configurator/TopBar'
+import { PrepareModelDialog } from '@/features/import/PrepareModelDialog'
 import { NoticeToast } from './NoticeToast'
 
 export function App() {
   const locale = useLocaleStore((s) => s.locale)
   const t = useMessages()
   const modelName = useConfigurator((s) => s.product.name)
+  const own = useConfigurator((s) => s.product.origin === 'importado')
 
   useEffect(() => {
     document.documentElement.lang = locale
-    document.title = t.documentTitle(modelName)
-  }, [locale, t, modelName])
+    document.title = t.documentTitle(modelName, own)
+  }, [locale, t, modelName, own])
 
   return (
     <div className="flex h-dvh flex-col">
@@ -27,6 +29,7 @@ export function App() {
           <MobileDrawer />
         </main>
       </div>
+      <PrepareModelDialog />
       <NoticeToast />
     </div>
   )
