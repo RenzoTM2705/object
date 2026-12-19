@@ -44,12 +44,6 @@ export const IconCompare = () => (
   </svg>
 )
 
-export const IconPin = () => (
-  <svg {...base}>
-    <path d="M7 3.5h6M8 3.5v5l-2.5 3h9L12 8.5v-5M10 11.5v5" />
-  </svg>
-)
-
 export const IconShare = () => (
   <svg {...base}>
     <path d="M10 12.5V3.5M6.5 7 10 3.5 13.5 7" />

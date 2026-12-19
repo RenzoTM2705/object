@@ -84,7 +84,7 @@ Móvil y tablet (<1024 px)
 
 - **Vistas:** barra inferior del visor con 3/4, Exterior, Interior, Frente, Trasera y Arriba. La cámara vuela en 0,8 s rodeando la zapatilla (interpolación esférica, nunca la atraviesa). Cualquier gesto interrumpe el vuelo. Las vistas se declaran en la definición del producto.
 - **Encuadre de pieza:** al elegir una pieza, la cámara se orienta hacia donde mira la pieza y se acerca según su tamaño y el del lienzo. Las piezas interiores (forro, plantilla) se miran desde arriba. Se desactiva con el interruptor «Encuadrar pieza» (se recuerda entre visitas).
-- **Comparar:** mientras se mantiene pulsado «Comparar» (ratón, toque o Espacio/Intro), el visor muestra el diseño original y un aviso discontinuo en cobalto lo indica. El botón de chincheta fija la combinación actual como referencia; desde entonces se compara con ella. En móvil, Comparar va arriba, junto al interruptor de encuadre.
+- **Comparar:** mientras se mantiene pulsado «Comparar» (ratón, toque o Espacio/Intro), el visor muestra el diseño original y un aviso discontinuo en cobalto lo indica. En móvil, Comparar va arriba, junto al interruptor de encuadre.
 - **Transiciones:** el color y el acabado cambian con una transición de ~0,3 s, también al comparar. Con movimiento reducido, cámara y materiales cambian al instante.
 - El texto de ayuda sin pieza elegida sube a la esquina superior izquierda del visor para dejar sitio a la barra.
 
@@ -121,7 +121,7 @@ Móvil y tablet (<1024 px)
 - **Exportar:** «Exportar» → «Descargar modelo 3D» → «Archivo GLB». Una malla con nombre por pieza (los accesorios desactivados no se incluyen) y un material por pieza con el nombre «Pieza · Material color». Una nota avisa de que el relieve de los tejidos no viaja. Mientras el modelo carga, el botón dice «Cargando el modelo…» y está desactivado.
 - **Abrir:** «Mis diseños» → «Abrir archivo GLB», o soltar el archivo sobre el visor (un recuadro discontinuo cobalto lo indica). Un GLB exportado desde OBJECT se aplica como un paso deshacible; cualquier otro abre «Preparar modelo». Cada error tiene su aviso: no es un GLB, dañado, más de 25 MB, compresión Draco o KTX2, extensión no compatible.
 - **Preparar modelo:** nombre del modelo y una fila por malla con su color original, nombre de pieza, grupo (con sugerencias de los ya escritos) y casilla «Editable». Las piezas no editables conservan su aspecto. Si solo hay una malla se explica cómo separarla. Se avisa de que el modelo solo vive en este navegador.
-- **Con un modelo propio abierto:** el título de la pestaña, la etiqueta del visor y las ayudas hablan de «el modelo»; no se muestra la imagen fija de la zapatilla ni la atribución de Meshy. «Compartir» explica que hay que descargar el GLB. «Volver a Zancada» (barra superior desde 640 px y en «Mis diseños») recupera el diseño de la demo que había.
+- **Con un modelo propio abierto:** el título de la pestaña, la etiqueta del visor y las ayudas hablan de «el modelo»; no se muestra la imagen fija de la zapatilla ni la atribución de Meshy. «Compartir» explica que hay que descargar el GLB. Al recargar la página sigue abierto, con su diseño (Fase 13). Para volver a Zancada: «Ver galería» → Zancada → «Abrir».
 
 ## 13. Editar un modelo propio (Fase 11)
 
@@ -135,5 +135,14 @@ Móvil y tablet (<1024 px)
 - **Entrada:** «Mis diseños» → «Iniciar sesión» (o «Mi cuenta» con sesión), en todos los tamaños; desde 640 px también el icono de persona de la barra superior. Sin Supabase configurado no aparece nada de esto.
 - **Diálogo «Cuenta»:** pestañas «Entrar» y «Crear cuenta» (flechas izquierda y derecha para cambiar), correo y contraseña. Al crear la cuenta se explica qué se guarda y por qué, y se pide abrir el enlace del correo; volver por ese enlace inicia la sesión. «¿Olvidaste la contraseña?» envía un enlace; abrirlo muestra «Nueva contraseña».
 - **Errores:** correo con forma incorrecta, contraseña vacía o débil (8 caracteres o más, con letras y números), credenciales incorrectas (se vacía la contraseña), correo sin confirmar, demasiados intentos y sin conexión. Cada uno con un texto que dice qué hacer.
-- **Con sesión:** «Mis diseños» dice «Se guardan en tu cuenta, correo» y lista los de la cuenta; al salir vuelven los del navegador. «Subir diseños de este navegador» copia los que falten (sin pasar de 50). «Cerrar sesión».
+- **Con sesión:** «Mis diseños» dice «Se guardan en tu cuenta, correo» y lista los de la cuenta; al salir vuelven los del navegador. «Ver galería» y «Cerrar sesión».
 - **Compartir un modelo propio:** con sesión, «Compartir» guarda el modelo en la cuenta y copia un enlace `?s=`; quien lo abre ve el modelo sin cuenta. Sin sesión, el aviso invita a iniciarla. Un enlace borrado o inexistente lo explica y deja la demo.
+
+## 15. Galería del perfil (Fase 13)
+
+- **Entrada:** «Ver galería» en «Mis diseños» y en «Cuenta». Abre `/galeria` en una pestaña nueva; el configurador sigue abierto en la suya.
+- **Cabecera:** monograma (vuelve al configurador) e idioma. Título «Galería» y, con sesión, «Diseños de la cuenta: correo» y «Cerrar sesión»; sin sesión, «Diseños guardados en este navegador» y cómo entrar.
+- **Tarjetas:** Zancada siempre primero (foto de la zapatilla, sin eliminar); luego los diseños, con el muestrario de sus colores, nombre y fecha. Los modelos importados llevan «Modelo propio».
+- **Acciones:** «Abrir» lleva el diseño al configurador en esa pestaña (`/?d=id`; Zancada con `/?modelo=zancada`, que además sustituye al modelo propio guardado). «Eliminar» borra al momento.
+- **Recarga:** el modelo propio abierto (archivo, piezas y diseño) se guarda en el navegador y se recupera al recargar. Un enlace (`?c=`, `?s=`, `?d=`) manda sobre lo guardado.
+- **Pestaña del navegador:** «OBJECT · nombre del modelo».

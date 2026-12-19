@@ -32,7 +32,7 @@ storage/                      →  repositorio de diseños: IndexedDB o memoria
 app/persistence               →  arranque desde enlace o borrador y sincronización de la URL
 store/configurator            →  Zustand: configuración, selección, historial (deshacer/rehacer)
 store/designs, store/notice    →  Zustand: diseños guardados (validados al leer) y avisos
-store/view                    →  Zustand: órdenes de cámara, encuadre automático, comparación y referencia
+store/view                    →  Zustand: órdenes de cámara, encuadre automático, comparación con el original
 scene/ (Fase 3)               →  Canvas R3F; cada pieza se suscribe solo a su estado (usePartState)
 features/ (Fases 2–7)         →  panel, editor contextual, resumen, comparar, compartir, exportar, cotizar
 services/ (Fases 6–7)         →  StorageAdapter (IndexedDB → Supabase), QuoteService (demo → backend)
@@ -119,6 +119,7 @@ Solo en pruebas (`.env.e2e.local`, generado por `scripts/supabase-env.mjs`): `E2
 | URL y borrador sincronizados con `replaceState` (300 ms) | El enlace de la barra siempre sirve para compartir y no ensucia el historial | Fase 6 |
 | Exportación con canvas 2D sobre una captura del lienzo WebGL a tamaño fijo | Sin dependencias; el visor registra la captura en `captureBus` y la interfaz no importa three.js | Fase 7 |
 | ~~Cotización solo en el cliente~~ Retirada (2026-12-19): OBJECT es una muestra del modelo; «Cotizar» pasa a «Exportar» | v1 no tiene backend; el formulario no deja datos personales en ningún sitio | Fase 7 |
+| Galería en `/galeria` (misma app, otra entrada) y modelo activo en IndexedDB (`object-sesion`) | Abrir en pestaña nueva comparte sesión y diseños sin servidor; recargar no pierde el modelo propio | Fase 13 |
 | CSP estricta sin eval (`security-headers.ts`), aplicada en `vite preview` | Las e2e corren con ella; zod en modo `jitless`; meshopt necesita `'wasm-unsafe-eval'` | Fase 8 |
 | `zod/mini` en lugar de zod clásico | Mismo paquete; −13 KB comprimidos en la carga inicial | Fase 8 |
 | Entorno de luz propio (`StudioEnvironment`) y `GLTFLoader` de three con meshopt | Render idéntico sin los cargadores HDR/EXR/gainmap/Draco de drei | Fase 8 |

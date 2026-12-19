@@ -82,12 +82,6 @@ test('cambia de vista y compara con el original', async ({ page }) => {
   await expect(compare).toHaveAttribute('aria-pressed', 'true')
   await page.keyboard.up(' ')
   await expect(compare).toHaveAttribute('aria-pressed', 'false')
-
-  await page.getByRole('button', { name: 'Fijar la combinación actual como referencia' }).click()
-  await compare.hover()
-  await page.mouse.down()
-  await expect(page.getByText('Referencia', { exact: true })).toBeVisible()
-  await page.mouse.up()
 })
 
 test('el enlace reproduce el diseño en otra pestaña', async ({ page, context }) => {

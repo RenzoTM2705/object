@@ -3,7 +3,6 @@ import { DesignsDialog } from '@/features/designs/DesignsDialog'
 import { shareCurrentDesign, shareUrl } from '@/features/designs/share'
 import { accountsEnabled, authStore, useAuth } from '@/app/accounts'
 import { accountDialogStore } from '@/features/auth/accountDialogStore'
-import { returnToDemo } from '@/store/activeModel'
 import { editModelStore } from '@/features/import/editModelStore'
 import { noticeStore } from '@/store/notice'
 import { LocaleSwitch } from '@/app/LocaleSwitch'
@@ -80,18 +79,6 @@ export function TopBar() {
           className="hidden shrink-0 rounded-pieza px-2 py-1 text-etiqueta text-tinta-suave underline underline-offset-4 hover:text-tinta sm:block"
         >
           {t.editModel.button}
-        </button>
-      )}
-      {own && (
-        <button
-          type="button"
-          onClick={() => {
-            returnToDemo()
-            noticeStore.getState().show('volverDemo')
-          }}
-          className="hidden shrink-0 rounded-pieza px-2 py-1 text-etiqueta text-tinta-suave underline underline-offset-4 hover:text-tinta sm:block"
-        >
-          {t.importModel.backToDemo}
         </button>
       )}
 

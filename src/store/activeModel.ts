@@ -27,7 +27,6 @@ function release() {
 
 function resetView() {
   viewStore.getState().setComparing(false)
-  viewStore.getState().pinReference(null)
 }
 
 /**

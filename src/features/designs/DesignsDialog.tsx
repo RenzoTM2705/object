@@ -8,8 +8,7 @@ import { OpenModelButton } from '@/features/import/OpenModelButton'
 import { editModelStore } from '@/features/import/editModelStore'
 import { accountsEnabled, useAuth } from '@/app/accounts'
 import { accountDialogStore } from '@/features/auth/accountDialogStore'
-import { returnToDemo } from '@/store/activeModel'
-import { noticeStore } from '@/store/notice'
+import { openGallery } from '@/app/gallery'
 
 /** Franja con los colores principales del diseño, sin repetir. */
 function ColorStrip({ configuration }: { configuration: Configuration }) {
@@ -147,21 +146,28 @@ export function DesignsDialog({ open, onClose }: { open: boolean; onClose: () =>
           </div>
         </form>
 
-        {accountsEnabled && (
-          <div className="flex items-center gap-3 border-t border-linea px-5 py-3">
-            {!signedIn && <p className="min-w-0 flex-1 text-etiqueta text-tinta-suave">{t.designs.signInHint}</p>}
+        <div className="flex flex-wrap items-center gap-3 border-t border-linea px-5 py-3">
+          {accountsEnabled && !signedIn ? (
+            <p className="min-w-0 flex-1 basis-48 text-etiqueta text-tinta-suave">{t.designs.signInHint}</p>
+          ) : (
+            <span className="flex-1" />
+          )}
+          <button type="button" onClick={openGallery} className="shrink-0 rounded-pieza px-2 py-1 text-etiqueta text-tinta-suave underline underline-offset-4 hover:text-tinta">
+            {t.designs.gallery}
+          </button>
+          {accountsEnabled && (
             <button
               type="button"
               onClick={() => {
                 onClose()
                 accountDialogStore.getState().show()
               }}
-              className={`shrink-0 rounded-pieza border-[1.5px] border-tinta px-3 py-1 text-etiqueta hover:bg-tinta hover:text-papel ${signedIn ? 'ml-auto' : ''}`}
+              className="shrink-0 rounded-pieza border-[1.5px] border-tinta px-3 py-1 text-etiqueta hover:bg-tinta hover:text-papel"
             >
               {signedIn ? t.designs.myAccount : t.designs.signIn}
             </button>
-          </div>
-        )}
+          )}
+        </div>
         <div className="flex items-center gap-3 border-t border-linea px-5 py-3">
           <p className="min-w-0 flex-1 text-etiqueta text-tinta-suave">{t.importModel.hint}</p>
           <OpenModelButton onPicked={onClose} />
@@ -177,17 +183,6 @@ export function DesignsDialog({ open, onClose }: { open: boolean; onClose: () =>
               className="text-etiqueta text-tinta-suave underline underline-offset-4 hover:text-tinta"
             >
               {t.editModel.button}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                returnToDemo()
-                noticeStore.getState().show('volverDemo')
-                onClose()
-              }}
-              className="text-etiqueta text-tinta-suave underline underline-offset-4 hover:text-tinta"
-            >
-              {t.importModel.backToDemo}
             </button>
           </div>
         )}
