@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react'
 import { MathUtils, Spherical, Vector3, type PerspectiveCamera } from 'three'
 import { configuratorStore } from '@/store/configurator'
 import { viewStore } from '@/store/view'
-import { fitDistance, framingDistance, interpolatePose, partPose, viewPose, type OrbitPose, type Vec3 } from './camera'
+import { fitDistance, framingDistance, interpolatePose, partPose, viewPose, wholeShoeDistance, type OrbitPose, type Vec3 } from './camera'
 import { orbitBus } from './orbitBus'
 import { partRegistry } from './partRegistry'
 
@@ -29,6 +29,9 @@ interface Flight {
  * predefinidas o al encuadre de una pieza. Cualquier gesto del usuario
  * interrumpe el vuelo.
  */
+/** Al encuadrar una pieza, la zapatilla ocupa como mucho esta parte del alto del lienzo: no se corta. */
+const PART_SHARE = 0.95
+
 export function CameraRig(props: { target: Vec3; minDistance: number; maxDistance: number; minPolar: number; maxPolar: number }) {
   const { target, minDistance, maxDistance, minPolar, maxPolar } = props
   const camera = useThree((s) => s.camera) as PerspectiveCamera
@@ -37,6 +40,8 @@ export function CameraRig(props: { target: Vec3; minDistance: number; maxDistanc
   const invalidate = useThree((s) => s.invalidate)
   const flight = useRef<Flight | null>(null)
   const lastFit = useRef<number | null>(null)
+  // Distancia mínima del encuadre de pieza vigente: al reescalar el lienzo (p. ej. al abrirse el cajón móvil) no se baja de ella.
+  const floor = useRef(0)
   const scratch = useRef(new Vector3())
 
   // Al cambiar el lienzo se escala la distancia: conserva el encuadre relativo.
@@ -44,9 +49,9 @@ export function CameraRig(props: { target: Vec3; minDistance: number; maxDistanc
     if (!width || !height || !controls) return
     const fit = fitDistance(camera.fov, width / height)
     const offset = camera.position.clone().sub(controls.target)
-    const distance = lastFit.current ? offset.length() * (fit / lastFit.current) : fit
+    const distance = Math.max(lastFit.current ? offset.length() * (fit / lastFit.current) : fit, floor.current)
     // Un vuelo en curso también reescala su destino (p. ej. al abrirse el cajón móvil).
-    if (flight.current && lastFit.current) flight.current.to.distance *= fit / lastFit.current
+    if (flight.current && lastFit.current) flight.current.to.distance = Math.max(flight.current.to.distance * (fit / lastFit.current), floor.current)
     lastFit.current = fit
     camera.position.copy(controls.target).addScaledVector(offset.normalize(), distance)
     camera.updateProjectionMatrix()
@@ -72,12 +77,16 @@ export function CameraRig(props: { target: Vec3; minDistance: number; maxDistanc
       const { product } = configuratorStore.getState()
       if (request.kind === 'view') {
         const view = product.views.find((v) => v.id === request.viewId)
+        floor.current = 0
         if (view) fly(viewPose(view.direction, target, fit()))
       } else {
         const part = partRegistry.get(request.partId)
         const aspect = width / Math.max(1, height)
         const distanceFor = (radius: number) => framingDistance(radius, camera.fov, aspect)
-        if (part) fly(partPose(part, target, currentPose().direction, distanceFor, { min: minDistance, max: fit() }))
+        // La pieza se ve en su contexto: la cámara no se acerca tanto como para cortar la zapatilla.
+        const closest = MathUtils.clamp(wholeShoeDistance(camera.fov, PART_SHARE), minDistance, maxDistance)
+        floor.current = closest
+        if (part) fly(partPose(part, target, currentPose().direction, distanceFor, { min: closest, max: Math.max(closest, fit()) }))
       }
     }
     const unsubView = viewStore.subscribe((state, prev) => {
@@ -90,6 +99,7 @@ export function CameraRig(props: { target: Vec3; minDistance: number; maxDistanc
     })
     const cancel = () => {
       flight.current = null
+      floor.current = 0
     }
     controls.addEventListener('start', cancel)
     return () => {
@@ -97,7 +107,7 @@ export function CameraRig(props: { target: Vec3; minDistance: number; maxDistanc
       unsubSelection()
       controls.removeEventListener('start', cancel)
     }
-  }, [camera, controls, target, minDistance, width, height, invalidate])
+  }, [camera, controls, target, minDistance, maxDistance, width, height, invalidate])
 
   useFrame((_, delta) => {
     const f = flight.current

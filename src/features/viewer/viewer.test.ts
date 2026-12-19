@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { Vector3 } from 'three'
 import { anchorBus, type ScreenAnchor } from './anchorBus'
 import { pickAnchor, type AnchorCandidates } from './anchors'
-import { fitDistance, framingDistance, interpolatePose, partPose, viewPose } from './camera'
+import { fitDistance, framingDistance, interpolatePose, partPose, viewPose, wholeShoeDistance } from './camera'
 
 describe('pickAnchor', () => {
   const candidates: AnchorCandidates = {
@@ -74,5 +74,17 @@ describe('vuelos de cámara', () => {
 
   it('el encuadre se aleja más en un lienzo vertical', () => {
     expect(framingDistance(0.05, 30, 0.5)).toBeGreaterThan(framingDistance(0.05, 30, 1.6))
+  })
+})
+
+describe('wholeShoeDistance', () => {
+  it('deja la zapatilla entera dentro del alto del lienzo', () => {
+    // Una esfera de 0,17 m a esa distancia ocupa como mucho el alto visible.
+    const d = wholeShoeDistance(30)
+    expect(0.17 / d).toBeLessThanOrEqual(Math.sin((15 * Math.PI) / 180) + 1e-9)
+  })
+
+  it('con menos parte del alto se aleja más', () => {
+    expect(wholeShoeDistance(30, 0.8)).toBeGreaterThan(wholeShoeDistance(30, 1))
   })
 })
