@@ -54,7 +54,7 @@ test('aviso de enlace sin infracciones', async ({ page }) => {
 })
 
 test('la vista 3D se gira con el teclado', async ({ page }) => {
-  const viewer = page.getByRole('application', { name: /Zapatilla Meridiano en 3D/ })
+  const viewer = page.getByRole('application', { name: /Zapatilla Zancada en 3D/ })
   await viewer.focus()
   await page.waitForTimeout(500)
   const before = await viewer.screenshot()

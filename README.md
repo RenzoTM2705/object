@@ -2,7 +2,7 @@
 
 **Demo: https://object-three.vercel.app**
 
-Configurador 3D de producto. La primera demostración es **Meridiano**, una zapatilla que se personaliza pieza a pieza: material, color y accesorios, con el resultado en tiempo real.
+Configurador 3D de producto. La primera demostración es **Zancada**, una zapatilla que se personaliza pieza a pieza: material, color y accesorios, con el resultado en tiempo real.
 
 ![Configurador de OBJECT con los paneles laterales en ante lacre](docs/captura.jpg)
 
