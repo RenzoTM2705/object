@@ -26,9 +26,8 @@ Configurador 3D de producto, neutral respecto a marca y categoría. La primera d
 ```
 products/<id>/definition.ts  →  domain/product (tipos)        datos declarativos del producto
 domain/configuration          →  esquema zod versionado, defaults, normalización de datos externos, enlaces (share.ts), resumen (summary.ts)
-domain/quote                  →  validación de la solicitud de cotización
 domain/zod.ts                 →  zod/mini configurado sin eval (único punto de importación)
-features/export               →  composición de los PNG y diálogo de resumen y cotización
+features/export               →  composición de los PNG y diálogo «Exportar diseño» (resumen, imágenes y GLB)
 storage/                      →  repositorio de diseños: IndexedDB o memoria
 app/persistence               →  arranque desde enlace o borrador y sincronización de la URL
 store/configurator            →  Zustand: configuración, selección, historial (deshacer/rehacer)
@@ -119,7 +118,7 @@ Solo en pruebas (`.env.e2e.local`, generado por `scripts/supabase-env.mjs`): `E2
 | IndexedDB sin dependencias tras una interfaz (`storage/designs`) | Se prueba con la implementación en memoria; sin IndexedDB, los diseños duran la sesión | Fase 6 |
 | URL y borrador sincronizados con `replaceState` (300 ms) | El enlace de la barra siempre sirve para compartir y no ensucia el historial | Fase 6 |
 | Exportación con canvas 2D sobre una captura del lienzo WebGL a tamaño fijo | Sin dependencias; el visor registra la captura en `captureBus` y la interfaz no importa three.js | Fase 7 |
-| Cotización solo en el cliente, validada con zod, sin guardar ni enviar | v1 no tiene backend; el formulario no deja datos personales en ningún sitio | Fase 7 |
+| ~~Cotización solo en el cliente~~ Retirada (2026-12-19): OBJECT es una muestra del modelo; «Cotizar» pasa a «Exportar» | v1 no tiene backend; el formulario no deja datos personales en ningún sitio | Fase 7 |
 | CSP estricta sin eval (`security-headers.ts`), aplicada en `vite preview` | Las e2e corren con ella; zod en modo `jitless`; meshopt necesita `'wasm-unsafe-eval'` | Fase 8 |
 | `zod/mini` en lugar de zod clásico | Mismo paquete; −13 KB comprimidos en la carga inicial | Fase 8 |
 | Entorno de luz propio (`StudioEnvironment`) y `GLTFLoader` de three con meshopt | Render idéntico sin los cargadores HDR/EXR/gainmap/Draco de drei | Fase 8 |

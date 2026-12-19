@@ -26,7 +26,7 @@ export interface DesignSummary {
   readonly accessories: readonly string[]
 }
 
-/** Resumen legible del diseño, en un idioma, para la ficha y la cotización. */
+/** Resumen legible del diseño, en un idioma, para la ficha y la exportación. */
 export function summarizeDesign(product: ProductDefinition, configuration: Configuration, locale: Locale): DesignSummary {
   const groups = product.groups
     .map((group) => ({
