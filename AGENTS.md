@@ -89,7 +89,7 @@ Usa los scripts definidos en `package.json`; no asumas que todos existen.
 - Lint: `pnpm run lint` (oxlint)
 - Typecheck: `pnpm run typecheck`
 - Tests unitarios: `pnpm test` (Vitest)
-- Tests e2e: `pnpm run test:e2e` (Playwright, escritorio + móvil; compila y sirve en :4173)
+- Tests e2e: `pnpm run test:e2e` (Playwright: escritorio, móvil, tableta y tableta horizontal; compila y sirve en :4173 con la CSP de producción)
 - Build: `pnpm run build`
 - Blender (preparación del modelo): `E:\Blender\blender.exe -b --python scripts/blender/<script>.py -- <args>`
 
