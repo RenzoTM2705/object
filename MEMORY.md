@@ -24,7 +24,7 @@
 ## Estado actual
 - Fases 1 a 10 terminadas e integradas en `main` (v1 + archivos GLB).
 - Todas las ramas de trabajo se suben a GitHub, no solo `main` y `develop`, para que se vea el proceso completo.
-- Publicado: https://object-three.vercel.app (Vercel, proyecto `object`) · repositorio público https://github.com/RenzoTM2705/object (`main` y `develop`).
+- Publicado: https://object-3d.vercel.app (Vercel, proyecto `object`) · repositorio público https://github.com/RenzoTM2705/object (`main` y `develop`).
 - Commits con el correo noreply de GitHub (configurado en este repositorio); el historial se reescribió antes del primer push.
 - Modelo base: Meshy (CC BY 4.0), segmentado. Atribución visible en la app (`Credits`) y en el README.
 - Pendiente fuera de v1: verificar los Términos de Meshy (3.2) antes de un uso comercial; licencia del código sin decidir (todos los derechos reservados).
