@@ -15,6 +15,8 @@ Cada fase se trabaja en su rama, se integra en `develop` con `--no-ff` y **requi
 | 8 Calidad y optimización | `fix/calidad`, `feat/optimizacion` | QA, accesibilidad, rendimiento | Aprobada e integrada |
 | 9 Documentación y despliegue | `doc/despliegue` | README, Vercel (con autorización) | Hecha y publicada |
 | 10 Exportar e importar GLB | `feat/exportar-glb`, `feat/reabrir-glb`, `feat/importar-modelo` | Exportar el diseño como GLB editable, reabrirlo, importar modelos propios | Aprobada y publicada |
+| 11 Editar modelo importado | `feat/editar-modelo` | Renombrar el modelo y sus piezas, y reagruparlas, después de importarlo | Pendiente de aprobación |
+| 12 Cuentas (Supabase, correo y contraseña) | `feat/cuentas-base`, `feat/cuentas-acceso`, `feat/disenos-nube`, `feat/compartir-propios` | Login, «Mis diseños» en la nube, compartir modelos propios por enlace | Planificada; requiere aprobación |
 
 ## Spike del modelo 3D (Fase 1)
 

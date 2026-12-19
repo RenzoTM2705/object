@@ -127,6 +127,8 @@ Ninguna en esta fase. Supabase y el servicio de cotización se documentarán aqu
 | Producto intercambiable en `configuratorStore` (`loadProduct`) y coordinación en `src/store/activeModel.ts` | Abrir modelos propios sin recargar; al volver a la demo se recupera su diseño | Fase 10 |
 | Modelos propios: GLB ≤ 25 MB, sin Draco ni KTX2, una pieza por malla, escalados a ≤ 0,29 × 0,15 m y apoyados en el suelo | Reutilizar cámara, sombra y relieve de la demo sin decodificadores nuevos | Fase 10 |
 | Modelos propios guardados en IndexedDB con su `Blob`; sin enlace compartible | No hay servidor donde alojar el archivo; compartir se hace descargando el GLB | Fase 10 |
+| Editar un modelo importado (`applyModelEdits` en `src/domain/product/editModel.ts`, `renameImport` y `replaceProduct`) solo cambia nombres y grupos, nunca ids ni mallas | El diseño, el historial y la pieza seleccionada siguen siendo válidos; no hace falta migrar nada | Fase 11 |
+| Nombres de pieza obligatorios y distintos (sin distinguir mayúsculas), también al preparar el modelo | Evita piezas indistinguibles en el panel y en Blender | Fase 11 |
 
 ## Requisitos no funcionales
 Ver `PROJECT_BRIEF.md`. Objetivo de peso del GLB < 3 MB; WebGL 2; `prefers-reduced-motion` respetado.
