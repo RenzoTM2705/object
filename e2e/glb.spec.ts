@@ -130,3 +130,70 @@ test('importa un modelo propio, lo guarda y vuelve a la demo', async ({ page }) 
   await expect(partsList(page).getByRole('button', { name: 'Tulipa', exact: true })).toBeAttached()
   expect(violations).toEqual([])
 })
+
+test('renombra un modelo importado y sus piezas después de abrirlo', async ({ page }) => {
+  await openFile(page, FIXTURE)
+  await page.getByRole('dialog', { name: 'Preparar modelo' }).getByRole('button', { name: 'Abrir modelo' }).click()
+  await expect(page).toHaveTitle('OBJECT · Lampara')
+
+  // Se llega desde «Mis diseños» en cualquier tamaño de pantalla.
+  await page.getByRole('button', { name: 'Mis diseños' }).click()
+  await page.getByRole('dialog', { name: 'Mis diseños' }).getByRole('button', { name: 'Editar modelo' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Editar modelo' })
+  await expect(dialog).toBeVisible()
+  await expect(dialog.getByLabel('Nombre del modelo')).toHaveValue('Lampara')
+  const { violations: axe } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).include('dialog[open]').analyze()
+  expect(axe.map((v) => v.id)).toEqual([])
+
+  // Dos piezas con el mismo nombre no se aceptan.
+  await dialog.getByLabel('Nombre de la pieza 4').fill('base')
+  await dialog.getByRole('button', { name: 'Guardar cambios' }).click()
+  await expect(dialog.getByRole('alert')).toContainText('Ya hay una pieza llamada «base».')
+  await expect(page).toHaveTitle('OBJECT · Lampara')
+
+  await dialog.getByLabel('Nombre del modelo').fill('Lámpara de estudio')
+  await dialog.getByLabel('Nombre de la pieza 4').fill('Tulipa')
+  await dialog.getByRole('button', { name: 'Guardar cambios' }).click()
+  await expect(dialog).toBeHidden()
+  await expect(page.getByText('Cambios guardados en «Lámpara de estudio».')).toBeVisible()
+  await expect(page).toHaveTitle('OBJECT · Lámpara de estudio')
+  await expect(partsList(page).getByRole('button', { name: 'Tulipa', exact: true })).toBeAttached()
+  await expect(partsList(page).getByRole('button', { name: 'Pantalla', exact: true })).toHaveCount(0)
+  await expect(page.getByRole('application', { name: /^Lámpara de estudio en 3D/ })).toBeVisible()
+
+  // Los nombres nuevos viajan en el GLB exportado.
+  const json = readJson(await exportGlb(page))
+  expect(json.scenes[0]?.extras?.object?.product?.name).toBe('Lámpara de estudio')
+  expect(json.nodes.map((n) => n.name).sort()).toEqual(['Base', 'Bombilla', 'Brazo', 'Tulipa'])
+
+  // Y en «Mis diseños», también al recargar.
+  await page.getByRole('button', { name: 'Mis diseños' }).click()
+  const designs = page.getByRole('dialog', { name: 'Mis diseños' })
+  await designs.getByLabel('Nombre del diseño').fill('Estudio')
+  await designs.getByRole('button', { name: 'Guardar este diseño' }).click()
+  await expect(designs.getByText('Lámpara de estudio, guardado el', { exact: false })).toBeVisible()
+  await page.reload()
+  await page.getByRole('button', { name: 'Mis diseños' }).click()
+  await designs.getByRole('listitem').filter({ hasText: 'Estudio' }).getByRole('button', { name: 'Abrir' }).click()
+  await expect(page).toHaveTitle('OBJECT · Lámpara de estudio')
+  await expect(partsList(page).getByRole('button', { name: 'Tulipa', exact: true })).toBeAttached()
+})
+
+test('cancelar la edición del modelo no cambia nada', async ({ page }) => {
+  await openFile(page, FIXTURE)
+  await page.getByRole('dialog', { name: 'Preparar modelo' }).getByRole('button', { name: 'Abrir modelo' }).click()
+  await page.getByRole('button', { name: 'Mis diseños' }).click()
+  await page.getByRole('dialog', { name: 'Mis diseños' }).getByRole('button', { name: 'Editar modelo' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Editar modelo' })
+  await dialog.getByLabel('Nombre del modelo').fill('Otro nombre')
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+  await expect(page).toHaveTitle('OBJECT · Lampara')
+})
+
+test('la demo no ofrece editar el modelo', async ({ page }) => {
+  await page.getByRole('button', { name: 'Mis diseños' }).click()
+  await expect(page.getByRole('dialog', { name: 'Mis diseños' }).getByRole('button', { name: 'Editar modelo' })).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('button', { name: 'Editar modelo' })).toHaveCount(0)
+})
