@@ -3,6 +3,8 @@ import { defineConfig, devices } from '@playwright/test'
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
+  // La escena 3D usa gráficos por software en las pruebas: con varios proyectos en paralelo tarda más.
+  expect: { timeout: 10_000 },
   reporter: 'list',
   use: {
     baseURL: 'http://localhost:4173',
@@ -11,6 +13,9 @@ export default defineConfig({
   projects: [
     { name: 'escritorio', use: { ...devices['Desktop Chrome'] } },
     { name: 'movil', use: { ...devices['Pixel 7'] } },
+    // Tableta táctil en Chromium: vertical (cajón inferior) y horizontal (panel lateral).
+    { name: 'tableta', use: { ...devices['Pixel 7'], viewport: { width: 820, height: 1180 }, deviceScaleFactor: 2 } },
+    { name: 'tableta-horizontal', use: { ...devices['Pixel 7'], viewport: { width: 1180, height: 820 }, deviceScaleFactor: 2 } },
   ],
   webServer: {
     command: 'pnpm run build && pnpm run preview --port 4173 --strictPort',

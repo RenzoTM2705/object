@@ -18,17 +18,15 @@ const MAX_PARAM_LENGTH = 2048
 const MAX_JSON_BYTES = 8192
 
 // Solo minúsculas, cifras y guiones: descarta también claves como __proto__.
-const idKey = z.string().max(48).regex(/^[a-z0-9-]+$/)
+const idKey = z.string().check(z.maxLength(48), z.regex(/^[a-z0-9-]+$/))
 
-const compactSchema = z
-  .object({
-    p: idKey,
-    n: z.string().max(60).optional(),
-    // "material:rrggbb"
-    c: z.record(idKey, z.string().regex(/^[a-z0-9-]{1,48}:[0-9a-f]{6}$/)).optional(),
-    a: z.record(idKey, z.union([z.literal(0), z.literal(1)])).optional(),
-  })
-  .strict()
+const compactSchema = z.strictObject({
+  p: idKey,
+  n: z.optional(z.string().check(z.maxLength(60))),
+  // "material:rrggbb"
+  c: z.optional(z.record(idKey, z.string().check(z.regex(/^[a-z0-9-]{1,48}:[0-9a-f]{6}$/)))),
+  a: z.optional(z.record(idKey, z.union([z.literal(0), z.literal(1)]))),
+})
 
 type Compact = z.infer<typeof compactSchema>
 

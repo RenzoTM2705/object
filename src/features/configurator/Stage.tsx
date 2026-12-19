@@ -170,7 +170,8 @@ export function Stage() {
       )}
 
       <p className="pointer-events-none absolute right-6 bottom-6 hidden max-w-[16rem] text-right text-etiqueta text-tinta-tenue lg:block">
-        {t.stage.hint}
+        <span className="pointer-coarse:hidden">{t.stage.hint}</span>
+        <span className="hidden pointer-coarse:inline">{t.stage.hintTouch}</span>
       </p>
     </div>
   )

@@ -27,6 +27,7 @@ Configurador 3D de producto, neutral respecto a marca y categoría. La primera d
 products/<id>/definition.ts  →  domain/product (tipos)        datos declarativos del producto
 domain/configuration          →  esquema zod versionado, defaults, normalización de datos externos, enlaces (share.ts), resumen (summary.ts)
 domain/quote                  →  validación de la solicitud de cotización
+domain/zod.ts                 →  zod/mini configurado sin eval (único punto de importación)
 features/export               →  composición de los PNG y diálogo de resumen y cotización
 storage/                      →  repositorio de diseños: IndexedDB o memoria
 app/persistence               →  arranque desde enlace o borrador y sincronización de la URL
@@ -66,13 +67,18 @@ public/textures/  relieves de material (WebP)
 ```bash
 E:\Blender\blender.exe -b --factory-startup --python scripts/blender/preparar_zapatilla.py -- <fuente.glb> <tmp>/zapatilla-alta.glb
 E:\Blender\blender.exe -b --factory-startup --python scripts/blender/anadir_accesorios.py -- <tmp>/zapatilla-alta.glb <tmp>/zapatilla-acc.glb
-pnpm exec gltf-transform optimize <tmp>/zapatilla-acc.glb public/models/zapatilla-alta.glb \
+pnpm exec gltf-transform optimize <tmp>/zapatilla-acc.glb <tmp>/opt.glb \
   --texture-compress webp --texture-size 1024 --compress meshopt \
   --join false --palette false --instance false --flatten false --simplify false
+# Fase 8: mitad de vértices con error ≤ 0,05 % y bordes fijos (sin grietas entre piezas),
+# y oclusión a 512 px (es de baja frecuencia). 722 KB → 464 KB, 0,1 % de píxeles distintos.
+pnpm exec gltf-transform simplify <tmp>/opt.glb <tmp>/simp.glb --ratio 0.5 --error 0.0005 --lock-border true
+pnpm exec gltf-transform resize <tmp>/simp.glb <tmp>/res.glb --width 512 --height 512 --pattern oclusion
+pnpm exec gltf-transform meshopt <tmp>/res.glb public/models/zapatilla-alta.glb
 ```
 `anadir_accesorios.py` modela los cabos del cordón, los herretes y la placa del talón (sin UV: el relieve es triplanar).
 
-Relieves de material (mapas de normales propios, 512 px WebP):
+Relieves de material (mapas de normales propios; se calculan a 512 px y se guardan a 256 px WebP, 125 KB los seis):
 ```bash
 E:\Blender\blender.exe -b --factory-startup --python scripts/texturas/generar_relieves.py -- <ruta absoluta>/public/textures/relieves
 ```
@@ -109,6 +115,11 @@ Ninguna en esta fase. Supabase y el servicio de cotización se documentarán aqu
 | URL y borrador sincronizados con `replaceState` (300 ms) | El enlace de la barra siempre sirve para compartir y no ensucia el historial | Fase 6 |
 | Exportación con canvas 2D sobre una captura del lienzo WebGL a tamaño fijo | Sin dependencias; el visor registra la captura en `captureBus` y la interfaz no importa three.js | Fase 7 |
 | Cotización solo en el cliente, validada con zod, sin guardar ni enviar | v1 no tiene backend; el formulario no deja datos personales en ningún sitio | Fase 7 |
+| CSP estricta sin eval (`security-headers.ts`), aplicada en `vite preview` | Las e2e corren con ella; zod en modo `jitless`; meshopt necesita `'wasm-unsafe-eval'` | Fase 8 |
+| `zod/mini` en lugar de zod clásico | Mismo paquete; −13 KB comprimidos en la carga inicial | Fase 8 |
+| Entorno de luz propio (`StudioEnvironment`) y `GLTFLoader` de three con meshopt | Render idéntico sin los cargadores HDR/EXR/gainmap/Draco de drei | Fase 8 |
+| Precarga del modelo y relieves desde JS tras el primer pintado | Elimina la cascada sin competir con la interfaz (desde el HTML la retrasaba 1,5 s) | Fase 8 |
+| Presupuestos de peso en e2e | Interfaz < 110 KB, visor < 290 KB, modelo < 500 KB, relieves < 160 KB; cada recurso una sola vez | Fase 8 |
 
 ## Requisitos no funcionales
 Ver `PROJECT_BRIEF.md`. Objetivo de peso del GLB < 3 MB; WebGL 2; `prefers-reduced-motion` respetado.

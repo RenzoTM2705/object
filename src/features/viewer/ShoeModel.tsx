@@ -1,8 +1,11 @@
-import { useCursor, useGLTF, useTexture } from '@react-three/drei'
-import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
+import { useCursor, useTexture } from '@react-three/drei'
+import { useFrame, useLoader, useThree, type ThreeEvent } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import { Mesh, NoColorSpace, RepeatWrapping, Vector3, type MeshPhysicalMaterial, type MeshStandardMaterial, type Texture } from 'three'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import { createDefaultConfiguration } from '@/domain/configuration/configuration'
+import { reliefUrls } from '@/app/preloadViewerAssets'
 import { configuratorStore, useConfigurator } from '@/store/configurator'
 import { viewStore } from '@/store/view'
 import { anchorBus } from './anchorBus'
@@ -20,6 +23,10 @@ interface PartMesh {
 const CLICK_TOLERANCE = 5
 const projected = new Vector3()
 const noRaycast = () => {}
+/** El GLB usa EXT_meshopt_compression; sin Draco (su cargador no entra en el bundle). */
+const withMeshopt = (loader: GLTFLoader) => {
+  loader.setMeshoptDecoder(MeshoptDecoder)
+}
 const motionQuery = typeof window === 'undefined' ? null : window.matchMedia('(prefers-reduced-motion: reduce)')
 const reducedMotion = () => motionQuery?.matches === true
 
@@ -47,13 +54,13 @@ function useReliefs(urls: readonly string[]): ReadonlyMap<string, Texture> {
 
 export function ShoeModel() {
   const product = useConfigurator((s) => s.product)
-  const { scene } = useGLTF(product.modelUrl, false, true)
+  const { scene } = useLoader(GLTFLoader, product.modelUrl, withMeshopt)
   const invalidate = useThree((s) => s.invalidate)
-  const reliefUrls = useMemo(
-    () => [...new Set(Object.values(product.materials).flatMap((m) => (m.relief ? [m.relief.map] : [])))],
+  const reliefList = useMemo(
+    () => reliefUrls(product),
     [product],
   )
-  const reliefs = useReliefs(reliefUrls)
+  const reliefs = useReliefs(reliefList)
   const [pointerOver, setPointerOver] = useState(false)
   useCursor(pointerOver)
 

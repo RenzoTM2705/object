@@ -15,6 +15,9 @@ import numpy as np
 
 SALIDA = sys.argv[sys.argv.index("--") + 1]
 N = 512
+# Se guarda a la mitad: con el zoom máximo un hilo de lona ocupa ~6 px en pantalla,
+# así que 256 px por repetición sobran. Reducir promediando normales filtra bien.
+N_SALIDA = 256
 rng = np.random.default_rng(7)
 u, v = np.meshgrid(np.arange(N) / N, np.arange(N) / N)
 
@@ -80,17 +83,27 @@ def a_normales(h, fuerza):
     return n * 0.5 + 0.5
 
 
+def reducir(normales):
+    """Promedia bloques de normales (en [-1, 1]) y las vuelve a normalizar."""
+    k = N // N_SALIDA
+    n = normales * 2 - 1
+    n = n.reshape(N_SALIDA, k, N_SALIDA, k, 3).mean(axis=(1, 3))
+    n /= np.linalg.norm(n, axis=-1, keepdims=True)
+    return n * 0.5 + 0.5
+
+
 def guardar(nombre, normales):
-    img = bpy.data.images.new(nombre, N, N, alpha=False, float_buffer=False)
+    normales = reducir(normales)
+    img = bpy.data.images.new(nombre, N_SALIDA, N_SALIDA, alpha=False, float_buffer=False)
     img.colorspace_settings.name = "Non-Color"
-    rgba = np.concatenate([normales, np.ones((N, N, 1))], axis=-1)
+    rgba = np.concatenate([normales, np.ones((N_SALIDA, N_SALIDA, 1))], axis=-1)
     # Blender guarda la fila 0 abajo; la altura ya es periódica, solo importa la orientación de v.
     img.pixels.foreach_set(rgba.astype(np.float32).ravel())
     img.filepath_raw = os.path.join(SALIDA, f"{nombre}.webp")
     img.file_format = "WEBP"
     escena = bpy.context.scene
     escena.render.image_settings.file_format = "WEBP"
-    escena.render.image_settings.quality = 90
+    escena.render.image_settings.quality = 85
     img.save_render(img.filepath_raw, scene=escena)
     print("RELIEVE", nombre)
 
