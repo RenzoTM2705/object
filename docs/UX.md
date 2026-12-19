@@ -122,3 +122,10 @@ Móvil y tablet (<1024 px)
 - **Abrir:** «Mis diseños» → «Abrir archivo GLB», o soltar el archivo sobre el visor (un recuadro discontinuo cobalto lo indica). Un GLB exportado desde OBJECT se aplica como un paso deshacible; cualquier otro abre «Preparar modelo». Cada error tiene su aviso: no es un GLB, dañado, más de 25 MB, compresión Draco o KTX2, extensión no compatible.
 - **Preparar modelo:** nombre del modelo y una fila por malla con su color original, nombre de pieza, grupo (con sugerencias de los ya escritos) y casilla «Editable». Las piezas no editables conservan su aspecto. Si solo hay una malla se explica cómo separarla. Se avisa de que el modelo solo vive en este navegador.
 - **Con un modelo propio abierto:** el título de la pestaña, la etiqueta del visor y las ayudas hablan de «el modelo»; no se muestra la imagen fija de la zapatilla ni la atribución de Meshy. «Compartir» explica que hay que descargar el GLB. «Volver a Meridiano» (barra superior desde 640 px y en «Mis diseños») recupera el diseño de la demo que había.
+
+## 13. Editar un modelo propio (Fase 11)
+
+- **Entrada:** «Editar modelo» en la barra superior (desde 640 px) y en «Mis diseños» (todos los tamaños). Solo aparece con un modelo propio abierto.
+- **Diálogo:** el mismo formulario de «Preparar modelo» sin la columna «Editable»: nombre del modelo y, por pieza, su color, nombre y grupo. «Guardar cambios» aplica; «Cancelar», la X o Escape descartan.
+- **Errores:** modelo sin nombre, pieza sin nombre o dos piezas con el mismo nombre; el aviso dice cuál y el campo se marca.
+- **Efecto:** cambian el título, el panel, la etiqueta del visor y los nombres del GLB exportado; los colores, materiales, el historial y la selección se conservan. Para que «Mis diseños» recuerde los nombres nuevos hay que guardar el diseño.
