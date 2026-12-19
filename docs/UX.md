@@ -129,3 +129,11 @@ Móvil y tablet (<1024 px)
 - **Diálogo:** el mismo formulario de «Preparar modelo» sin la columna «Editable»: nombre del modelo y, por pieza, su color, nombre y grupo. «Guardar cambios» aplica; «Cancelar», la X o Escape descartan.
 - **Errores:** modelo sin nombre, pieza sin nombre o dos piezas con el mismo nombre; el aviso dice cuál y el campo se marca.
 - **Efecto:** cambian el título, el panel, la etiqueta del visor y los nombres del GLB exportado; los colores, materiales, el historial y la selección se conservan. Para que «Mis diseños» recuerde los nombres nuevos hay que guardar el diseño.
+
+## 14. Cuenta (Fase 12)
+
+- **Entrada:** «Mis diseños» → «Iniciar sesión» (o «Mi cuenta» con sesión), en todos los tamaños; desde 640 px también el icono de persona de la barra superior. Sin Supabase configurado no aparece nada de esto.
+- **Diálogo «Cuenta»:** pestañas «Entrar» y «Crear cuenta» (flechas izquierda y derecha para cambiar), correo y contraseña. Al crear la cuenta se explica qué se guarda y por qué, y se pide abrir el enlace del correo; volver por ese enlace inicia la sesión. «¿Olvidaste la contraseña?» envía un enlace; abrirlo muestra «Nueva contraseña».
+- **Errores:** correo con forma incorrecta, contraseña vacía o débil (8 caracteres o más, con letras y números), credenciales incorrectas (se vacía la contraseña), correo sin confirmar, demasiados intentos y sin conexión. Cada uno con un texto que dice qué hacer.
+- **Con sesión:** «Mis diseños» dice «Se guardan en tu cuenta, correo» y lista los de la cuenta; al salir vuelven los del navegador. «Subir diseños de este navegador» copia los que falten (sin pasar de 50). «Cerrar sesión».
+- **Compartir un modelo propio:** con sesión, «Compartir» guarda el modelo en la cuenta y copia un enlace `?s=`; quien lo abre ve el modelo sin cuenta. Sin sesión, el aviso invita a iniciarla. Un enlace borrado o inexistente lo explica y deja la demo.
