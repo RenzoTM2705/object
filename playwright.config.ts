@@ -7,7 +7,8 @@ export default defineConfig({
   expect: { timeout: 10_000 },
   reporter: 'list',
   use: {
-    baseURL: 'http://localhost:4173',
+    // E2E_URL=https://… prueba un despliegue en lugar del build local.
+    baseURL: process.env.E2E_URL ?? 'http://localhost:4173',
     trace: 'on-first-retry',
   },
   projects: [
@@ -17,11 +18,13 @@ export default defineConfig({
     { name: 'tableta', use: { ...devices['Pixel 7'], viewport: { width: 820, height: 1180 }, deviceScaleFactor: 2 } },
     { name: 'tableta-horizontal', use: { ...devices['Pixel 7'], viewport: { width: 1180, height: 820 }, deviceScaleFactor: 2 } },
   ],
-  webServer: {
-    // --bypass-lock: convive con un preview abierto en otro puerto para revisar a mano.
-    command: 'pnpm run build && pnpm run preview --port 4173 --strictPort --bypass-lock',
-    url: 'http://localhost:4173',
-    reuseExistingServer: !process.env.CI,
-    timeout: 180_000,
-  },
+  webServer: process.env.E2E_URL
+    ? undefined
+    : {
+      // --bypass-lock: convive con un preview abierto en otro puerto para revisar a mano.
+      command: 'pnpm run build && pnpm run preview --port 4173 --strictPort --bypass-lock',
+      url: 'http://localhost:4173',
+      reuseExistingServer: !process.env.CI,
+      timeout: 180_000,
+      },
 })

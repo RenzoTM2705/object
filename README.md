@@ -1,5 +1,7 @@
 # OBJECT
 
+**Demo: https://object-three.vercel.app**
+
 Configurador 3D de producto. La primera demostración es **Meridiano**, una zapatilla que se personaliza pieza a pieza: material, color y accesorios, con el resultado en tiempo real.
 
 ![Configurador de OBJECT con los paneles laterales en ante lacre](docs/captura.jpg)
@@ -62,9 +64,15 @@ La arquitectura y las decisiones técnicas están en [CONTEXT.md](CONTEXT.md); e
 
 ## Despliegue
 
-Preparado para Vercel con [vercel.json](vercel.json): compilación con pnpm, cabeceras de seguridad (CSP, HSTS, nosniff…) y caché permanente para los archivos con hash. Una prueba unitaria comprueba que esas cabeceras coinciden con las de [security-headers.ts](security-headers.ts), que son las que usan las pruebas e2e.
+Publicado en Vercel con [vercel.json](vercel.json): compilación con pnpm, cabeceras de seguridad (CSP, HSTS, nosniff…) y caché permanente para los archivos con hash. Una prueba unitaria comprueba que esas cabeceras coinciden con las de [security-headers.ts](security-headers.ts), que son las que usan las pruebas e2e.
 
 No hace falta ninguna variable de entorno: la app no tiene backend ni servicios externos.
+
+Para probar un despliegue con las mismas pruebas e2e:
+
+```bash
+E2E_URL=https://object-three.vercel.app pnpm run test:e2e
+```
 
 ## Documentación
 
