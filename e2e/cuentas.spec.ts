@@ -243,5 +243,5 @@ test('comparte un modelo propio por enlace y cualquiera lo abre sin cuenta', asy
 test('un enlace compartido que no existe lo explica', async ({ page }) => {
   await page.goto('/?s=noexiste12345')
   await expect(page.getByText('Este enlace ya no está disponible.', { exact: false })).toBeVisible()
-  await expect(page).toHaveTitle('OBJECT · Configurador de la zapatilla Zancada')
+  await expect(page).toHaveTitle('OBJECT · Zancada')
 })

@@ -68,7 +68,7 @@ const es = {
     confirmRemove: (name: string) => `¿Eliminar «${name}»? No se puede deshacer.`,
     cancel: 'Cancelar',
   },
-  documentTitle: (model: string, own = false) => (own ? `OBJECT · ${model}` : `OBJECT · Configurador de la zapatilla ${model}`),
+  documentTitle: (model: string) => `OBJECT · ${model}`,
   importModel: {
     backToDemo: 'Volver a Zancada',
     open: 'Abrir archivo GLB',
@@ -249,7 +249,7 @@ const en: Messages = {
     confirmRemove: (name: string) => `Delete “${name}”? This can’t be undone.`,
     cancel: 'Cancel',
   },
-  documentTitle: (model: string, own = false) => (own ? `OBJECT · ${model}` : `OBJECT · ${model} sneaker configurator`),
+  documentTitle: (model: string) => `OBJECT · ${model}`,
   importModel: {
     backToDemo: 'Back to Zancada',
     open: 'Open GLB file',
