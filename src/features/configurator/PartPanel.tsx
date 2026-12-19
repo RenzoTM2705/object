@@ -1,4 +1,5 @@
 import type { PartDefinition } from '@/domain/product/types'
+import { Credits } from '@/components/Credits'
 import { useLocalized, useMessages } from '@/i18n/locale'
 import { isPartAvailable } from '@/domain/configuration/configuration'
 import { configuratorStore, useConfigurator, usePartState } from '@/store/configurator'
@@ -75,6 +76,7 @@ export function PartPanel() {
           <AccessoryList />
         </section>
       )}
+      <Credits className="mt-auto pt-2" />
     </nav>
   )
 }
