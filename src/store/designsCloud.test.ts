@@ -87,6 +87,10 @@ describe('diseños en la cuenta', () => {
     await store.getState().useRepository(cloud, 'cuenta')
     await store.getState().saveCurrent('Lámpara')
     const [saved] = await cloud.list()
-    expect(saved?.model?.blob).toBe(blob)
+    // El almacén copia los diseños (como IndexedDB): se comprueba el contenido, no la identidad.
+    const file = saved?.model?.blob
+    expect(file).toBeInstanceOf(Blob)
+    expect(await (file as Blob).text()).toBe(await blob.text())
+    expect((file as Blob).type).toBe('model/gltf-binary')
   })
 })
