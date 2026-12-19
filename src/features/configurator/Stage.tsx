@@ -1,3 +1,4 @@
+import { useFileDrop } from '@/features/import/useFileDrop'
 import { lazy, Suspense, useEffect, useRef, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { useLocalized, useMessages } from '@/i18n/locale'
 import { configuratorStore, useConfigurator } from '@/store/configurator'
@@ -47,6 +48,7 @@ export function Stage() {
   const selected = findPart(product, selectedId)
 
   const stageRef = useRef<HTMLDivElement>(null)
+  const drop = useFileDrop()
   const editorRef = useRef<HTMLElement>(null)
   const lineRef = useRef<SVGPolylineElement>(null)
   const ringRef = useRef<SVGCircleElement>(null)
@@ -83,7 +85,7 @@ export function Stage() {
   }, [selected, selectPart])
 
   return (
-    <div ref={stageRef} className="relative min-h-0 flex-1 overflow-hidden">
+    <div ref={stageRef} {...drop.props} className="relative min-h-0 flex-1 overflow-hidden">
       <ViewerBoundary
         fallback={
           <Poster>
@@ -173,6 +175,12 @@ export function Stage() {
         <span className="pointer-coarse:hidden">{t.stage.hint}</span>
         <span className="hidden pointer-coarse:inline">{t.stage.hintTouch}</span>
       </p>
+
+      {drop.dragging && (
+        <div className="pointer-events-none absolute inset-3 flex items-center justify-center rounded-pieza border-2 border-dashed border-cobalto bg-papel/80">
+          <p className="font-serif text-titulo">{t.importModel.drop}</p>
+        </div>
+      )}
     </div>
   )
 }

@@ -4,6 +4,7 @@ import { useLocaleStore, useMessages } from '@/i18n/locale'
 import { useConfigurator } from '@/store/configurator'
 import { MAX_NAME_LENGTH, designsStore, useDesigns, type StoredDesign } from '@/store/designs'
 import { IconClose } from '@/features/configurator/icons'
+import { OpenModelButton } from '@/features/import/OpenModelButton'
 
 /** Franja con los colores principales del diseño, sin repetir. */
 function ColorStrip({ configuration }: { configuration: Configuration }) {
@@ -134,6 +135,11 @@ export function DesignsDialog({ open, onClose }: { open: boolean; onClose: () =>
             </button>
           </div>
         </form>
+
+        <div className="flex items-center gap-3 border-t border-linea px-5 py-3">
+          <p className="min-w-0 flex-1 text-etiqueta text-tinta-suave">{t.importModel.hint}</p>
+          <OpenModelButton onPicked={onClose} />
+        </div>
 
         <div className="min-h-0 overflow-y-auto border-t border-linea px-5 pb-3">
           {status === 'error' ? (
