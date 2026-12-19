@@ -1,6 +1,5 @@
-import { useState, type ReactNode } from 'react'
+import { Suspense, lazy, useState, type ReactNode } from 'react'
 import { DesignsDialog } from '@/features/designs/DesignsDialog'
-import { QuoteDialog } from '@/features/export/QuoteDialog'
 import { shareCurrentDesign, shareUrl } from '@/features/designs/share'
 import { accountsEnabled, authStore, useAuth } from '@/app/accounts'
 import { accountDialogStore } from '@/features/auth/accountDialogStore'
@@ -12,6 +11,16 @@ import { Monograma } from '@/components/Monograma'
 import { useMessages } from '@/i18n/locale'
 import { configuratorStore, useConfigurator } from '@/store/configurator'
 import { IconAccount, IconDesigns, IconRedo, IconReset, IconShare, IconUndo } from './icons'
+
+// La cotización (formulario y exportación) se descarga al abrirla: no pesa en el arranque.
+const QuoteDialog = lazy(() => import('@/features/export/QuoteDialog').then((m) => ({ default: m.QuoteDialog })))
+
+/** Monta el diálogo diferido desde su primera apertura y lo mantiene después (para cerrarlo con normalidad). */
+function useOpened(open: boolean) {
+  const [opened, setOpened] = useState(open)
+  if (open && !opened) setOpened(true)
+  return opened
+}
 
 function HistoryButton(props: { label: string; icon: ReactNode; disabled?: boolean; onClick: () => void }) {
   return (
@@ -53,6 +62,7 @@ export function TopBar() {
     else noticeStore.getState().show('errorCompartir')
   }
   const [quoteOpen, setQuoteOpen] = useState(false)
+  const quoteMounted = useOpened(quoteOpen)
 
   return (
     <header className="flex h-14 shrink-0 items-center gap-1 border-b border-linea px-2.5 min-[360px]:gap-1.5 min-[360px]:px-3 sm:gap-3 sm:px-4 lg:h-16 lg:gap-7 lg:px-7">
@@ -102,7 +112,9 @@ export function TopBar() {
         {t.quote.cta}
       </button>
       <DesignsDialog open={designsOpen} onClose={() => setDesignsOpen(false)} />
-      <QuoteDialog open={quoteOpen} onClose={() => setQuoteOpen(false)} />
+      <Suspense fallback={null}>
+        {quoteMounted && <QuoteDialog open={quoteOpen} onClose={() => setQuoteOpen(false)} />}
+      </Suspense>
       {accountsEnabled && (
         <button
           type="button"
