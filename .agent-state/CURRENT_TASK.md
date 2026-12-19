@@ -1,23 +1,19 @@
 # CURRENT_TASK.md
 
 ## Objetivo actual
-Fase 8: calidad y optimización.
+Fase 9: documentación y despliegue.
 
 ## Estado
-- Fase: desarrollo — Fase 8 terminada, pendiente de aprobación.
-- Rama: `fix/calidad` y `feat/optimizacion` (sin merge a `develop`).
+- Fase: terminada. v1 integrada en `main`, subida a GitHub y publicada en Vercel.
+- Rama: `main` (estable) y `develop`.
 
 ## Trabajo completado
-- [x] Fase 7 integrada en `develop`.
-- [x] axe-core en e2e (WCAG 2.2 AA) y correcciones de accesibilidad; visor manejable con teclado.
-- [x] CSP y cabeceras de seguridad aplicadas en preview y probadas; zod sin eval.
-- [x] Recursos: relieves 686 → 125 KB, modelo 722 → 464 KB; render equivalente.
-- [x] Código: entorno propio, sin Draco, zod/mini; precarga del modelo sin cascada.
-- [x] Pruebas en tableta vertical y horizontal; presupuestos de peso.
-- [x] QA_REPORT.md actualizado.
+- [x] Fase 8 integrada; atribución del modelo en la app; README; vercel.json con cabeceras y caché; 404 propia.
+- [x] Historial con correo noreply; repositorio público RenzoTM2705/object (main y develop).
+- [x] Publicado en https://object-three.vercel.app; cabeceras, brotli del GLB y 404 verificados; e2e 88/88 contra producción.
 
 ## Próxima acción
-Aprobación de la Fase 8; después, merge `--no-ff` de `fix/calidad` y `feat/optimizacion` a `develop` y Fase 9 (documentación y despliegue).
+Ninguna fase pendiente. Posibles siguientes pasos a decidir: licencia del código, dominio propio, imagen Open Graph con la URL definitiva, términos comerciales de Meshy.
 
 ## Bloqueos y decisiones pendientes
 - Aprobación de la Fase 8.

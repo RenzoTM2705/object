@@ -22,5 +22,8 @@
 - Explicar limitaciones técnicas con alternativas y recomendación, sin ocultarlas.
 
 ## Estado actual
-- Fase: 6 (guardado y compartición) en curso. Fases 1 a 5 integradas en `develop`.
-- Modelo base: Meshy (CC BY 4.0), segmentado en 11 piezas. Atribución a Meshy obligatoria en la app y el README.
+- Fases 1 a 9 terminadas e integradas en `main` (v1).
+- Publicado: https://object-three.vercel.app (Vercel, proyecto `object`) · repositorio público https://github.com/RenzoTM2705/object (`main` y `develop`).
+- Commits con el correo noreply de GitHub (configurado en este repositorio); el historial se reescribió antes del primer push.
+- Modelo base: Meshy (CC BY 4.0), segmentado. Atribución visible en la app (`Credits`) y en el README.
+- Pendiente fuera de v1: verificar los Términos de Meshy (3.2) antes de un uso comercial; licencia del código sin decidir (todos los derechos reservados).
