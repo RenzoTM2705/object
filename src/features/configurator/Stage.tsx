@@ -164,7 +164,7 @@ export function Stage() {
           <PartEditorBody part={selected} />
         </section>
       ) : (
-        <p className="pointer-events-none absolute top-6 left-8 hidden max-w-[15rem] text-etiqueta text-tinta-suave lg:block xl:max-w-xs">
+        <p className="pointer-events-none absolute top-6 left-8 hidden max-w-[11rem] text-etiqueta text-tinta-suave lg:block xl:max-w-xs">
           {t.editor.empty}
         </p>
       )}
