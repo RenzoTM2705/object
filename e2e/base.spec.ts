@@ -134,8 +134,8 @@ test('guarda un diseño y lo vuelve a abrir', async ({ page }) => {
 test('descarga la ficha técnica en PNG', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('canvas')).toBeVisible()
-  await page.getByRole('button', { name: 'Cotizar' }).click()
-  const dialog = page.getByRole('dialog', { name: 'Resumen y cotización' })
+  await page.getByRole('button', { name: 'Exportar', exact: true }).click()
+  const dialog = page.getByRole('dialog', { name: 'Exportar diseño' })
   await expect(dialog.getByText('Paneles laterales')).toBeVisible()
 
   const download = page.waitForEvent('download')
@@ -148,27 +148,15 @@ test('descarga la ficha técnica en PNG', async ({ page }) => {
   expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([1240, 1754])
 })
 
-test('valida la solicitud de cotización y confirma que es una demo', async ({ page }) => {
+test('exportar es solo una muestra: no hay cotización ni formulario', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: 'Cotizar' }).click()
-  const dialog = page.getByRole('dialog', { name: 'Resumen y cotización' })
-
-  await dialog.getByRole('button', { name: 'Preparar solicitud' }).click()
-  await expect(dialog.getByText('Revisa los campos marcados.')).toBeVisible()
-  await expect(dialog.getByLabel('Nombre')).toBeFocused()
-
-  await dialog.getByLabel('Nombre').fill('Ana Ruiz')
-  await dialog.getByLabel('Correo electrónico').fill('ana@ejemplo.com')
-  await dialog.getByLabel('Empresa', { exact: true }).check()
-  await dialog.getByRole('button', { name: 'Preparar solicitud' }).click()
-  await expect(dialog.getByText('Escribe el nombre de la empresa.')).toBeVisible()
-
-  await dialog.getByRole('textbox', { name: 'Empresa' }).fill('Taller Sur')
-  await dialog.getByLabel('Pares').fill('24')
-  await dialog.getByRole('button', { name: 'Preparar solicitud' }).click()
-  await expect(dialog.getByText('Solicitud preparada')).toBeVisible()
-  await expect(dialog.getByText('Ana Ruiz, Taller Sur')).toBeVisible()
-  await expect(dialog.getByText(/24 pares/)).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Cotizar' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Exportar', exact: true }).click()
+  const dialog = page.getByRole('dialog', { name: 'Exportar diseño' })
+  await expect(dialog.getByRole('heading', { name: 'Descargar imagen' })).toBeVisible()
+  await expect(dialog.getByRole('heading', { name: 'Descargar modelo 3D' })).toBeVisible()
+  await expect(dialog.getByRole('textbox')).toHaveCount(0)
+  await expect(dialog.getByText(/cotizaci/i)).toHaveCount(0)
 })
 
 test('carga la zapatilla en 3D', async ({ page }) => {
