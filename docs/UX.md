@@ -1,0 +1,117 @@
+# UX.md: sistema visual e interfaz de OBJECT
+
+> Copia de `UX_TEMPLATE` adaptada al proyecto. Stack y decisiones técnicas: `CONTEXT.md`. Verificación: `QUALITY_CHECKLIST.md`.
+
+## 1. Dirección de arte
+
+Mezcla aprobada en la Fase 2 de dos de las tres maquetas:
+- **A «Patronaje»:** panel lateral fijo; la pieza elegida se marca como un patrón de corte (borde discontinuo) y el editor se une a ella con una **línea de cota**.
+- **C «Muestrario»:** los materiales se eligen por su textura, en muestras grandes teñidas con el color actual de la pieza; en móvil, un cajón inferior con pestañas por pieza.
+
+Lo memorable es la línea de cota. Todo lo demás es silencioso: sin sombras de tarjeta ni degradados de adorno, sin mayúsculas en etiquetas y sin numeración.
+
+## 2. Tokens (`src/styles/index.css`, `@theme`)
+
+| Token | Valor | Uso | Contraste sobre `mesa` |
+|---|---|---|---|
+| `mesa` | `#e4e6e3` | Fondo general (gris frío de mesa de corte) | — |
+| `papel` | `#f3f4f2` | Superficies elevadas: editor y cajón | — |
+| `tinta` | `#1b1d1f` | Texto principal | 13,5:1 |
+| `tinta-suave` | `#454a50` | Texto secundario | 7,1:1 |
+| `tinta-tenue` | `#5c6268` | Etiquetas de grupo y descripciones | 4,9:1 |
+| `linea` | `#c3c7c2` | Divisores decorativos | — |
+| `control` | `#777d78` | Bordes de controles | ≥3:1 |
+| `cobalto` | `#2f45c8` | Único acento: selección, cota y foco | 6,0:1 |
+
+- **Tipografía:** Schibsted Grotesk (interfaz) y Newsreader (nombre del modelo y título de la pieza). Ambas son variables y OFL, autoalojadas con `@fontsource-variable`.
+- **Escala:** `etiqueta` 13 px, `cuerpo` 15 px y `titulo` 24 px.
+- **Radio:** `pieza` de 2 px. Las muestras de color son círculos y las de material, cuadradas.
+- **Monograma:** una «O» con una línea de corte discontinua interior en cobalto (`src/components/Monograma.tsx`, `public/favicon.svg`).
+- **Nombre del modelo:** Meridiano (propio, no se traduce).
+
+## 3. Estructura
+
+```
+Escritorio (≥1024 px)
+┌ OBJECT  Meridiano ─────────── Deshacer Rehacer Restablecer  ES EN ┐
+│ Base        │                                  ┌ Editor ───────┐  │
+│  Suela   ●  │          zapatilla ·──────────────│ Pieza (serif) │  │
+│ Cuerpo      │      ○ marcas de pieza            │ Material ▢▢▢▢ │  │
+│ ┆Paneles┆ ● │                                   │ Color ●●●●●●  │  │
+│ …           │                                   └───────────────┘  │
+└─────────────┴──────────────────────────────────────────────────────┘
+
+Móvil y tablet (<1024 px)
+┌ ◎ Meridiano     ↶ ↷ ⟲  ES EN ┐
+│        zapatilla             │
+├ Suela  Empeine [Paneles] …   ┤  ← pestañas con desplazamiento horizontal
+│ Paneles laterales            │
+│ Material ▢▢▢▢  Color ●●●●    │
+└──────────────────────────────┘
+```
+
+## 4. Interacción
+
+- La pieza se elige en la lista, en las pestañas (móvil) o en las marcas sobre la zapatilla; con `Esc` o el botón de cerrar se deselecciona.
+- Al pasar el cursor por una pieza de la lista se resalta su marca, y al revés.
+- Cada cambio de material o color es un paso deshacible. «Restablecer» también se puede deshacer.
+- El resumen «Material, color» se anuncia con `aria-live`.
+- **Movimiento:** solo responde a acciones del usuario. La línea de cota se traza en 360 ms al seleccionar, y la animación se desactiva con `prefers-reduced-motion`.
+
+## 5. Accesibilidad
+
+- Material y color son grupos de radio nativos (`fieldset` y `legend`) que se recorren con las flechas, con foco visible en cobalto.
+- Las marcas sobre la imagen solo existen para el puntero (`tabIndex=-1`): duplican la lista, que es la navegación por teclado.
+- El nombre de cada color es accesible (texto oculto y `title`), y el selector de color libre tiene etiqueta.
+
+## 6. Visor 3D (Fase 3)
+
+- La pieza se elige también con un clic sobre la malla. Un arrastre de más de 5 px gira la cámara y no selecciona.
+- Al pasar el cursor, la pieza se aclara levemente (emisivo blanco 0,07), salvo si ya está seleccionada; así nunca falsea el color elegido y el cursor cambia a mano.
+- La línea de cota sigue a la pieza al girar: apunta al punto de su superficie más orientado a la cámara y más cercano a su centro.
+- La cámara se ajusta al aspecto del lienzo, de modo que en móvil vertical se aleja para que la zapatilla quepa.
+- **Mientras carga o si falla WebGL** se muestra `public/provisional/zapatilla.webp` en gris, con el progreso o con un aviso. La configuración sigue funcionando desde la lista.
+
+## 7. Motor de personalización (Fase 4)
+
+- **Relieve por material:** cada material tiene su mapa propio (tafetán en la lona, celdas al tresbolillo en la malla, fibra en el ante, grano en el cuero, sarga en el cordón y cepillado en el metal), con su escala real. Al cambiar de material cambia el tacto visible, no solo el brillo.
+- **Accesorios:** sección «Accesorios» al final del panel (en móvil, última pestaña del cajón), con un interruptor por accesorio y una línea que dice qué es.
+  - *Cabos con herretes* (activo por defecto): extremos sueltos del cordón con punta de metal o acetato. Los cabos toman el color del cordón; los herretes son una pieza propia.
+  - *Placa del talón* (inactivo por defecto): placa conformada al talón con el monograma O en relieve; metal, cuero o acetato.
+- Al activar un accesorio se selecciona su pieza para editarla enseguida. Al desactivarlo, su pieza desaparece de la lista y, si estaba seleccionada, el editor se cierra. Ambas acciones se pueden deshacer.
+
+## 8. Experiencia avanzada (Fase 5)
+
+- **Vistas:** barra inferior del visor con 3/4, Exterior, Interior, Frente, Trasera y Arriba. La cámara vuela en 0,8 s rodeando la zapatilla (interpolación esférica, nunca la atraviesa). Cualquier gesto interrumpe el vuelo. Las vistas se declaran en la definición del producto.
+- **Encuadre de pieza:** al elegir una pieza, la cámara se orienta hacia donde mira la pieza y se acerca según su tamaño y el del lienzo. Las piezas interiores (forro, plantilla) se miran desde arriba. Se desactiva con el interruptor «Encuadrar pieza» (se recuerda entre visitas).
+- **Comparar:** mientras se mantiene pulsado «Comparar» (ratón, toque o Espacio/Intro), el visor muestra el diseño original y un aviso discontinuo en cobalto lo indica. El botón de chincheta fija la combinación actual como referencia; desde entonces se compara con ella. En móvil, Comparar va arriba, junto al interruptor de encuadre.
+- **Transiciones:** el color y el acabado cambian con una transición de ~0,3 s, también al comparar. Con movimiento reducido, cámara y materiales cambian al instante.
+- El texto de ayuda sin pieza elegida sube a la esquina superior izquierda del visor para dejar sitio a la barra.
+
+## 9. Guardado y compartición (Fase 6)
+
+- **El enlace siempre está al día:** cada cambio actualiza la dirección (`?c=v1.…`, ~90 caracteres con varios cambios) sin crear entradas en el historial del navegador. Con el diseño original, la dirección queda limpia.
+- **Compartir** (cabecera): en pantallas táctiles abre la hoja de compartir del sistema; en escritorio copia el enlace y lo confirma con un aviso. Si no se puede copiar, el aviso indica que el enlace está en la barra de direcciones.
+- **Abrir un enlace:** carga el diseño y lo avisa. Si alguna opción ya no existe, se deja como en el original y el aviso lo dice; si el enlace está dañado, se muestra el original y se limpia la dirección.
+- **Borrador:** el último diseño se recuerda en este navegador y se recupera al volver sin enlace.
+- **Mis diseños** (cabecera): diálogo con el nombre del diseño, «Guardar este diseño» y la lista de guardados (franja de colores, fecha, Abrir y Eliminar). Abrir es un paso que se puede deshacer; Eliminar pide confirmación en la propia fila y lleva el foco a Cancelar. Máximo 50 diseños.
+- El nombre del diseño viaja en el enlace: quien lo reciba lo verá.
+- **Avisos:** aparecen arriba en el centro, se anuncian a lectores de pantalla y se cierran solos a los 5 s.
+- En móvil, la cabecera muestra solo iconos con nombre accesible.
+
+## 10. Resumen, imágenes y cotización (Fase 7)
+
+- **Cotizar** es la llamada principal: botón cobalto en la cabecera, siempre visible. En móvil el nombre del modelo cede su sitio (queda para lectores de pantalla).
+- Abre «Resumen y cotización», un diálogo con tres partes:
+  - **Tu diseño:** piezas visibles agrupadas, con material y color, y los accesorios activos.
+  - **Descargar imagen:** cuadrada 1080×1080 (redes), horizontal 1920×1080 (presentaciones) y ficha técnica 1240×1754 (imagen, lista de piezas y enlace completo al diseño). Se encuadra la zapatilla entera desde el ángulo actual, con supermuestreo ×2, sin resaltado ni comparación. Sin 3D, se explica que no se puede descargar.
+  - **Solicitar cotización:** nombre, correo, particular o empresa (la empresa se pide solo entonces), pares (1–10.000) y comentario. Validación al enviar, errores bajo cada campo y foco en el primero. La confirmación repite los datos y dice que nada se ha enviado ni guardado.
+
+## 11. Accesibilidad y dispositivos (Fase 8)
+
+- **Visor con teclado:** el lienzo 3D es enfocable (Tab). Flechas: girar 15° en horizontal y 10° en vertical; + y −: acercar o alejar. Respeta los mismos límites que el ratón.
+- **Ayuda del visor:** en pantallas táctiles dice «toca» y «pellizca»; con ratón, menciona las flechas.
+- **Idioma:** los botones muestran «ES» y «EN» y se anuncian como «ES, Español» y «EN, English».
+- **Interruptores:** foco visible en la propia pista.
+- **Pantallas de 320 px:** la cabecera se compacta sin desplazamiento horizontal.
+- **Tableta:** en vertical usa el cajón inferior; en horizontal, el panel lateral, con interacción táctil.
