@@ -16,18 +16,28 @@ export interface StoredDesign {
   readonly name: string
   readonly savedAt: number
   readonly configuration: Configuration
-  /** Modelo importado del diseño; sin él, es un diseño de la demo. */
-  readonly model?: { readonly blob: Blob; readonly product: ModelFileProduct }
+  /** Modelo importado del diseño; sin él, es un diseño de la demo. En la nube, el archivo se descarga al abrirlo. */
+  readonly model?: { readonly blob: Blob | (() => Promise<Blob>); readonly product: ModelFileProduct }
 }
+
+/** Dónde se guardan los diseños: este navegador o la cuenta. */
+export type DesignsLocation = 'navegador' | 'cuenta'
 
 /** Tamaño máximo de un modelo guardado (el mismo que al importarlo). */
 const MAX_MODEL_BYTES = 25 * 1024 * 1024
 
 /** Valida el modelo guardado con un diseño; null si está dañado. */
 function readModel(raw: { blob: unknown; product: unknown }): StoredDesign['model'] | null {
-  if (!(raw.blob instanceof Blob) || raw.blob.size === 0 || raw.blob.size > MAX_MODEL_BYTES) return null
+  const lazy = typeof raw.blob === 'function'
+  if (!lazy && (!(raw.blob instanceof Blob) || raw.blob.size === 0 || raw.blob.size > MAX_MODEL_BYTES)) return null
   const product = modelFileProductSchema.safeParse(raw.product)
-  return product.success ? { blob: raw.blob, product: product.data } : null
+  return product.success ? { blob: raw.blob as Blob | (() => Promise<Blob>), product: product.data } : null
+}
+
+/** Descarga (si hace falta) y comprueba el archivo de un modelo guardado. */
+async function modelBlob(model: NonNullable<StoredDesign['model']>): Promise<Blob | null> {
+  const blob = typeof model.blob === 'function' ? await model.blob() : model.blob
+  return blob instanceof Blob && blob.size > 0 && blob.size <= MAX_MODEL_BYTES ? blob : null
 }
 
 export interface DesignsState {
@@ -35,10 +45,15 @@ export interface DesignsState {
   readonly status: 'idle' | 'loading' | 'ready' | 'error'
   /** false si el navegador no ofrece IndexedDB: los diseños duran la sesión. */
   readonly persistent: boolean
+  readonly location: DesignsLocation
   refresh: () => Promise<void>
   saveCurrent: (name: string) => Promise<boolean>
-  open: (id: string) => void
+  open: (id: string) => Promise<void>
   remove: (id: string) => Promise<void>
+  /** Cambia de almacén (al entrar o salir de la cuenta) y relee la lista. */
+  useRepository: (repository: DesignRepository, location: DesignsLocation, persistent?: boolean) => Promise<void>
+  /** Copia al almacén actual los diseños de otro que aún no estén; devuelve cuántos copió. */
+  importFrom: (source: DesignRepository) => Promise<number>
 }
 
 export const MAX_NAME_LENGTH = 60
@@ -49,13 +64,15 @@ const newId = () =>
     : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`
 
 /** `product`: el producto de la demo, con el que se validan los diseños sin modelo propio. */
-export function createDesignsStore(product: ProductDefinition, repository: DesignRepository, persistent: boolean) {
+export function createDesignsStore(product: ProductDefinition, initialRepository: DesignRepository, persistent: boolean) {
+  let repository = initialRepository
   // Solo la lectura más reciente actualiza la lista (evita que una lenta pise a una nueva).
   let latest = 0
   return createStore<DesignsState>()((set, get) => ({
     designs: [],
     status: 'idle',
     persistent,
+    location: 'navegador',
 
     refresh: async () => {
       const ticket = ++latest
@@ -95,23 +112,59 @@ export function createDesignsStore(product: ProductDefinition, repository: Desig
         noticeStore.getState().show('disenoGuardado', name)
         return true
       } catch {
-        noticeStore.getState().show('errorGuardar')
+        noticeStore.getState().show(get().location === 'cuenta' ? 'errorGuardarNube' : 'errorGuardar')
         return false
       }
     },
 
-    open: (id) => {
+    open: async (id) => {
       const design = get().designs.find((d) => d.id === id)
       if (!design) return
       if (design.model) {
+        let blob: Blob | null
+        if (design.model.blob instanceof Blob) blob = design.model.blob
+        else {
+          noticeStore.getState().show('abriendoModelo')
+          blob = await modelBlob(design.model).catch(() => null)
+        }
+        if (!blob) {
+          noticeStore.getState().show('errorAbrirModelo')
+          return
+        }
         // Cambiar de modelo empieza un historial nuevo: no se puede deshacer.
-        activateImport(design.model.product, design.model.blob, design.configuration)
+        activateImport(design.model.product, blob, design.configuration)
         noticeStore.getState().show('modeloImportado', design.name)
         return
       }
       returnToDemo()
       configuratorStore.getState().load(design.configuration)
       noticeStore.getState().show('disenoAbierto', design.name)
+    },
+
+    useRepository: async (next, location, nextPersistent = true) => {
+      if (next === repository) return
+      repository = next
+      // La lista anterior no debe verse mientras se lee la nueva.
+      latest++
+      set({ designs: [], status: 'loading', location, persistent: nextPersistent })
+      await get().refresh()
+    },
+
+    importFrom: async (source) => {
+      const [incoming, current] = await Promise.all([source.list(), repository.list()])
+      const known = new Set(current.map((d) => d.id))
+      let room = MAX_DESIGNS - current.length
+      let copied = 0
+      // Los más antiguos primero, para conservar el orden por fecha.
+      for (const design of [...incoming].reverse()) {
+        if (known.has(design.id)) continue
+        if (room <= 0) break
+        await repository.save(design)
+        room--
+        copied++
+      }
+      await get().refresh()
+      return copied
     },
 
     remove: async (id) => {
@@ -121,14 +174,15 @@ export function createDesignsStore(product: ProductDefinition, repository: Desig
         await get().refresh()
         if (design) noticeStore.getState().show('disenoEliminado', design.name)
       } catch {
-        noticeStore.getState().show('errorGuardar')
+        noticeStore.getState().show(get().location === 'cuenta' ? 'errorGuardarNube' : 'errorGuardar')
       }
     },
   }))
 }
 
-const { repository, persistent } = createDefaultRepository()
-export const designsStore = createDesignsStore(zapatillaAlta, repository, persistent)
+/** Diseños de este navegador (IndexedDB o memoria). */
+export const localDesigns = createDefaultRepository()
+export const designsStore = createDesignsStore(zapatillaAlta, localDesigns.repository, localDesigns.persistent)
 
 export function useDesigns<T>(selector: (state: DesignsState) => T): T {
   return useStore(designsStore, selector)

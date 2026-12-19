@@ -6,6 +6,8 @@ import { MAX_NAME_LENGTH, designsStore, useDesigns, type StoredDesign } from '@/
 import { IconClose } from '@/features/configurator/icons'
 import { OpenModelButton } from '@/features/import/OpenModelButton'
 import { editModelStore } from '@/features/import/editModelStore'
+import { accountsEnabled, useAuth } from '@/app/accounts'
+import { accountDialogStore } from '@/features/auth/accountDialogStore'
 import { returnToDemo } from '@/store/activeModel'
 import { noticeStore } from '@/store/notice'
 
@@ -78,6 +80,9 @@ export function DesignsDialog({ open, onClose }: { open: boolean; onClose: () =>
   const designs = useDesigns((s) => s.designs)
   const status = useDesigns((s) => s.status)
   const persistent = useDesigns((s) => s.persistent)
+  const location = useDesigns((s) => s.location)
+  const signedIn = useAuth((s) => s.status === 'conectado')
+  const email = useAuth((s) => s.email)
   const [name, setName] = useState(currentName)
 
   useEffect(() => {
@@ -111,7 +116,9 @@ export function DesignsDialog({ open, onClose }: { open: boolean; onClose: () =>
             <h2 id={titleId} className="font-serif text-titulo">
               {t.designs.title}
             </h2>
-            <p className="mt-0.5 text-etiqueta text-tinta-tenue">{persistent ? t.designs.storedHere : t.designs.sessionOnly}</p>
+            <p className="mt-0.5 text-etiqueta text-tinta-tenue">
+              {location === 'cuenta' && email ? t.designs.storedAccount(email) : persistent ? t.designs.storedHere : t.designs.sessionOnly}
+            </p>
           </div>
           <button type="button" onClick={onClose} aria-label={t.designs.close} className="-mt-1 -mr-2 rounded-pieza p-1.5 text-tinta-suave hover:text-tinta">
             <IconClose />
@@ -140,6 +147,21 @@ export function DesignsDialog({ open, onClose }: { open: boolean; onClose: () =>
           </div>
         </form>
 
+        {accountsEnabled && (
+          <div className="flex items-center gap-3 border-t border-linea px-5 py-3">
+            {!signedIn && <p className="min-w-0 flex-1 text-etiqueta text-tinta-suave">{t.designs.signInHint}</p>}
+            <button
+              type="button"
+              onClick={() => {
+                onClose()
+                accountDialogStore.getState().show()
+              }}
+              className={`shrink-0 rounded-pieza border-[1.5px] border-tinta px-3 py-1 text-etiqueta hover:bg-tinta hover:text-papel ${signedIn ? 'ml-auto' : ''}`}
+            >
+              {signedIn ? t.designs.myAccount : t.designs.signIn}
+            </button>
+          </div>
+        )}
         <div className="flex items-center gap-3 border-t border-linea px-5 py-3">
           <p className="min-w-0 flex-1 text-etiqueta text-tinta-suave">{t.importModel.hint}</p>
           <OpenModelButton onPicked={onClose} />
@@ -182,7 +204,7 @@ export function DesignsDialog({ open, onClose }: { open: boolean; onClose: () =>
                   key={design.id}
                   design={design}
                   onOpen={() => {
-                    designsStore.getState().open(design.id)
+                    void designsStore.getState().open(design.id)
                     onClose()
                   }}
                 />

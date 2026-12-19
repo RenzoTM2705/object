@@ -12,11 +12,11 @@ function fakeClient(initial: { user: { id: string; email?: string } } | null = n
       listener = cb
       return { data: { subscription: { unsubscribe: vi.fn() } } }
     }),
-    signInWithPassword: vi.fn(async (_: { email: string; password: string }): Promise<{ data: unknown; error: unknown }> => ok),
-    signUp: vi.fn(async (_: unknown): Promise<{ data: { session: unknown }; error: unknown }> => ({ data: { session: null }, error: null })),
+    signInWithPassword: vi.fn<(c: { email: string; password: string }) => Promise<{ data: unknown; error: unknown }>>(async () => ok),
+    signUp: vi.fn<(c: unknown) => Promise<{ data: { session: unknown }; error: unknown }>>(async () => ({ data: { session: null }, error: null })),
     signOut: vi.fn(async () => ({ error: null })),
-    resetPasswordForEmail: vi.fn(async (_: string, __?: unknown): Promise<{ data: unknown; error: unknown }> => ok),
-    updateUser: vi.fn(async (_: { password: string }): Promise<{ data: unknown; error: unknown }> => ok),
+    resetPasswordForEmail: vi.fn<(email: string, options?: unknown) => Promise<{ data: unknown; error: unknown }>>(async () => ok),
+    updateUser: vi.fn<(attributes: { password: string }) => Promise<{ data: unknown; error: unknown }>>(async () => ok),
   }
   return { client: { auth } as unknown as AuthClient, auth, emit: (event: AuthEvent, session: Parameters<Listener>[1]) => listener?.(event, session) }
 }
