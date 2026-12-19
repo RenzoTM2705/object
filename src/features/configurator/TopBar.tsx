@@ -3,6 +3,7 @@ import { DesignsDialog } from '@/features/designs/DesignsDialog'
 import { QuoteDialog } from '@/features/export/QuoteDialog'
 import { shareCurrentDesign } from '@/features/designs/share'
 import { returnToDemo } from '@/store/activeModel'
+import { editModelStore } from '@/features/import/editModelStore'
 import { noticeStore } from '@/store/notice'
 import { LocaleSwitch } from '@/app/LocaleSwitch'
 import { Monograma } from '@/components/Monograma'
@@ -46,6 +47,15 @@ export function TopBar() {
       </div>
       {/* En móvil el nombre del modelo cede su sitio a la llamada principal. */}
       <h1 className="sr-only min-w-0 truncate font-serif text-xl sm:not-sr-only lg:text-titulo">{modelName}</h1>
+      {own && (
+        <button
+          type="button"
+          onClick={() => editModelStore.getState().show()}
+          className="hidden shrink-0 rounded-pieza px-2 py-1 text-etiqueta text-tinta-suave underline underline-offset-4 hover:text-tinta sm:block"
+        >
+          {t.editModel.button}
+        </button>
+      )}
       {own && (
         <button
           type="button"

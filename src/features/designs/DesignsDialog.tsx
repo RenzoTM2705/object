@@ -5,6 +5,7 @@ import { useConfigurator } from '@/store/configurator'
 import { MAX_NAME_LENGTH, designsStore, useDesigns, type StoredDesign } from '@/store/designs'
 import { IconClose } from '@/features/configurator/icons'
 import { OpenModelButton } from '@/features/import/OpenModelButton'
+import { editModelStore } from '@/features/import/editModelStore'
 import { returnToDemo } from '@/store/activeModel'
 import { noticeStore } from '@/store/notice'
 
@@ -144,7 +145,17 @@ export function DesignsDialog({ open, onClose }: { open: boolean; onClose: () =>
           <OpenModelButton onPicked={onClose} />
         </div>
         {own && (
-          <div className="border-t border-linea px-5 py-3">
+          <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-linea px-5 py-3">
+            <button
+              type="button"
+              onClick={() => {
+                onClose()
+                editModelStore.getState().show()
+              }}
+              className="text-etiqueta text-tinta-suave underline underline-offset-4 hover:text-tinta"
+            >
+              {t.editModel.button}
+            </button>
             <button
               type="button"
               onClick={() => {
