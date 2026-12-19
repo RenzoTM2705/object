@@ -2,13 +2,25 @@ import { MathUtils, Vector3 } from 'three'
 
 /** Caja que debe caber en pantalla (m): largo y alto de la zapatilla con margen. */
 const FIT_WIDTH = 0.35
-const FIT_HEIGHT = 0.22
+const FIT_HEIGHT = 0.3
 
 /** Distancia de cámara para que la zapatilla quepa con el aspecto dado. */
 export function fitDistance(fovDeg: number, aspect: number): number {
   const vHalf = MathUtils.degToRad(fovDeg) / 2
   const hHalf = Math.atan(Math.tan(vHalf) * aspect)
   return Math.max(FIT_WIDTH / 2 / Math.tan(hHalf), FIT_HEIGHT / 2 / Math.tan(vHalf))
+}
+
+/** Radio de una esfera que contiene la zapatilla entera (m). */
+const SHOE_RADIUS = 0.17
+
+/**
+ * Distancia para que la zapatilla entera quepa en el alto del lienzo mire la
+ * cámara desde donde mire (desde arriba, su largo ocupa el alto). `share` es
+ * la parte del alto que puede ocupar.
+ */
+export function wholeShoeDistance(fovDeg: number, share = 1): number {
+  return SHOE_RADIUS / Math.sin(MathUtils.degToRad(fovDeg) / 2) / share
 }
 
 export type Vec3 = readonly [number, number, number]
