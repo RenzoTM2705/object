@@ -1,7 +1,9 @@
 import { useState, type ReactNode } from 'react'
 import { DesignsDialog } from '@/features/designs/DesignsDialog'
 import { QuoteDialog } from '@/features/export/QuoteDialog'
-import { shareCurrentDesign } from '@/features/designs/share'
+import { shareCurrentDesign, shareUrl } from '@/features/designs/share'
+import { accountsEnabled, authStore, useAuth } from '@/app/accounts'
+import { accountDialogStore } from '@/features/auth/accountDialogStore'
 import { returnToDemo } from '@/store/activeModel'
 import { editModelStore } from '@/features/import/editModelStore'
 import { noticeStore } from '@/store/notice'
@@ -9,7 +11,7 @@ import { LocaleSwitch } from '@/app/LocaleSwitch'
 import { Monograma } from '@/components/Monograma'
 import { useMessages } from '@/i18n/locale'
 import { configuratorStore, useConfigurator } from '@/store/configurator'
-import { IconDesigns, IconRedo, IconReset, IconShare, IconUndo } from './icons'
+import { IconAccount, IconDesigns, IconRedo, IconReset, IconShare, IconUndo } from './icons'
 
 function HistoryButton(props: { label: string; icon: ReactNode; disabled?: boolean; onClick: () => void }) {
   return (
@@ -35,7 +37,21 @@ export function TopBar() {
   const canUndo = useConfigurator((s) => s.past.length > 0)
   const canRedo = useConfigurator((s) => s.future.length > 0)
   const { undo, redo, reset } = configuratorStore.getState()
+  const signedIn = useAuth((s) => s.status === 'conectado')
+  const email = useAuth((s) => s.email)
   const [designsOpen, setDesignsOpen] = useState(false)
+
+  const share = async () => {
+    if (!own) return shareCurrentDesign(t.share.title(modelName))
+    if (authStore.getState().status !== 'conectado') {
+      return noticeStore.getState().show(accountsEnabled ? 'compartirPropioCuenta' : 'compartirPropio')
+    }
+    noticeStore.getState().show('compartiendo')
+    const { shareOwnModel } = await import('@/app/cloudActions')
+    const url = await shareOwnModel()
+    if (url) await shareUrl(url, t.share.title(modelName))
+    else noticeStore.getState().show('errorCompartir')
+  }
   const [quoteOpen, setQuoteOpen] = useState(false)
 
   return (
@@ -76,7 +92,7 @@ export function TopBar() {
       </nav>
       <div className="flex items-center sm:border-l sm:border-linea sm:pl-2 lg:gap-2 lg:pl-5">
         <HistoryButton label={t.designs.open} icon={<IconDesigns />} onClick={() => setDesignsOpen(true)} />
-        <HistoryButton label={t.share.button} icon={<IconShare />} onClick={() => (own ? noticeStore.getState().show('compartirPropio') : void shareCurrentDesign(t.share.title(modelName)))} />
+        <HistoryButton label={t.share.button} icon={<IconShare />} onClick={() => void share()} />
       </div>
       <button
         type="button"
@@ -87,6 +103,17 @@ export function TopBar() {
       </button>
       <DesignsDialog open={designsOpen} onClose={() => setDesignsOpen(false)} />
       <QuoteDialog open={quoteOpen} onClose={() => setQuoteOpen(false)} />
+      {accountsEnabled && (
+        <button
+          type="button"
+          onClick={() => accountDialogStore.getState().show()}
+          aria-label={t.designs.account}
+          title={signedIn && email ? email : undefined}
+          className={`hidden shrink-0 rounded-pieza p-1.5 sm:block ${signedIn ? 'text-cobalto' : 'text-tinta-suave'} hover:text-tinta`}
+        >
+          <IconAccount />
+        </button>
+      )}
       <LocaleSwitch />
     </header>
   )

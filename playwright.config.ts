@@ -5,6 +5,8 @@ export default defineConfig({
   fullyParallel: true,
   // La escena 3D usa gráficos por software en las pruebas: con varios proyectos en paralelo tarda más.
   expect: { timeout: 10_000 },
+  // Las pruebas de cuentas abren varios navegadores con la escena 3D: en tableta (dpr 2) y en paralelo pasan de 30 s.
+  timeout: 60_000,
   reporter: 'list',
   use: {
     // E2E_URL=https://… prueba un despliegue en lugar del build local.

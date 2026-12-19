@@ -7,10 +7,15 @@ import { Stage } from '@/features/configurator/Stage'
 import { TopBar } from '@/features/configurator/TopBar'
 import { useImport } from '@/features/import/importStore'
 import { useEditModel } from '@/features/import/editModelStore'
+import { useAccountDialog } from '@/features/auth/accountDialogStore'
+import { useAuth } from './accounts'
 import { NoticeToast } from './NoticeToast'
 
 // Solo se descarga al importar un modelo propio.
 const PrepareModelDialog = lazy(() => import('@/features/import/PrepareModelDialog').then((m) => ({ default: m.PrepareModelDialog })))
+// Cuentas: solo se descargan al abrir «Cuenta» o al volver del enlace de recuperación.
+const AccountDialog = lazy(() => import('@/features/auth/AccountDialog').then((m) => ({ default: m.AccountDialog })))
+const RecoveryDialog = lazy(() => import('@/features/auth/RecoveryDialog').then((m) => ({ default: m.RecoveryDialog })))
 // Solo se descarga al editar un modelo propio.
 const EditModelDialog = lazy(() => import('@/features/import/EditModelDialog').then((m) => ({ default: m.EditModelDialog })))
 
@@ -21,6 +26,8 @@ export function App() {
   const own = useConfigurator((s) => s.product.origin === 'importado')
   const importing = useImport((s) => s.pending !== null)
   const editing = useEditModel((s) => s.open) && own
+  const accountOpen = useAccountDialog((s) => s.open)
+  const recovering = useAuth((s) => s.status === 'recuperando')
 
   useEffect(() => {
     document.documentElement.lang = locale
@@ -45,6 +52,16 @@ export function App() {
       {editing && (
         <Suspense fallback={null}>
           <EditModelDialog />
+        </Suspense>
+      )}
+      {accountOpen && (
+        <Suspense fallback={null}>
+          <AccountDialog />
+        </Suspense>
+      )}
+      {recovering && (
+        <Suspense fallback={null}>
+          <RecoveryDialog />
         </Suspense>
       )}
       <NoticeToast />

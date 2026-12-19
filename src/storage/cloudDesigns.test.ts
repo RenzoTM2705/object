@@ -12,11 +12,11 @@ const product = productFromModel([{ name: 'Base', color: '#222222', metalness: 0
 function fakeApi(rows: unknown[] = []) {
   const api = {
     list: vi.fn(async () => rows),
-    upsert: vi.fn(async (_: CloudDesignRow) => {}),
-    remove: vi.fn(async (_: string) => {}),
-    uploadModel: vi.fn(async (_: string, __: Blob) => {}),
-    downloadModel: vi.fn(async (_: string) => new Blob(['glb'], { type: 'model/gltf-binary' })),
-    removeModel: vi.fn(async (_: string) => {}),
+    upsert: vi.fn<(row: CloudDesignRow) => Promise<void>>(async () => {}),
+    remove: vi.fn<(id: string) => Promise<void>>(async () => {}),
+    uploadModel: vi.fn<(path: string, blob: Blob) => Promise<void>>(async () => {}),
+    downloadModel: vi.fn<(path: string) => Promise<Blob>>(async () => new Blob(['glb'], { type: 'model/gltf-binary' })),
+    removeModel: vi.fn<(path: string) => Promise<void>>(async () => {}),
   } satisfies CloudDesignsApi
   return api
 }
@@ -70,7 +70,8 @@ describe('createCloudRepository', () => {
     const model = list[1]?.model
     expect(model?.product).toEqual(product)
     expect(typeof model?.blob).toBe('function')
-    const blob = await (model?.blob as () => Promise<Blob>)()
+    const load = model?.blob as () => Promise<Blob>
+    const blob = await load()
     expect(blob).toBeInstanceOf(Blob)
     expect(api.downloadModel).toHaveBeenCalledWith(`${USER}/10000000-0000-0000-0000-000000000002.glb`)
   })

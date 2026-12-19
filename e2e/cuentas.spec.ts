@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { fileURLToPath } from 'node:url'
 import { expect, test, type Page } from '@playwright/test'
-import { PASSWORD, createUser, emailLink, openAccount, otherBrowser, signIn, uniqueEmail } from './support/cuentas'
+import { PASSWORD, createUser, emailLink, openAccount, otherBrowser, signIn, uniqueEmail } from './support/cuentas.ts'
 
 const FIXTURE = fileURLToPath(new URL('./fixtures/lampara.glb', import.meta.url))
 
