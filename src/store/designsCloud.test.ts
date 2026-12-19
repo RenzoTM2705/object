@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { createDefaultConfiguration } from '@/domain/configuration/configuration'
 import { productFromModel } from '@/domain/product/fromModel'
 import { zapatillaAlta } from '@/products/zapatilla-alta/definition'
-import { MAX_DESIGNS, createMemoryRepository, type DesignRepository } from '@/storage/designs'
+import { createMemoryRepository, type DesignRepository } from '@/storage/designs'
 import { configuratorStore } from './configurator'
 import { createDesignsStore } from './designs'
 import { activateImport, returnToDemo } from './activeModel'
@@ -33,20 +33,6 @@ describe('diseños en la cuenta', () => {
 
     await store.getState().useRepository(local, 'navegador')
     expect(store.getState().designs.map((d) => d.name)).toEqual(['En el navegador'])
-  })
-
-  it('sube a la cuenta los diseños del navegador sin duplicarlos', async () => {
-    await store.getState().useRepository(cloud, 'cuenta')
-    expect(await store.getState().importFrom(local)).toBe(1)
-    expect(await store.getState().importFrom(local)).toBe(0)
-    expect(store.getState().designs.map((d) => d.name)).toEqual(['En el navegador'])
-  })
-
-  it('no supera el límite de diseños al subir', async () => {
-    for (let i = 0; i < MAX_DESIGNS; i++) await cloud.save({ id: `c${i}`, name: `Nube ${i}`, savedAt: i, configuration: createDefaultConfiguration(zapatillaAlta) })
-    await store.getState().useRepository(cloud, 'cuenta')
-    expect(await store.getState().importFrom(local)).toBe(0)
-    expect(await cloud.list()).toHaveLength(MAX_DESIGNS)
   })
 
   it('abre un modelo propio cuyo archivo se descarga al abrirlo', async () => {

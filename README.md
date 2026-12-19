@@ -11,7 +11,8 @@ Configurador 3D de producto. La primera demostración es **Zancada**, una zapati
 - **Elegir piezas** desde la lista o con un clic sobre la zapatilla (14 piezas en 4 grupos).
 - **Cambiar material y color**: cada pieza admite solo sus materiales (ante, malla técnica, cuero liso, lona, goma, cordón, metal…), con relieve y acabado propios, y colores de la paleta o libres.
 - **Activar accesorios**: cabos con herretes y placa en el talón, con piezas editables propias.
-- **Mirarla de cerca**: cámara libre, seis vistas fijas, encuadre automático de la pieza elegida y comparación con el diseño original o con una referencia fijada.
+- **Mirarla de cerca**: cámara libre, seis vistas fijas, encuadre automático de la pieza elegida y comparación con el diseño original.
+- **Galería del perfil** (`/galeria`, en otra pestaña): Zancada y todos tus diseños guardados, para abrirlos o eliminarlos. El modelo con el que trabajas se mantiene al recargar.
 - **Deshacer, rehacer y restablecer.**
 - **Guardar y compartir**: el enlace de la barra de direcciones siempre reproduce el diseño; «Mis diseños» los guarda en el navegador.
 - **Descargar imágenes** en tres formatos: cuadrada (1080×1080), horizontal (1920×1080) y ficha técnica (1240×1754).

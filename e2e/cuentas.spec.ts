@@ -186,15 +186,22 @@ test('los diseños de la cuenta se ven desde otro navegador y no los ve otra cue
   expect(await designNames(intruder)).toEqual([])
 })
 
-test('sube a la cuenta los diseños guardados en el navegador', async ({ page }) => {
-  const email = uniqueEmail('subir')
+test('«Ver galería» de la cuenta abre en otra pestaña el perfil con sus diseños', async ({ page, context }) => {
+  const email = uniqueEmail('galeria')
   await createUser(email)
-  await saveDesign(page, 'Antes de entrar')
   await signIn(page, email)
+  await saveDesign(page, 'Diseño en la nube')
   const account = await openAccount(page)
-  await account.getByRole('button', { name: 'Subir diseños de este navegador' }).click()
-  await expect(page.getByText('1 diseño subido a tu cuenta.')).toBeVisible()
-  expect(await designNames(page)).toEqual(['Antes de entrar'])
+  await expect(account.getByRole('button', { name: 'Subir diseños de este navegador' })).toHaveCount(0)
+  const opened = context.waitForEvent('page')
+  await account.getByRole('button', { name: 'Ver galería' }).click()
+  const gallery = await opened
+  await expect(gallery).toHaveURL(/\/galeria$/)
+  await expect(gallery.getByText(email)).toBeVisible()
+  const cards = gallery.getByRole('main').getByRole('listitem')
+  await expect(cards.first()).toContainText('Zancada')
+  await expect(cards.filter({ hasText: 'Diseño en la nube' })).toBeVisible()
+  await expect(gallery.getByRole('button', { name: 'Cerrar sesión' })).toBeVisible()
 })
 
 test('un modelo propio guardado en la cuenta se abre en otro navegador con su archivo', async ({ page, browser }, testInfo) => {
@@ -243,5 +250,5 @@ test('comparte un modelo propio por enlace y cualquiera lo abre sin cuenta', asy
 test('un enlace compartido que no existe lo explica', async ({ page }) => {
   await page.goto('/?s=noexiste12345')
   await expect(page.getByText('Este enlace ya no está disponible.', { exact: false })).toBeVisible()
-  await expect(page).toHaveTitle('OBJECT · Configurador de la zapatilla Zancada')
+  await expect(page).toHaveTitle('OBJECT · Zancada')
 })

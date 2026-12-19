@@ -52,8 +52,6 @@ export interface DesignsState {
   remove: (id: string) => Promise<void>
   /** Cambia de almacén (al entrar o salir de la cuenta) y relee la lista. */
   useRepository: (repository: DesignRepository, location: DesignsLocation, persistent?: boolean) => Promise<void>
-  /** Copia al almacén actual los diseños de otro que aún no estén; devuelve cuántos copió. */
-  importFrom: (source: DesignRepository) => Promise<number>
 }
 
 export const MAX_NAME_LENGTH = 60
@@ -148,23 +146,6 @@ export function createDesignsStore(product: ProductDefinition, initialRepository
       latest++
       set({ designs: [], status: 'loading', location, persistent: nextPersistent })
       await get().refresh()
-    },
-
-    importFrom: async (source) => {
-      const [incoming, current] = await Promise.all([source.list(), repository.list()])
-      const known = new Set(current.map((d) => d.id))
-      let room = MAX_DESIGNS - current.length
-      let copied = 0
-      // Los más antiguos primero, para conservar el orden por fecha.
-      for (const design of [...incoming].reverse()) {
-        if (known.has(design.id)) continue
-        if (room <= 0) break
-        await repository.save(design)
-        room--
-        copied++
-      }
-      await get().refresh()
-      return copied
     },
 
     remove: async (id) => {

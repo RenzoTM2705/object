@@ -112,8 +112,8 @@ export function ShoeModel() {
     const original = createDefaultConfiguration(product)
     const sync = () => {
       const { hoveredPartId, selectedPartId } = configuratorStore.getState()
-      const { comparing, reference } = viewStore.getState()
-      const configuration = comparing ? (reference ?? original) : configuratorStore.getState().configuration
+      const { comparing } = viewStore.getState()
+      const configuration = comparing ? original : configuratorStore.getState().configuration
       for (const { partId, material } of parts) {
         const state = configuration.parts[partId]
         const preset = state && product.materials[state.materialId]
@@ -131,7 +131,7 @@ export function ShoeModel() {
     sync()
     const unsubConfig = configuratorStore.subscribe(sync)
     const unsubView = viewStore.subscribe((state, prev) => {
-      if (state.comparing !== prev.comparing || state.reference !== prev.reference) sync()
+      if (state.comparing !== prev.comparing) sync()
     })
     return () => {
       unsubConfig()

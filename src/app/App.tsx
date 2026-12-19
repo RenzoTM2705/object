@@ -31,8 +31,8 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.lang = locale
-    document.title = t.documentTitle(modelName, own)
-  }, [locale, t, modelName, own])
+    document.title = t.documentTitle(modelName)
+  }, [locale, t, modelName])
 
   return (
     <div className="flex h-dvh flex-col">
