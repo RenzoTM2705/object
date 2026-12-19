@@ -5,6 +5,15 @@
  * - blob:/data: en imágenes: texturas incrustadas en el GLB y descargas PNG.
  * - 'unsafe-inline' en estilos: atributos style de React (colores de muestra).
  */
+/**
+ * CSP con el origen de Supabase añadido a `connect-src` (las cuentas hablan
+ * con su API y su Storage). Sin origen, es la CSP base.
+ */
+export function contentSecurityPolicy(supabaseOrigin?: string): string {
+  if (!supabaseOrigin) return CONTENT_SECURITY_POLICY
+  return CONTENT_SECURITY_POLICY.replace("connect-src 'self'", `connect-src 'self' ${supabaseOrigin}`)
+}
+
 export const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   "script-src 'self' 'wasm-unsafe-eval'",
