@@ -13,7 +13,7 @@ import { CATALOG_MATERIALS, CATALOG_PALETTE } from '@/products/catalog'
  */
 export const zapatillaAlta: ProductDefinition = {
   id: 'zapatilla-alta',
-  name: 'Meridiano',
+  name: 'Zancada',
   label: { es: 'Zapatilla de running', en: 'Running sneaker' },
   modelUrl: '/models/zapatilla-alta.glb',
   groups: [

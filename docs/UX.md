@@ -27,13 +27,13 @@ Lo memorable es la línea de cota. Todo lo demás es silencioso: sin sombras de 
 - **Escala:** `etiqueta` 13 px, `cuerpo` 15 px y `titulo` 24 px.
 - **Radio:** `pieza` de 2 px. Las muestras de color son círculos y las de material, cuadradas.
 - **Monograma:** una «O» con una línea de corte discontinua interior en cobalto (`src/components/Monograma.tsx`, `public/favicon.svg`).
-- **Nombre del modelo:** Meridiano (propio, no se traduce).
+- **Nombre del modelo:** Zancada (propio, no se traduce).
 
 ## 3. Estructura
 
 ```
 Escritorio (≥1024 px)
-┌ OBJECT  Meridiano ─────────── Deshacer Rehacer Restablecer  ES EN ┐
+┌ OBJECT  Zancada ─────────── Deshacer Rehacer Restablecer  ES EN ┐
 │ Base        │                                  ┌ Editor ───────┐  │
 │  Suela   ●  │          zapatilla ·──────────────│ Pieza (serif) │  │
 │ Cuerpo      │      ○ marcas de pieza            │ Material ▢▢▢▢ │  │
@@ -42,7 +42,7 @@ Escritorio (≥1024 px)
 └─────────────┴──────────────────────────────────────────────────────┘
 
 Móvil y tablet (<1024 px)
-┌ ◎ Meridiano     ↶ ↷ ⟲  ES EN ┐
+┌ ◎ Zancada     ↶ ↷ ⟲  ES EN ┐
 │        zapatilla             │
 ├ Suela  Empeine [Paneles] …   ┤  ← pestañas con desplazamiento horizontal
 │ Paneles laterales            │
@@ -121,7 +121,7 @@ Móvil y tablet (<1024 px)
 - **Exportar:** «Cotizar» → «Descargar modelo 3D» → «Archivo GLB». Una malla con nombre por pieza (los accesorios desactivados no se incluyen) y un material por pieza con el nombre «Pieza · Material color». Una nota avisa de que el relieve de los tejidos no viaja. Mientras el modelo carga, el botón dice «Cargando el modelo…» y está desactivado.
 - **Abrir:** «Mis diseños» → «Abrir archivo GLB», o soltar el archivo sobre el visor (un recuadro discontinuo cobalto lo indica). Un GLB exportado desde OBJECT se aplica como un paso deshacible; cualquier otro abre «Preparar modelo». Cada error tiene su aviso: no es un GLB, dañado, más de 25 MB, compresión Draco o KTX2, extensión no compatible.
 - **Preparar modelo:** nombre del modelo y una fila por malla con su color original, nombre de pieza, grupo (con sugerencias de los ya escritos) y casilla «Editable». Las piezas no editables conservan su aspecto. Si solo hay una malla se explica cómo separarla. Se avisa de que el modelo solo vive en este navegador.
-- **Con un modelo propio abierto:** el título de la pestaña, la etiqueta del visor y las ayudas hablan de «el modelo»; no se muestra la imagen fija de la zapatilla ni la atribución de Meshy. «Compartir» explica que hay que descargar el GLB. «Volver a Meridiano» (barra superior desde 640 px y en «Mis diseños») recupera el diseño de la demo que había.
+- **Con un modelo propio abierto:** el título de la pestaña, la etiqueta del visor y las ayudas hablan de «el modelo»; no se muestra la imagen fija de la zapatilla ni la atribución de Meshy. «Compartir» explica que hay que descargar el GLB. «Volver a Zancada» (barra superior desde 640 px y en «Mis diseños») recupera el diseño de la demo que había.
 
 ## 13. Editar un modelo propio (Fase 11)
 

@@ -8,7 +8,7 @@ describe('resumen del diseño', () => {
 
   it('agrupa las piezas visibles con material y color en el idioma pedido', () => {
     const summary = summarizeDesign(zapatillaAlta, base, 'es')
-    expect(summary.model).toBe('Meridiano')
+    expect(summary.model).toBe('Zancada')
     const laterales = summary.groups.flatMap((g) => g.rows).find((r) => r.partId === 'laterales')
     expect(laterales).toEqual({ partId: 'laterales', part: 'Paneles laterales', material: 'Ante', colorName: 'Grafito', hex: '#3a3936' })
     expect(summarizeDesign(zapatillaAlta, base, 'en').groups[0]?.label).toBe('Base')
