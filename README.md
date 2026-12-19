@@ -1,6 +1,6 @@
 # OBJECT
 
-**Demo: https://object-three.vercel.app**
+**Demo: https://object-3d.vercel.app**
 
 Configurador 3D de producto. La primera demostración es **Zancada**, una zapatilla que se personaliza pieza a pieza: material, color y accesorios, con el resultado en tiempo real.
 
@@ -85,7 +85,7 @@ La web publicada usa el proyecto de Supabase `object-db`. Sin variables de entor
 Para probar un despliegue con las mismas pruebas e2e:
 
 ```bash
-E2E_URL=https://object-three.vercel.app pnpm run test:e2e
+E2E_URL=https://object-3d.vercel.app pnpm run test:e2e
 ```
 
 ## Documentación
