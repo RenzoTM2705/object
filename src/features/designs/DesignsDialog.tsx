@@ -4,6 +4,9 @@ import { useLocaleStore, useMessages } from '@/i18n/locale'
 import { useConfigurator } from '@/store/configurator'
 import { MAX_NAME_LENGTH, designsStore, useDesigns, type StoredDesign } from '@/store/designs'
 import { IconClose } from '@/features/configurator/icons'
+import { OpenModelButton } from '@/features/import/OpenModelButton'
+import { returnToDemo } from '@/store/activeModel'
+import { noticeStore } from '@/store/notice'
 
 /** Franja con los colores principales del diseño, sin repetir. */
 function ColorStrip({ configuration }: { configuration: Configuration }) {
@@ -34,7 +37,7 @@ function DesignRow({ design, onOpen }: { design: StoredDesign; onOpen: () => voi
         <ColorStrip configuration={design.configuration} />
         <div className="min-w-0 flex-1">
           <p className="truncate">{design.name}</p>
-          <p className="text-etiqueta text-tinta-tenue">{t.designs.savedAt(date)}</p>
+          <p className="text-etiqueta text-tinta-tenue">{design.model ? `${design.model.product.name}, ${t.designs.savedAt(date).toLowerCase()}` : t.designs.savedAt(date)}</p>
         </div>
         {!confirming && (
           <>
@@ -70,6 +73,7 @@ export function DesignsDialog({ open, onClose }: { open: boolean; onClose: () =>
   const titleId = useId()
   const inputId = useId()
   const currentName = useConfigurator((s) => s.configuration.name ?? '')
+  const own = useConfigurator((s) => s.product.origin === 'importado')
   const designs = useDesigns((s) => s.designs)
   const status = useDesigns((s) => s.status)
   const persistent = useDesigns((s) => s.persistent)
@@ -134,6 +138,26 @@ export function DesignsDialog({ open, onClose }: { open: boolean; onClose: () =>
             </button>
           </div>
         </form>
+
+        <div className="flex items-center gap-3 border-t border-linea px-5 py-3">
+          <p className="min-w-0 flex-1 text-etiqueta text-tinta-suave">{t.importModel.hint}</p>
+          <OpenModelButton onPicked={onClose} />
+        </div>
+        {own && (
+          <div className="border-t border-linea px-5 py-3">
+            <button
+              type="button"
+              onClick={() => {
+                returnToDemo()
+                noticeStore.getState().show('volverDemo')
+                onClose()
+              }}
+              className="text-etiqueta text-tinta-suave underline underline-offset-4 hover:text-tinta"
+            >
+              {t.importModel.backToDemo}
+            </button>
+          </div>
+        )}
 
         <div className="min-h-0 overflow-y-auto border-t border-linea px-5 pb-3">
           {status === 'error' ? (

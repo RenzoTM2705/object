@@ -30,10 +30,13 @@ export interface ConfiguratorState {
   hydrate: (configuration: Configuration) => void
   /** Nombre del diseño (sin pasar por el historial). */
   rename: (name: string | undefined) => void
+  /** Cambia de producto (p. ej. un modelo importado): empieza sin historial. */
+  loadProduct: (product: ProductDefinition, configuration?: Configuration) => void
 }
 
-export function createConfiguratorStore(product: ProductDefinition) {
+export function createConfiguratorStore(initialProduct: ProductDefinition) {
   return createStore<ConfiguratorState>()((set, get) => {
+    const product = () => get().product
     /** Aplica un cambio guardando el estado previo en el historial. */
     const commit = (next: Configuration) => {
       const { configuration, past } = get()
@@ -48,7 +51,7 @@ export function createConfiguratorStore(product: ProductDefinition) {
     /** Si la pieza seleccionada deja de existir (accesorio desactivado), se deselecciona. */
     const dropHiddenSelection = () => {
       const { configuration, selectedPartId, hoveredPartId } = get()
-      const visible = (id: string | null) => id === null || isPartAvailable(product, configuration, id)
+      const visible = (id: string | null) => id === null || isPartAvailable(product(), configuration, id)
       set({
         selectedPartId: visible(selectedPartId) ? selectedPartId : null,
         hoveredPartId: visible(hoveredPartId) ? hoveredPartId : null,
@@ -58,7 +61,7 @@ export function createConfiguratorStore(product: ProductDefinition) {
     const updatePart = (partId: string, patch: Partial<PartState>) => {
       const { configuration } = get()
       const current = configuration.parts[partId]
-      const def = product.parts.find((p) => p.id === partId)
+      const def = product().parts.find((p) => p.id === partId)
       if (!current || !def) return
       if (patch.materialId && !def.materialIds.includes(patch.materialId)) return
       const merged = { ...current, ...patch }
@@ -67,15 +70,15 @@ export function createConfiguratorStore(product: ProductDefinition) {
     }
 
     return {
-      product,
-      configuration: createDefaultConfiguration(product),
+      product: initialProduct,
+      configuration: createDefaultConfiguration(initialProduct),
       past: [],
       future: [],
       selectedPartId: null,
       hoveredPartId: null,
 
       selectPart: (partId) => {
-        if (partId && !isPartAvailable(product, get().configuration, partId)) return
+        if (partId && !isPartAvailable(product(), get().configuration, partId)) return
         set({ selectedPartId: partId })
       },
       hoverPart: (partId) => set({ hoveredPartId: partId }),
@@ -108,7 +111,7 @@ export function createConfiguratorStore(product: ProductDefinition) {
         dropHiddenSelection()
       },
       reset: () => {
-        commit(createDefaultConfiguration(product))
+        commit(createDefaultConfiguration(product()))
         dropHiddenSelection()
       },
       load: (configuration) => {
@@ -119,6 +122,16 @@ export function createConfiguratorStore(product: ProductDefinition) {
         set({ configuration, past: [], future: [], selectedPartId: null, hoveredPartId: null })
       },
       rename: (name) => set((s) => ({ configuration: { ...s.configuration, name: name || undefined } })),
+      loadProduct: (next, configuration) => {
+        set({
+          product: next,
+          configuration: configuration ?? createDefaultConfiguration(next),
+          past: [],
+          future: [],
+          selectedPartId: null,
+          hoveredPartId: null,
+        })
+      },
     }
   })
 }

@@ -1,3 +1,4 @@
+import { useFileDrop } from '@/features/import/useFileDrop'
 import { lazy, Suspense, useEffect, useRef, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { useLocalized, useMessages } from '@/i18n/locale'
 import { configuratorStore, useConfigurator } from '@/store/configurator'
@@ -40,6 +41,7 @@ function onViewerKey(e: ReactKeyboardEvent) {
 export function Stage() {
   const t = useMessages()
   const modelName = useConfigurator((s) => s.product.name)
+  const own = useConfigurator((s) => s.product.origin === 'importado')
   const L = useLocalized()
   const product = useConfigurator((s) => s.product)
   const selectedId = useConfigurator((s) => s.selectedPartId)
@@ -47,6 +49,7 @@ export function Stage() {
   const selected = findPart(product, selectedId)
 
   const stageRef = useRef<HTMLDivElement>(null)
+  const drop = useFileDrop()
   const editorRef = useRef<HTMLElement>(null)
   const lineRef = useRef<SVGPolylineElement>(null)
   const ringRef = useRef<SVGCircleElement>(null)
@@ -83,7 +86,7 @@ export function Stage() {
   }, [selected, selectPart])
 
   return (
-    <div ref={stageRef} className="relative min-h-0 flex-1 overflow-hidden">
+    <div ref={stageRef} {...drop.props} className="relative min-h-0 flex-1 overflow-hidden">
       <ViewerBoundary
         fallback={
           <Poster>
@@ -94,14 +97,14 @@ export function Stage() {
         <Suspense
           fallback={
             <Poster>
-              <output className="text-etiqueta text-tinta-suave">{t.stage.loading}</output>
+              <output className="text-etiqueta text-tinta-suave">{own ? t.stage.loadingOwn : t.stage.loading}</output>
             </Poster>
           }
         >
           {/* Lienzo 3D con manejo propio de flechas y +/−: role=application deja pasar esas teclas al lector de pantalla. */}
           {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/no-noninteractive-tabindex */}
           <div tabIndex={0} role="application"
-            aria-label={t.stage.canvas(modelName)}
+            aria-label={t.stage.canvas(modelName, own)}
             onKeyDown={onViewerKey}
             className="absolute inset-0 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-cobalto lg:right-[20rem] xl:right-[22rem]"
           >
@@ -165,7 +168,7 @@ export function Stage() {
         </section>
       ) : (
         <p className="pointer-events-none absolute top-6 left-8 hidden max-w-[11rem] text-etiqueta text-tinta-suave lg:block xl:max-w-xs">
-          {t.editor.empty}
+          {own ? t.editor.emptyOwn : t.editor.empty}
         </p>
       )}
 
@@ -173,6 +176,12 @@ export function Stage() {
         <span className="pointer-coarse:hidden">{t.stage.hint}</span>
         <span className="hidden pointer-coarse:inline">{t.stage.hintTouch}</span>
       </p>
+
+      {drop.dragging && (
+        <div className="pointer-events-none absolute inset-3 flex items-center justify-center rounded-pieza border-2 border-dashed border-cobalto bg-papel/80">
+          <p className="font-serif text-titulo">{t.importModel.drop}</p>
+        </div>
+      )}
     </div>
   )
 }

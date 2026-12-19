@@ -125,7 +125,7 @@ test('guarda un diseño y lo vuelve a abrir', async ({ page }) => {
   await page.getByRole('button', { name: 'Restablecer' }).click()
   await page.reload()
   await page.getByRole('button', { name: 'Mis diseños' }).click()
-  await dialog.getByRole('button', { name: 'Abrir' }).click()
+  await dialog.getByRole('button', { name: 'Abrir', exact: true }).click()
   await expect(dialog).toBeHidden()
   await choosePart(page, 'Paneles laterales')
   await expect(editor(page).getByText('Ante, oliva')).toBeVisible()

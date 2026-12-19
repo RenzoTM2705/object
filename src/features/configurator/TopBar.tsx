@@ -2,6 +2,8 @@ import { useState, type ReactNode } from 'react'
 import { DesignsDialog } from '@/features/designs/DesignsDialog'
 import { QuoteDialog } from '@/features/export/QuoteDialog'
 import { shareCurrentDesign } from '@/features/designs/share'
+import { returnToDemo } from '@/store/activeModel'
+import { noticeStore } from '@/store/notice'
 import { LocaleSwitch } from '@/app/LocaleSwitch'
 import { Monograma } from '@/components/Monograma'
 import { useMessages } from '@/i18n/locale'
@@ -28,6 +30,7 @@ function HistoryButton(props: { label: string; icon: ReactNode; disabled?: boole
 export function TopBar() {
   const t = useMessages()
   const modelName = useConfigurator((s) => s.product.name)
+  const own = useConfigurator((s) => s.product.origin === 'importado')
   const canUndo = useConfigurator((s) => s.past.length > 0)
   const canRedo = useConfigurator((s) => s.future.length > 0)
   const { undo, redo, reset } = configuratorStore.getState()
@@ -43,6 +46,18 @@ export function TopBar() {
       </div>
       {/* En móvil el nombre del modelo cede su sitio a la llamada principal. */}
       <h1 className="sr-only min-w-0 truncate font-serif text-xl sm:not-sr-only lg:text-titulo">{modelName}</h1>
+      {own && (
+        <button
+          type="button"
+          onClick={() => {
+            returnToDemo()
+            noticeStore.getState().show('volverDemo')
+          }}
+          className="hidden shrink-0 rounded-pieza px-2 py-1 text-etiqueta text-tinta-suave underline underline-offset-4 hover:text-tinta sm:block"
+        >
+          {t.importModel.backToDemo}
+        </button>
+      )}
 
       <nav aria-label={t.history.label} className="ml-auto flex items-center lg:gap-2">
         <HistoryButton label={t.history.undo} icon={<IconUndo />} disabled={!canUndo} onClick={undo} />
@@ -51,7 +66,7 @@ export function TopBar() {
       </nav>
       <div className="flex items-center sm:border-l sm:border-linea sm:pl-2 lg:gap-2 lg:pl-5">
         <HistoryButton label={t.designs.open} icon={<IconDesigns />} onClick={() => setDesignsOpen(true)} />
-        <HistoryButton label={t.share.button} icon={<IconShare />} onClick={() => void shareCurrentDesign(t.share.title(modelName))} />
+        <HistoryButton label={t.share.button} icon={<IconShare />} onClick={() => (own ? noticeStore.getState().show('compartirPropio') : void shareCurrentDesign(t.share.title(modelName)))} />
       </div>
       <button
         type="button"

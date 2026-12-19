@@ -5,10 +5,11 @@ import { QUOTE_LIMITS, validateQuote, type QuoteField, type QuoteInput, type Quo
 import { Credits } from '@/components/Credits'
 import { IconClose } from '@/features/configurator/icons'
 import { captureBus } from '@/features/viewer/captureBus'
+import { modelBus } from '@/features/viewer/modelBus'
 import { useLocaleStore, useMessages } from '@/i18n/locale'
-import { useConfigurator } from '@/store/configurator'
+import { configuratorStore, useConfigurator } from '@/store/configurator'
 import { noticeStore } from '@/store/notice'
-import { EXPORT_SIZES, composeExport, downloadCanvas, exportFileName, loadExportFonts, type ExportFormat } from './compose'
+import { EXPORT_SIZES, composeExport, downloadBlob, downloadCanvas, exportFileName, loadExportFonts, type ExportFormat } from './compose'
 
 const FORMATS: readonly ExportFormat[] = ['cuadrado', 'horizontal', 'ficha']
 const EMPTY: QuoteInput = { name: '', email: '', kind: 'particular', company: '', quantity: '1', comment: '' }
@@ -106,6 +107,50 @@ function ExportButtons({ summary }: { summary: DesignSummary }) {
         )
       })}
     </ul>
+  )
+}
+
+/** Descarga el diseño como GLB editable; el exportador se carga al pedirlo. */
+function ModelExport({ summary }: { summary: DesignSummary }) {
+  const t = useMessages()
+  const locale = useLocaleStore((s) => s.locale)
+  const productId = useConfigurator((s) => s.product.id)
+  const loaded = useSyncExternalStore(modelBus.subscribe, modelBus.loadedProduct)
+  const viewer = useSyncExternalStore(captureBus.subscribe, captureBus.ready)
+  const [busy, setBusy] = useState(false)
+
+  if (!viewer) return <p className="text-etiqueta text-tinta-suave">{t.quote.exportUnavailable}</p>
+
+  const run = async () => {
+    const model = modelBus.get(productId)
+    if (!model) return
+    setBusy(true)
+    try {
+      const { exportDesignGlb } = await import('./glb')
+      const { product, configuration } = configuratorStore.getState()
+      const { buffer } = await exportDesignGlb(model, product, configuration, locale)
+      downloadBlob(new Blob([buffer], { type: 'model/gltf-binary' }), exportFileName(summary, 'modelo-3d', 'glb'))
+    } catch {
+      noticeStore.getState().show('modeloFallido')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-4">
+      <button
+        type="button"
+        onClick={() => void run()}
+        disabled={busy || loaded !== productId}
+        aria-busy={busy}
+        className="flex shrink-0 flex-col items-start rounded-pieza border-[1.5px] border-control px-3 py-2 text-left hover:border-tinta disabled:opacity-60 sm:w-[calc((100%-1rem)/3)]"
+      >
+        <span>{busy ? t.quote.exporting : loaded !== productId ? t.quote.modelLoading : t.quote.modelButton}</span>
+        <span className="text-etiqueta text-tinta-tenue">{t.quote.modelHint}</span>
+      </button>
+      <p className="text-etiqueta text-tinta-suave">{t.quote.modelNote}</p>
+    </div>
   )
 }
 
@@ -292,6 +337,9 @@ export function QuoteDialog({ open, onClose }: { open: boolean; onClose: () => v
           </Section>
           <Section title={t.quote.exportTitle}>
             <ExportButtons summary={summary} />
+          </Section>
+          <Section title={t.quote.modelTitle}>
+            <ModelExport summary={summary} />
           </Section>
           <Section title={t.quote.requestTitle}>
             {sent ? (

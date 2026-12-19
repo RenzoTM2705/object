@@ -79,7 +79,7 @@ export function MobileDrawer() {
             <PartEditorBody part={selected} />
           </>
         ) : (
-          <p className="text-etiqueta text-tinta-suave">{t.editor.empty}</p>
+          <p className="text-etiqueta text-tinta-suave">{product.origin === 'importado' ? t.editor.emptyOwn : t.editor.empty}</p>
         )}
       </div>
     </section>
