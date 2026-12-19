@@ -12,8 +12,8 @@ Cada fase se trabaja en su rama, se integra en `develop` con `--no-ff` y **requi
 | 5 Experiencia avanzada | `feat/experiencia-avanzada` | Vistas, encuadre de pieza, comparación, transiciones | Aprobada e integrada |
 | 6 Guardado y compartición | `feat/guardado-compartir` | IndexedDB, enlaces `?c=v1.<deflate+base64url>` | Aprobada e integrada |
 | 7 Exportación y cotización | `feat/exportacion-cotizacion` | 3 formatos PNG, resumen, cotización demo | Aprobada e integrada |
-| 8 Calidad y optimización | `fix/calidad`, `feat/optimizacion` | QA, accesibilidad, rendimiento | Hecha, pendiente de aprobación |
-| 9 Documentación y despliegue | `doc/despliegue` | README, Vercel (con autorización) | — |
+| 8 Calidad y optimización | `fix/calidad`, `feat/optimizacion` | QA, accesibilidad, rendimiento | Aprobada e integrada |
+| 9 Documentación y despliegue | `doc/despliegue` | README, Vercel (con autorización) | En curso |
 
 ## Spike del modelo 3D (Fase 1)
 
