@@ -122,6 +122,11 @@ Ninguna en esta fase. Supabase y el servicio de cotización se documentarán aqu
 | Presupuestos de peso en e2e | Interfaz < 110 KB, visor < 290 KB, modelo < 500 KB, relieves < 160 KB; cada recurso una sola vez | Fase 8 |
 | Despliegue en Vercel con `vercel.json` (cabeceras, caché, HSTS) y 404 propia bilingüe | Las cabeceras se comprueban contra `security-headers.ts` en `config.test.ts` | Fase 9 |
 | Atribución del modelo visible en la app (`Credits`) | Exigida por la licencia CC BY 4.0 de Meshy | Fase 9 |
+| Exportación GLB con `GLTFExporter`: una malla con nombre por pieza visible, `MeshPhysicalMaterial` limpio (sheen y clearcoat por extensión KHR), atributos Float32 y texturas PNG | Que se abra sin extensiones obligatorias en Blender y otros programas; el relieve triplanar no cabe en glTF y no se exporta | Fase 10 |
+| Configuración en `extras.object` de la escena (`formato: 1`, validado con zod en `src/domain/model-file/extras.ts`) | Reabrir el diseño en OBJECT sin servidor; un modelo importado viaja también con su definición (sin materiales: salen del catálogo) | Fase 10 |
+| Producto intercambiable en `configuratorStore` (`loadProduct`) y coordinación en `src/store/activeModel.ts` | Abrir modelos propios sin recargar; al volver a la demo se recupera su diseño | Fase 10 |
+| Modelos propios: GLB ≤ 25 MB, sin Draco ni KTX2, una pieza por malla, escalados a ≤ 0,29 × 0,15 m y apoyados en el suelo | Reutilizar cámara, sombra y relieve de la demo sin decodificadores nuevos | Fase 10 |
+| Modelos propios guardados en IndexedDB con su `Blob`; sin enlace compartible | No hay servidor donde alojar el archivo; compartir se hace descargando el GLB | Fase 10 |
 
 ## Requisitos no funcionales
 Ver `PROJECT_BRIEF.md`. Objetivo de peso del GLB < 3 MB; WebGL 2; `prefers-reduced-motion` respetado.

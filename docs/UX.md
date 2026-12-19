@@ -115,3 +115,10 @@ Móvil y tablet (<1024 px)
 - **Interruptores:** foco visible en la propia pista.
 - **Pantallas de 320 px:** la cabecera se compacta sin desplazamiento horizontal.
 - **Tableta:** en vertical usa el cajón inferior; en horizontal, el panel lateral, con interacción táctil.
+
+## 12. Archivos GLB (Fase 10)
+
+- **Exportar:** «Cotizar» → «Descargar modelo 3D» → «Archivo GLB». Una malla con nombre por pieza (los accesorios desactivados no se incluyen) y un material por pieza con el nombre «Pieza · Material color». Una nota avisa de que el relieve de los tejidos no viaja. Mientras el modelo carga, el botón dice «Cargando el modelo…» y está desactivado.
+- **Abrir:** «Mis diseños» → «Abrir archivo GLB», o soltar el archivo sobre el visor (un recuadro discontinuo cobalto lo indica). Un GLB exportado desde OBJECT se aplica como un paso deshacible; cualquier otro abre «Preparar modelo». Cada error tiene su aviso: no es un GLB, dañado, más de 25 MB, compresión Draco o KTX2, extensión no compatible.
+- **Preparar modelo:** nombre del modelo y una fila por malla con su color original, nombre de pieza, grupo (con sugerencias de los ya escritos) y casilla «Editable». Las piezas no editables conservan su aspecto. Si solo hay una malla se explica cómo separarla. Se avisa de que el modelo solo vive en este navegador.
+- **Con un modelo propio abierto:** el título de la pestaña, la etiqueta del visor y las ayudas hablan de «el modelo»; no se muestra la imagen fija de la zapatilla ni la atribución de Meshy. «Compartir» explica que hay que descargar el GLB. «Volver a Meridiano» (barra superior desde 640 px y en «Mis diseños») recupera el diseño de la demo que había.
