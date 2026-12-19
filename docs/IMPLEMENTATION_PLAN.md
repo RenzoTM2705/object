@@ -16,7 +16,7 @@ Cada fase se trabaja en su rama, se integra en `develop` con `--no-ff` y **requi
 | 9 Documentación y despliegue | `doc/despliegue` | README, Vercel (con autorización) | Hecha y publicada |
 | 10 Exportar e importar GLB | `feat/exportar-glb`, `feat/reabrir-glb`, `feat/importar-modelo` | Exportar el diseño como GLB editable, reabrirlo, importar modelos propios | Aprobada y publicada |
 | 11 Editar modelo importado | `feat/editar-modelo` | Renombrar el modelo y sus piezas, y reagruparlas, después de importarlo | Aprobada (sin publicar) |
-| 12 Cuentas (Supabase, correo y contraseña) | `feat/cuentas-base`, `feat/cuentas-acceso` | Login, «Mis diseños» en la nube, compartir modelos propios por enlace | Implementada; pendiente de aprobación |
+| 12 Cuentas (Supabase, correo y contraseña) | `feat/cuentas-base`, `feat/cuentas-acceso` | Login, «Mis diseños» en la nube, compartir modelos propios por enlace | Aprobada (sin publicar) |
 
 ## Spike del modelo 3D (Fase 1)
 
