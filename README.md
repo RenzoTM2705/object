@@ -80,7 +80,7 @@ La arquitectura y las decisiones técnicas están en [CONTEXT.md](CONTEXT.md); e
 
 Publicado en Vercel con [vercel.json](vercel.json): compilación con pnpm, cabeceras de seguridad (CSP, HSTS, nosniff…) y caché permanente para los archivos con hash. Una prueba unitaria comprueba que esas cabeceras coinciden con las de [security-headers.ts](security-headers.ts), que son las que usan las pruebas e2e.
 
-Sin variables de entorno la app funciona sin cuentas. Para activarlas hacen falta `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` (ver [.env.example](.env.example)), aplicar las migraciones de [supabase/migrations](supabase/migrations) y añadir el origen de Supabase a `connect-src` en la CSP de [vercel.json](vercel.json).
+La web publicada usa el proyecto de Supabase `object-db`. Sin variables de entorno la app funciona sin cuentas. Para activarlas en otro despliegue hacen falta `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` (ver [.env.example](.env.example)), aplicar las migraciones de [supabase/migrations](supabase/migrations) y poner el origen de Supabase en `PRODUCTION_SUPABASE_ORIGIN` de [security-headers.ts](security-headers.ts) y en la CSP de [vercel.json](vercel.json).
 
 Para probar un despliegue con las mismas pruebas e2e:
 
