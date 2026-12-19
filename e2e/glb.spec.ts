@@ -30,7 +30,7 @@ function withJson(buffer: Buffer, json: GlbJson): Buffer {
 }
 
 async function exportGlb(page: Page): Promise<Buffer> {
-  await page.getByRole('button', { name: 'Cotizar' }).click()
+  await page.getByRole('button', { name: 'Exportar', exact: true }).click()
   const download = page.waitForEvent('download')
   await page.getByRole('button', { name: /Archivo GLB/ }).click()
   const file = await download

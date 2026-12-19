@@ -13,7 +13,7 @@
 - Rutas: el configurador es la entrada directa (sin landing). Vistas de resumen y cotización dentro de la app.
 - Imprescindible: zapatilla 3D, selección de piezas (modelo y panel), color/material/textura por pieza, accesorios, cámara libre + vistas fijas, modo inspección, comparar, deshacer/rehacer, restablecer, guardado local, enlace compartible, exportación en 3 formatos, resumen y solicitud de cotización demostrativa.
 - Fuera de alcance (v1): compra, precios, autenticación real, backend, envío real de cotizaciones, variantes geométricas.
-- CTA principal: solicitar cotización. Secundario: compartir / exportar.
+- CTA principal: exportar (imagen y modelo 3D). Secundario: compartir. La cotización se retiró el 2026-12-19: es una muestra del modelo.
 
 ## Contenido y marca
 - Identidad propia de OBJECT (nombre del modelo demo y monograma: se proponen en Fase 2).
@@ -36,7 +36,7 @@
 | RF-09 | Guardado local | Must | Guardar y recuperar diseños tras recargar |
 | RF-10 | Enlace compartible | Must | La URL recupera la configuración; datos inválidos se rechazan con aviso |
 | RF-11 | Exportación en 3 formatos | Must | Se descargan PNG reales |
-| RF-12 | Cotización demostrativa | Must | Formulario validado; la confirmación indica que es una demo |
+| RF-12 | ~~Cotización demostrativa~~ (retirada) | — | Formulario validado; la confirmación indica que es una demo |
 | RF-13 | Interfaz ES/EN | Must | Conmutador; nunca se mezclan idiomas |
 
 ## Requisitos no funcionales

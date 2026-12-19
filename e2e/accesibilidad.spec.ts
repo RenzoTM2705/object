@@ -39,11 +39,10 @@ test('Mis diseños sin infracciones', async ({ page }) => {
   await audit(page, 'dialog[open]')
 })
 
-test('Resumen y cotización con errores sin infracciones', async ({ page }) => {
-  await page.getByRole('button', { name: 'Cotizar' }).click()
-  const dialog = page.getByRole('dialog', { name: 'Resumen y cotización' })
-  await dialog.getByRole('button', { name: 'Preparar solicitud' }).click()
-  await expect(dialog.getByText('Revisa los campos marcados.')).toBeVisible()
+test('Exportar diseño sin infracciones', async ({ page }) => {
+  await page.getByRole('button', { name: 'Exportar', exact: true }).click()
+  const dialog = page.getByRole('dialog', { name: 'Exportar diseño' })
+  await expect(dialog.getByRole('heading', { name: 'Descargar imagen' })).toBeVisible()
   await audit(page, 'dialog[open]')
 })
 
@@ -66,10 +65,10 @@ test('la vista 3D se gira con el teclado', async ({ page }) => {
 })
 
 test('el foco vuelve al botón al cerrar un diálogo', async ({ page }) => {
-  const button = page.getByRole('button', { name: 'Cotizar' })
+  const button = page.getByRole('button', { name: 'Exportar', exact: true })
   await button.focus()
   await page.keyboard.press('Enter')
-  await expect(page.getByRole('dialog', { name: 'Resumen y cotización' })).toBeVisible()
+  await expect(page.getByRole('dialog', { name: 'Exportar diseño' })).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(button).toBeFocused()
 })

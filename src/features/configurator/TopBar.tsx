@@ -12,8 +12,8 @@ import { useMessages } from '@/i18n/locale'
 import { configuratorStore, useConfigurator } from '@/store/configurator'
 import { IconAccount, IconDesigns, IconRedo, IconReset, IconShare, IconUndo } from './icons'
 
-// La cotización (formulario y exportación) se descarga al abrirla: no pesa en el arranque.
-const QuoteDialog = lazy(() => import('@/features/export/QuoteDialog').then((m) => ({ default: m.QuoteDialog })))
+// La exportación se descarga al abrirla: no pesa en el arranque.
+const ExportDialog = lazy(() => import('@/features/export/ExportDialog').then((m) => ({ default: m.ExportDialog })))
 
 /** Monta el diálogo diferido desde su primera apertura y lo mantiene después (para cerrarlo con normalidad). */
 function useOpened(open: boolean) {
@@ -61,8 +61,8 @@ export function TopBar() {
     if (url) await shareUrl(url, t.share.title(modelName))
     else noticeStore.getState().show('errorCompartir')
   }
-  const [quoteOpen, setQuoteOpen] = useState(false)
-  const quoteMounted = useOpened(quoteOpen)
+  const [exportOpen, setExportOpen] = useState(false)
+  const exportMounted = useOpened(exportOpen)
 
   return (
     <header className="flex h-14 shrink-0 items-center gap-1 border-b border-linea px-2.5 min-[360px]:gap-1.5 min-[360px]:px-3 sm:gap-3 sm:px-4 lg:h-16 lg:gap-7 lg:px-7">
@@ -106,14 +106,14 @@ export function TopBar() {
       </div>
       <button
         type="button"
-        onClick={() => setQuoteOpen(true)}
+        onClick={() => setExportOpen(true)}
         className="shrink-0 rounded-pieza bg-cobalto px-2 py-1.5 text-etiqueta min-[360px]:px-3 text-papel hover:bg-cobalto/90 lg:px-4"
       >
-        {t.quote.cta}
+        {t.exportDesign.cta}
       </button>
       <DesignsDialog open={designsOpen} onClose={() => setDesignsOpen(false)} />
       <Suspense fallback={null}>
-        {quoteMounted && <QuoteDialog open={quoteOpen} onClose={() => setQuoteOpen(false)} />}
+        {exportMounted && <ExportDialog open={exportOpen} onClose={() => setExportOpen(false)} />}
       </Suspense>
       {accountsEnabled && (
         <button
