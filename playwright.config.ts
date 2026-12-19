@@ -20,11 +20,23 @@ export default defineConfig({
   ],
   webServer: process.env.E2E_URL
     ? undefined
-    : {
-      // --bypass-lock: convive con un preview abierto en otro puerto para revisar a mano.
-      command: 'pnpm run build && pnpm run preview --port 4173 --strictPort --bypass-lock',
-      url: 'http://localhost:4173',
-      reuseExistingServer: !process.env.CI,
-      timeout: 180_000,
-      },
+    : [
+        {
+          // Con cuentas, contra el Supabase local (pnpm run supabase:start).
+          // --bypass-lock: convive con un preview abierto en otro puerto para revisar a mano.
+          command:
+            'node scripts/supabase-env.mjs && pnpm exec tsc -b && pnpm exec vite build --mode e2e && pnpm exec vite preview --mode e2e --port 4173 --strictPort --bypass-lock',
+          url: 'http://localhost:4173',
+          reuseExistingServer: !process.env.CI,
+          timeout: 180_000,
+        },
+        {
+          // Sin Supabase: la app debe funcionar como antes de las cuentas.
+          command:
+            'pnpm exec vite build --mode sin-cuentas --outDir dist-sin-cuentas && pnpm exec vite preview --mode sin-cuentas --outDir dist-sin-cuentas --port 4174 --strictPort --bypass-lock',
+          url: 'http://localhost:4174',
+          reuseExistingServer: !process.env.CI,
+          timeout: 180_000,
+        },
+      ],
 })
