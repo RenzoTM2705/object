@@ -14,13 +14,16 @@ export function contentSecurityPolicy(supabaseOrigin?: string): string {
   return CONTENT_SECURITY_POLICY.replace("connect-src 'self'", `connect-src 'self' ${supabaseOrigin}`)
 }
 
+/** Proyecto de Supabase de producción (object-db): la web publicada habla con él. */
+export const PRODUCTION_SUPABASE_ORIGIN = 'https://qzkcpgiiozpbsyucgpyl.supabase.co'
+
 export const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   "script-src 'self' 'wasm-unsafe-eval'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  "connect-src 'self' data: blob:",
+  `connect-src 'self' ${PRODUCTION_SUPABASE_ORIGIN} data: blob:`,
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",
