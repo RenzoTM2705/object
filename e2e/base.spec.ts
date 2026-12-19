@@ -16,7 +16,7 @@ test.beforeEach(async ({ page }) => {
 
 test('cambia de idioma y lo recuerda', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByRole('heading', { name: 'Meridiano' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Zancada' })).toBeVisible()
 
   await page.getByRole('button', { name: 'English' }).click()
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
@@ -141,7 +141,7 @@ test('descarga la ficha técnica en PNG', async ({ page }) => {
   const download = page.waitForEvent('download')
   await dialog.getByRole('button', { name: /Ficha técnica/ }).click()
   const file = await download
-  expect(file.suggestedFilename()).toBe('meridiano-ficha.png')
+  expect(file.suggestedFilename()).toBe('zancada-ficha.png')
   const bytes = await readFile((await file.path())!)
   // Cabecera PNG y tamaño de la ficha (ancho y alto en la cabecera IHDR).
   expect(bytes.subarray(1, 4).toString()).toBe('PNG')
