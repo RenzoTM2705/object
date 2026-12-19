@@ -33,6 +33,18 @@
 }
 
 @layer base {
+  /* Tailwind 4 deja el cursor por defecto en los botones: la mano indica que se pueden pulsar. */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  [role='tab'],
+  select,
+  summary,
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled),
+  input[type='color']:not(:disabled) {
+    cursor: pointer;
+  }
+
   html,
   body,
   #root {
