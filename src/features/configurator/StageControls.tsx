@@ -1,8 +1,8 @@
 import { useId, type KeyboardEvent } from 'react'
 import { useLocalized, useMessages } from '@/i18n/locale'
-import { configuratorStore, useConfigurator } from '@/store/configurator'
+import { useConfigurator } from '@/store/configurator'
 import { useView, viewStore } from '@/store/view'
-import { IconCompare, IconPin } from './icons'
+import { IconCompare } from './icons'
 import { SwitchTrack } from './SwitchTrack'
 
 const chip =
@@ -27,15 +27,13 @@ export function ViewBar() {
 
 /**
  * Comparación antes/después: mientras se mantiene pulsado, el visor muestra
- * la referencia (el diseño original o la combinación fijada).
+ * el diseño original.
  */
 export function CompareControls() {
   const t = useMessages()
   const comparing = useView((s) => s.comparing)
-  const pinned = useView((s) => s.reference !== null)
   const hintId = useId()
-  const { setComparing, pinReference } = viewStore.getState()
-  const target = pinned ? t.stage.reference : t.stage.original
+  const { setComparing } = viewStore.getState()
 
   const onKey = (on: boolean) => (e: KeyboardEvent) => {
     if (e.key !== ' ' && e.key !== 'Enter') return
@@ -44,7 +42,7 @@ export function CompareControls() {
   }
 
   return (
-    <div className="flex shrink-0 items-center gap-0.5">
+    <div className="flex shrink-0 items-center">
       <button
         type="button"
         aria-pressed={comparing}
@@ -66,18 +64,8 @@ export function CompareControls() {
         {t.stage.compare}
       </button>
       <span id={hintId} className="sr-only">
-        {t.stage.compareHint(target)}
+        {t.stage.compareHint(t.stage.original)}
       </span>
-      <button
-        type="button"
-        aria-pressed={pinned}
-        aria-label={t.stage.pin}
-        title={pinned ? t.stage.unpin : t.stage.pin}
-        className={[chip, 'px-1.5', pinned ? 'text-cobalto hover:text-cobalto' : ''].join(' ')}
-        onClick={() => pinReference(pinned ? null : configuratorStore.getState().configuration)}
-      >
-        <IconPin />
-      </button>
     </div>
   )
 }
@@ -86,11 +74,10 @@ export function CompareControls() {
 export function CompareBadge() {
   const t = useMessages()
   const comparing = useView((s) => s.comparing)
-  const pinned = useView((s) => s.reference !== null)
   if (!comparing) return null
   return (
     <output className="pointer-events-none rounded-pieza border border-dashed border-cobalto bg-papel px-3 py-1 text-etiqueta text-cobalto">
-      {pinned ? t.stage.showingReference : t.stage.showingOriginal}
+      {t.stage.showingOriginal}
     </output>
   )
 }

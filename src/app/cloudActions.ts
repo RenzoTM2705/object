@@ -4,7 +4,7 @@ import { loadSupabase, supabaseConfig } from '@/services/supabase'
 import { createCloudRepository, createSupabaseDesignsApi } from '@/storage/cloudDesigns'
 import { activateImport, getActiveImport } from '@/store/activeModel'
 import { configuratorStore } from '@/store/configurator'
-import { designsStore, localDesigns } from '@/store/designs'
+import { designsStore } from '@/store/designs'
 import { noticeStore } from '@/store/notice'
 import { MAX_GLB_BYTES, readGlb } from '@/features/import/readGlb'
 import { authStore } from './accounts'
@@ -14,16 +14,6 @@ import { SHARED_PARAM } from './cloudSync'
 
 const SHARE_ID = /^[A-Za-z0-9]{10,16}$/
 const supabase = () => authStore.getState().client() as unknown as SupabaseClient | null
-
-/** Sube a la cuenta los diseños de este navegador; null si no se pudo. */
-export async function uploadLocalDesigns(): Promise<number | null> {
-  if (designsStore.getState().location !== 'cuenta') return null
-  try {
-    return await designsStore.getState().importFrom(localDesigns.repository)
-  } catch {
-    return null
-  }
-}
 
 /** Último modelo compartido en esta sesión, para no crear un enlace nuevo cada vez. */
 let lastShare: { blob: Blob; designId: string; shareId: string } | null = null

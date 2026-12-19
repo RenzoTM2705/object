@@ -1,6 +1,5 @@
 import { createStore } from 'zustand/vanilla'
 import { useStore } from 'zustand'
-import type { Configuration } from '@/domain/configuration/schema'
 
 const AUTO_FRAME_KEY = 'object:encuadre'
 
@@ -21,16 +20,13 @@ export interface ViewState {
   readonly cameraRequest: CameraRequest | null
   /** Encuadrar la pieza al seleccionarla. */
   readonly autoFrame: boolean
-  /** Mientras es verdadero, la escena muestra la referencia en lugar de la configuración. */
+  /** Mientras es verdadero, la escena muestra el diseño original en lugar de la configuración. */
   readonly comparing: boolean
-  /** Referencia fijada por el usuario; null = diseño original. */
-  readonly reference: Configuration | null
 
   goToView: (viewId: string) => void
   framePart: (partId: string) => void
   setAutoFrame: (on: boolean) => void
   setComparing: (on: boolean) => void
-  pinReference: (configuration: Configuration | null) => void
 }
 
 export function createViewStore() {
@@ -39,7 +35,6 @@ export function createViewStore() {
     cameraRequest: null,
     autoFrame: readAutoFrame(),
     comparing: false,
-    reference: null,
     goToView: (viewId) => set({ cameraRequest: { kind: 'view', viewId, seq: ++seq } }),
     framePart: (partId) => set({ cameraRequest: { kind: 'part', partId, seq: ++seq } }),
     setAutoFrame: (on) => {
@@ -51,7 +46,6 @@ export function createViewStore() {
       set({ autoFrame: on })
     },
     setComparing: (on) => set({ comparing: on }),
-    pinReference: (configuration) => set({ reference: configuration }),
   }))
 }
 

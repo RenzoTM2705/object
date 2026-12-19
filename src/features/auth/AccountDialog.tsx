@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { authStore, useAuth } from '@/app/accounts'
-import { uploadLocalDesigns } from '@/app/cloudActions'
+import { openGallery } from '@/app/gallery'
 import { IconClose } from '@/features/configurator/icons'
 import { useAccountMessages } from './messages'
 import type { AuthErrorKey } from '@/services/authErrors'
@@ -74,17 +74,12 @@ function SignedIn({ onDone }: { onDone: () => void }) {
           type="button"
           disabled={busy}
           className={secondary}
-          onClick={async () => {
-            setBusy(true)
-            const count = await uploadLocalDesigns()
-            setBusy(false)
-            if (count === null) noticeStore.getState().show('errorGuardar')
-            else if (count === 0) noticeStore.getState().show('nadaQueSubir')
-            else noticeStore.getState().show('disenosSubidos', String(count))
+          onClick={() => {
+            openGallery()
             onDone()
           }}
         >
-          {t.account.upload}
+          {t.account.gallery}
         </button>
         <button
           type="button"
