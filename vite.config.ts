@@ -11,7 +11,7 @@ export default defineConfig({
   },
   preview: { headers: SECURITY_HEADERS },
   test: {
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'config.test.ts'],
     environment: 'node',
   },
 })

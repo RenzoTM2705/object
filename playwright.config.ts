@@ -18,7 +18,8 @@ export default defineConfig({
     { name: 'tableta-horizontal', use: { ...devices['Pixel 7'], viewport: { width: 1180, height: 820 }, deviceScaleFactor: 2 } },
   ],
   webServer: {
-    command: 'pnpm run build && pnpm run preview --port 4173 --strictPort',
+    // --bypass-lock: convive con un preview abierto en otro puerto para revisar a mano.
+    command: 'pnpm run build && pnpm run preview --port 4173 --strictPort --bypass-lock',
     url: 'http://localhost:4173',
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,

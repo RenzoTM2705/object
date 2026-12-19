@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
-import { useLocaleStore } from '@/i18n/locale'
+import { useLocaleStore, useMessages } from '@/i18n/locale'
+import { useConfigurator } from '@/store/configurator'
 import { MobileDrawer } from '@/features/configurator/MobileDrawer'
 import { PartPanel } from '@/features/configurator/PartPanel'
 import { Stage } from '@/features/configurator/Stage'
@@ -8,10 +9,13 @@ import { NoticeToast } from './NoticeToast'
 
 export function App() {
   const locale = useLocaleStore((s) => s.locale)
+  const t = useMessages()
+  const modelName = useConfigurator((s) => s.product.name)
 
   useEffect(() => {
     document.documentElement.lang = locale
-  }, [locale])
+    document.title = t.documentTitle(modelName)
+  }, [locale, t, modelName])
 
   return (
     <div className="flex h-dvh flex-col">

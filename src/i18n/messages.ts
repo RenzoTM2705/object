@@ -61,6 +61,8 @@ const es = {
     confirmRemove: (name: string) => `¿Eliminar «${name}»? No se puede deshacer.`,
     cancel: 'Cancelar',
   },
+  documentTitle: (model: string) => `OBJECT · Configurador de la zapatilla ${model}`,
+  credits: { model: 'Modelo base:', adapted: 'Segmentado y adaptado por OBJECT.', license: 'https://creativecommons.org/licenses/by/4.0/deed.es' },
   quote: {
     cta: 'Cotizar',
     title: 'Resumen y cotización',
@@ -187,6 +189,8 @@ const en: Messages = {
     confirmRemove: (name: string) => `Delete “${name}”? This can’t be undone.`,
     cancel: 'Cancel',
   },
+  documentTitle: (model: string) => `OBJECT · ${model} sneaker configurator`,
+  credits: { model: 'Base model:', adapted: 'Segmented and adapted by OBJECT.', license: 'https://creativecommons.org/licenses/by/4.0/deed.en' },
   quote: {
     cta: 'Get a quote',
     title: 'Summary and quote',

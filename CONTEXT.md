@@ -105,7 +105,7 @@ Ninguna en esta fase. Supabase y el servicio de cotización se documentarán aqu
 | Iluminación con `Lightformer` locales | Sin descargar HDRI de terceros | Fase 3 |
 | Cota publicada por un canal propio (`anchorBus`) | Se actualiza por fotograma sin estado de React | Fase 3 |
 | Relieve de material triplanar en el shader (`onBeforeCompile`) | Las UV del modelo son un atlas con islas de escala desigual; la proyección en coordenadas de mundo da una escala real y uniforme, y un solo programa sirve a todas las piezas | Fase 4 |
-| Relieves generados con un script propio | Sin licencias de terceros y ligeros (~0,7 MB en total) | Decisión del usuario, Fase 4 |
+| Relieves generados con un script propio | Sin licencias de terceros y ligeros (125 KB en total desde la Fase 8) | Decisión del usuario, Fase 4 |
 | Accesorio = mallas que se ocultan + piezas propias editables | Sin cambiar el esquema: la configuración ya guardaba accesorios como booleanos; una pieza de accesorio oculto no se puede seleccionar | Fase 4 |
 | Store de vista aparte (`store/view`) | Cámara, comparación y encuadre no son configuración: no entran en el historial ni en el enlace compartido | Fase 5 |
 | Comparación en el mismo visor | Sin duplicar escena ni coste de render; decisión del usuario | Fase 5 |
@@ -120,6 +120,8 @@ Ninguna en esta fase. Supabase y el servicio de cotización se documentarán aqu
 | Entorno de luz propio (`StudioEnvironment`) y `GLTFLoader` de three con meshopt | Render idéntico sin los cargadores HDR/EXR/gainmap/Draco de drei | Fase 8 |
 | Precarga del modelo y relieves desde JS tras el primer pintado | Elimina la cascada sin competir con la interfaz (desde el HTML la retrasaba 1,5 s) | Fase 8 |
 | Presupuestos de peso en e2e | Interfaz < 110 KB, visor < 290 KB, modelo < 500 KB, relieves < 160 KB; cada recurso una sola vez | Fase 8 |
+| Despliegue en Vercel con `vercel.json` (cabeceras, caché, HSTS) y 404 propia bilingüe | Las cabeceras se comprueban contra `security-headers.ts` en `config.test.ts` | Fase 9 |
+| Atribución del modelo visible en la app (`Credits`) | Exigida por la licencia CC BY 4.0 de Meshy | Fase 9 |
 
 ## Requisitos no funcionales
 Ver `PROJECT_BRIEF.md`. Objetivo de peso del GLB < 3 MB; WebGL 2; `prefers-reduced-motion` respetado.

@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore, type FormEven
 import { currentShareUrl } from '@/app/persistence'
 import { summarizeDesign, type DesignSummary } from '@/domain/configuration/summary'
 import { QUOTE_LIMITS, validateQuote, type QuoteField, type QuoteInput, type QuoteRequest, type QuoteResult } from '@/domain/quote/quote'
+import { Credits } from '@/components/Credits'
 import { IconClose } from '@/features/configurator/icons'
 import { captureBus } from '@/features/viewer/captureBus'
 import { useLocaleStore, useMessages } from '@/i18n/locale'
@@ -299,6 +300,7 @@ export function QuoteDialog({ open, onClose }: { open: boolean; onClose: () => v
               <QuoteForm key={formKey} onDone={setSent} />
             )}
           </Section>
+          <Credits className="border-t border-linea px-5 py-3" />
         </div>
       </div>
     </dialog>
