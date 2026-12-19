@@ -1,18 +1,22 @@
-import { useEffect } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { useLocaleStore, useMessages } from '@/i18n/locale'
 import { useConfigurator } from '@/store/configurator'
 import { MobileDrawer } from '@/features/configurator/MobileDrawer'
 import { PartPanel } from '@/features/configurator/PartPanel'
 import { Stage } from '@/features/configurator/Stage'
 import { TopBar } from '@/features/configurator/TopBar'
-import { PrepareModelDialog } from '@/features/import/PrepareModelDialog'
+import { useImport } from '@/features/import/importStore'
 import { NoticeToast } from './NoticeToast'
+
+// Solo se descarga al importar un modelo propio.
+const PrepareModelDialog = lazy(() => import('@/features/import/PrepareModelDialog').then((m) => ({ default: m.PrepareModelDialog })))
 
 export function App() {
   const locale = useLocaleStore((s) => s.locale)
   const t = useMessages()
   const modelName = useConfigurator((s) => s.product.name)
   const own = useConfigurator((s) => s.product.origin === 'importado')
+  const importing = useImport((s) => s.pending !== null)
 
   useEffect(() => {
     document.documentElement.lang = locale
@@ -29,7 +33,11 @@ export function App() {
           <MobileDrawer />
         </main>
       </div>
-      <PrepareModelDialog />
+      {importing && (
+        <Suspense fallback={null}>
+          <PrepareModelDialog />
+        </Suspense>
+      )}
       <NoticeToast />
     </div>
   )

@@ -162,9 +162,9 @@ export function ShoeModel() {
 
   // La exportación GLB lee el modelo cargado.
   useEffect(() => {
-    modelBus.register(scene)
+    modelBus.register(scene, product.id)
     return () => modelBus.register(null)
-  }, [scene])
+  }, [scene, product.id])
 
   useFrame(({ camera, size }) => {
     const selected = configuratorStore.getState().selectedPartId

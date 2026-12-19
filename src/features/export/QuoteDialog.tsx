@@ -114,13 +114,15 @@ function ExportButtons({ summary }: { summary: DesignSummary }) {
 function ModelExport({ summary }: { summary: DesignSummary }) {
   const t = useMessages()
   const locale = useLocaleStore((s) => s.locale)
-  const ready = useSyncExternalStore(modelBus.subscribe, modelBus.ready)
+  const productId = useConfigurator((s) => s.product.id)
+  const loaded = useSyncExternalStore(modelBus.subscribe, modelBus.loadedProduct)
+  const viewer = useSyncExternalStore(captureBus.subscribe, captureBus.ready)
   const [busy, setBusy] = useState(false)
 
-  if (!ready) return <p className="text-etiqueta text-tinta-suave">{t.quote.exportUnavailable}</p>
+  if (!viewer) return <p className="text-etiqueta text-tinta-suave">{t.quote.exportUnavailable}</p>
 
   const run = async () => {
-    const model = modelBus.get()
+    const model = modelBus.get(productId)
     if (!model) return
     setBusy(true)
     try {
@@ -140,11 +142,11 @@ function ModelExport({ summary }: { summary: DesignSummary }) {
       <button
         type="button"
         onClick={() => void run()}
-        disabled={busy}
+        disabled={busy || loaded !== productId}
         aria-busy={busy}
         className="flex shrink-0 flex-col items-start rounded-pieza border-[1.5px] border-control px-3 py-2 text-left hover:border-tinta disabled:opacity-60 sm:w-[calc((100%-1rem)/3)]"
       >
-        <span>{busy ? t.quote.exporting : t.quote.modelButton}</span>
+        <span>{busy ? t.quote.exporting : loaded !== productId ? t.quote.modelLoading : t.quote.modelButton}</span>
         <span className="text-etiqueta text-tinta-tenue">{t.quote.modelHint}</span>
       </button>
       <p className="text-etiqueta text-tinta-suave">{t.quote.modelNote}</p>

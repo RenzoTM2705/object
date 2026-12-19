@@ -163,6 +163,7 @@ export async function exportDesignGlb(
   scene.userData = { object: extras }
 
   try {
+    if (scene.children.length === 0) throw new Error('El modelo no tiene piezas que exportar')
     const result = await new GLTFExporter().parseAsync(scene, { binary: true, onlyVisible: false })
     if (!(result instanceof ArrayBuffer)) throw new Error('El exportador no devolvió un GLB')
     return { buffer: result, meshCount: scene.children.length }
