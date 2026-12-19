@@ -4,6 +4,7 @@ import { Suspense } from 'react'
 import { AgXToneMapping } from 'three'
 import { Poster } from '@/features/configurator/Poster'
 import { useMessages } from '@/i18n/locale'
+import { useConfigurator } from '@/store/configurator'
 import { CameraRig } from './CameraRig'
 import { SceneCapture } from './SceneCapture'
 import { ShoeModel } from './ShoeModel'
@@ -58,11 +59,12 @@ export function Viewer({ onReady }: { onReady?: () => void }) {
 export function ViewerProgress() {
   const t = useMessages()
   const { active, progress } = useProgress()
+  const own = useConfigurator((s) => s.product.origin === 'importado')
   if (!active) return null
   return (
     <Poster>
       <output className="text-etiqueta text-tinta-suave">
-        {t.stage.loading} {Math.round(progress)} %
+        {own ? t.stage.loadingOwn : t.stage.loading} {Math.round(progress)} %
       </output>
     </Poster>
   )

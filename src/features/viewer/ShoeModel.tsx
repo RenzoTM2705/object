@@ -10,6 +10,7 @@ import { configuratorStore, useConfigurator } from '@/store/configurator'
 import { viewStore } from '@/store/view'
 import { anchorBus } from './anchorBus'
 import { modelBus } from './modelBus'
+import { ensureMeshNames, normalizeImportedModel } from './importedModel'
 import { pickAnchor, sampleAnchors, type AnchorCandidates } from './anchors'
 import { partRegistry } from './partRegistry'
 import { applyPartState, createPartMaterial, stepPartMaterial } from './materials'
@@ -67,13 +68,18 @@ export function ShoeModel() {
 
   // Una entrada por malla con su material propio.
   const parts = useMemo<PartMesh[]>(() => {
+    if (product.origin === 'importado') {
+      ensureMeshNames(scene)
+      normalizeImportedModel(scene)
+    }
     const byMesh = new Map(product.parts.flatMap((p) => p.meshNames.map((name) => [name, p.id] as const)))
     const list: PartMesh[] = []
     scene.traverse((object) => {
       if (!(object instanceof Mesh)) return
       const partId = byMesh.get(object.name)
       if (!partId) return
-      const source = (object.userData.sourceMaterial ??= object.material) as MeshStandardMaterial
+      const original: unknown = Array.isArray(object.material) ? object.material[0] : object.material
+      const source = (object.userData.sourceMaterial ??= original) as MeshStandardMaterial
       const material = createPartMaterial(source)
       list.push({ partId, mesh: object, material })
     })
@@ -156,9 +162,9 @@ export function ShoeModel() {
 
   // La exportación GLB lee el modelo cargado.
   useEffect(() => {
-    modelBus.register(scene)
+    modelBus.register(scene, product.id)
     return () => modelBus.register(null)
-  }, [scene])
+  }, [scene, product.id])
 
   useFrame(({ camera, size }) => {
     const selected = configuratorStore.getState().selectedPartId

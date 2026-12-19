@@ -4,12 +4,15 @@ import { zapatillaAlta } from '@/products/zapatilla-alta/definition'
 import { createMemoryRepository, type DesignRepository } from '@/storage/designs'
 import { configuratorStore } from './configurator'
 import { createDesignsStore } from './designs'
+import { activateImport, returnToDemo } from './activeModel'
+import { productFromModel } from '@/domain/product/fromModel'
 
 describe('diseños guardados', () => {
   let repository: DesignRepository
   let store: ReturnType<typeof createDesignsStore>
 
   beforeEach(() => {
+    returnToDemo()
     repository = createMemoryRepository()
     store = createDesignsStore(zapatillaAlta, repository, true)
     configuratorStore.getState().hydrate(createDefaultConfiguration(zapatillaAlta))
@@ -44,5 +47,28 @@ describe('diseños guardados', () => {
     await store.getState().saveCurrent('Uno')
     await store.getState().remove(store.getState().designs[0]!.id)
     expect(store.getState().designs).toHaveLength(0)
+  })
+
+  it('guarda un modelo importado con su archivo y lo vuelve a abrir', async () => {
+    const model = productFromModel([{ name: 'Cuerpo', color: '#888888', metalness: 0, roughness: 0.8 }], 'jarron.glb')
+    activateImport(model, new Blob(['glb'], { type: 'model/gltf-binary' }))
+    configuratorStore.getState().setPartColor('cuerpo', '#5d6342')
+    expect(await store.getState().saveCurrent('Jarrón oliva')).toBe(true)
+
+    returnToDemo()
+    expect(configuratorStore.getState().product.id).toBe('zapatilla-alta')
+    const saved = store.getState().designs[0]!
+    expect(saved.model?.product.name).toBe('Jarron')
+
+    store.getState().open(saved.id)
+    expect(configuratorStore.getState().product.origin).toBe('importado')
+    expect(configuratorStore.getState().configuration.parts.cuerpo?.color).toBe('#5d6342')
+  })
+
+  it('descarta modelos guardados dañados', async () => {
+    const configuration = createDefaultConfiguration(zapatillaAlta)
+    await repository.save({ id: 'x', name: 'Roto', savedAt: 1, configuration, model: { blob: 'no es un blob', product: {} } })
+    await store.getState().refresh()
+    expect(store.getState().designs).toEqual([])
   })
 })

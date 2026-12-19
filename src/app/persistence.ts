@@ -59,12 +59,13 @@ export function bootstrapConfiguration() {
 
 /** Mantiene la URL y el borrador al día con la configuración. Devuelve la baja. */
 export function startPersistenceSync(): () => void {
-  const { product } = configuratorStore.getState()
-  const original = createDefaultConfiguration(product)
   let timer: ReturnType<typeof setTimeout> | undefined
 
   const flush = () => {
-    const { configuration } = configuratorStore.getState()
+    const { product, configuration } = configuratorStore.getState()
+    // Un modelo importado no cabe en un enlace: se quita el parámetro y se conserva el borrador de la demo.
+    if (product.origin === 'importado') return replaceParam(null)
+    const original = createDefaultConfiguration(product)
     const encoded = sameConfiguration(configuration, original) ? null : encodeConfiguration(product, configuration)
     replaceParam(encoded)
     writeDraft(encoded)
@@ -81,11 +82,11 @@ export function startPersistenceSync(): () => void {
   }
 }
 
-/** Enlace absoluto a la configuración actual. */
+/** Enlace absoluto a la configuración actual (sin diseño si el modelo es importado). */
 export function currentShareUrl(): string {
   const { product, configuration } = configuratorStore.getState()
   const url = new URL(window.location.pathname, window.location.origin)
-  if (!sameConfiguration(configuration, createDefaultConfiguration(product))) {
+  if (product.origin !== 'importado' && !sameConfiguration(configuration, createDefaultConfiguration(product))) {
     url.searchParams.set(SHARE_PARAM, encodeConfiguration(product, configuration))
   }
   return url.href

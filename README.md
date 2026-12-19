@@ -15,6 +15,8 @@ Configurador 3D de producto. La primera demostración es **Meridiano**, una zapa
 - **Deshacer, rehacer y restablecer.**
 - **Guardar y compartir**: el enlace de la barra de direcciones siempre reproduce el diseño; «Mis diseños» los guarda en el navegador.
 - **Descargar imágenes** en tres formatos: cuadrada (1080×1080), horizontal (1920×1080) y ficha técnica (1240×1754).
+- **Descargar el modelo 3D (GLB)**: cada pieza es un objeto con su material, listo para Blender o cualquier visor; el archivo se puede volver a abrir en OBJECT para seguir editándolo.
+- **Importar un modelo propio (GLB)**: cada malla pasa a ser una pieza editable; antes de abrirlo se nombran, se agrupan y se elige cuáles editar. Se guarda en «Mis diseños» de este navegador.
 - **Solicitar una cotización de demostración**: formulario validado que no envía ni guarda nada.
 - Interfaz en **español e inglés**, para escritorio, tableta y móvil, y manejable con teclado (también el visor 3D).
 
