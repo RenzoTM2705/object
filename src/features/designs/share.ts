@@ -6,7 +6,11 @@ import { noticeStore } from '@/store/notice'
  * ofrecen; si no, copia al portapapeles.
  */
 export async function shareCurrentDesign(title: string) {
-  const url = currentShareUrl()
+  await shareUrl(currentShareUrl(), title)
+}
+
+/** Hoja nativa en pantallas táctiles que la ofrecen; si no, portapapeles. */
+export async function shareUrl(url: string, title: string) {
   const touch = window.matchMedia('(pointer: coarse)').matches
   if (touch && typeof navigator.share === 'function') {
     try {

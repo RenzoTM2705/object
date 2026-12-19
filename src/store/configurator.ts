@@ -32,6 +32,8 @@ export interface ConfiguratorState {
   rename: (name: string | undefined) => void
   /** Cambia de producto (p. ej. un modelo importado): empieza sin historial. */
   loadProduct: (product: ProductDefinition, configuration?: Configuration) => void
+  /** Sustituye la definición por otra con las mismas piezas (p. ej. renombrada): conserva el diseño y el historial. */
+  replaceProduct: (product: ProductDefinition) => boolean
 }
 
 export function createConfiguratorStore(initialProduct: ProductDefinition) {
@@ -131,6 +133,13 @@ export function createConfiguratorStore(initialProduct: ProductDefinition) {
           selectedPartId: null,
           hoveredPartId: null,
         })
+      },
+      replaceProduct: (next) => {
+        const current = product()
+        const ids = (p: ProductDefinition) => p.parts.map((part) => part.id).join('\n')
+        if (next.id !== current.id || ids(next) !== ids(current)) return false
+        set({ product: next })
+        return true
       },
     }
   })

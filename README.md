@@ -17,6 +17,8 @@ Configurador 3D de producto. La primera demostración es **Meridiano**, una zapa
 - **Descargar imágenes** en tres formatos: cuadrada (1080×1080), horizontal (1920×1080) y ficha técnica (1240×1754).
 - **Descargar el modelo 3D (GLB)**: cada pieza es un objeto con su material, listo para Blender o cualquier visor; el archivo se puede volver a abrir en OBJECT para seguir editándolo.
 - **Importar un modelo propio (GLB)**: cada malla pasa a ser una pieza editable; antes de abrirlo se nombran, se agrupan y se elige cuáles editar. Se guarda en «Mis diseños» de este navegador.
+- **Editar un modelo propio**: renombrar el modelo y sus piezas, o reagruparlas, después de importarlo.
+- **Cuenta con correo y contraseña** (Supabase): «Mis diseños» se guarda en la nube y se ve desde cualquier dispositivo, los diseños del navegador se pueden subir a la cuenta y los modelos propios se comparten por enlace (quien lo abre no necesita cuenta). Sin Supabase configurado, todo funciona como antes, sin cuentas.
 - **Solicitar una cotización de demostración**: formulario validado que no envía ni guarda nada.
 - Interfaz en **español e inglés**, para escritorio, tableta y móvil, y manejable con teclado (también el visor 3D).
 
@@ -45,7 +47,17 @@ pnpm run lint         # oxlint
 pnpm run typecheck    # TypeScript
 pnpm test             # pruebas unitarias (Vitest)
 pnpm run test:e2e     # pruebas e2e: escritorio, móvil y tableta (Playwright, con axe-core)
+pnpm run test:db      # seguridad de la base de datos (pgTAP: RLS, Storage, límites); reinicia la base local
 ```
+
+Las pruebas de cuentas y de base de datos usan un Supabase local (necesita Docker en marcha):
+
+```bash
+pnpm run supabase:start   # Postgres, Auth, Storage y una bandeja de correo de prueba (Mailpit, puerto 54324)
+pnpm run supabase:stop
+```
+
+`pnpm run test:e2e` escribe `.env.e2e.local` (no versionado) con los datos del Supabase local y sirve dos compilaciones: con cuentas en :4173 y sin cuentas en :4174. Ningún correo sale del equipo.
 
 Las pruebas e2e compilan la app y la sirven con la misma política de seguridad de contenido (CSP) que producción. Incluyen auditoría de accesibilidad WCAG 2.2 AA, comprobaciones de seguridad y presupuestos de peso.
 
@@ -68,7 +80,7 @@ La arquitectura y las decisiones técnicas están en [CONTEXT.md](CONTEXT.md); e
 
 Publicado en Vercel con [vercel.json](vercel.json): compilación con pnpm, cabeceras de seguridad (CSP, HSTS, nosniff…) y caché permanente para los archivos con hash. Una prueba unitaria comprueba que esas cabeceras coinciden con las de [security-headers.ts](security-headers.ts), que son las que usan las pruebas e2e.
 
-No hace falta ninguna variable de entorno: la app no tiene backend ni servicios externos.
+Sin variables de entorno la app funciona sin cuentas. Para activarlas hacen falta `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` (ver [.env.example](.env.example)), aplicar las migraciones de [supabase/migrations](supabase/migrations) y añadir el origen de Supabase a `connect-src` en la CSP de [vercel.json](vercel.json).
 
 Para probar un despliegue con las mismas pruebas e2e:
 

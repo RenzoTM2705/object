@@ -85,7 +85,12 @@ E:\Blender\blender.exe -b --factory-startup --python scripts/texturas/generar_re
 La fuente (Meshy, 9,5 MB) no se versiona. `definition.test.ts` comprueba que las mallas del GLB y la definición coinciden.
 
 ## Variables de entorno
-Ninguna en esta fase. Supabase y el servicio de cotización se documentarán aquí al integrarse.
+| Variable | Uso |
+|---|---|
+| `VITE_SUPABASE_URL` | URL del proyecto de Supabase. Sin ella, no hay cuentas. |
+| `VITE_SUPABASE_ANON_KEY` | Clave pública (anon). Segura en el navegador: la protegen las políticas RLS. |
+
+Solo en pruebas (`.env.e2e.local`, generado por `scripts/supabase-env.mjs`): `E2E_SUPABASE_SERVICE_KEY` y `E2E_MAILPIT_URL` del Supabase local. Nunca llevan prefijo `VITE_`, así que no entran en el bundle.
 
 ## Decisiones técnicas
 | Decisión | Motivo | Contexto |
@@ -127,6 +132,15 @@ Ninguna en esta fase. Supabase y el servicio de cotización se documentarán aqu
 | Producto intercambiable en `configuratorStore` (`loadProduct`) y coordinación en `src/store/activeModel.ts` | Abrir modelos propios sin recargar; al volver a la demo se recupera su diseño | Fase 10 |
 | Modelos propios: GLB ≤ 25 MB, sin Draco ni KTX2, una pieza por malla, escalados a ≤ 0,29 × 0,15 m y apoyados en el suelo | Reutilizar cámara, sombra y relieve de la demo sin decodificadores nuevos | Fase 10 |
 | Modelos propios guardados en IndexedDB con su `Blob`; sin enlace compartible | No hay servidor donde alojar el archivo; compartir se hace descargando el GLB | Fase 10 |
+| Editar un modelo importado (`applyModelEdits` en `src/domain/product/editModel.ts`, `renameImport` y `replaceProduct`) solo cambia nombres y grupos, nunca ids ni mallas | El diseño, el historial y la pieza seleccionada siguen siendo válidos; no hace falta migrar nada | Fase 11 |
+| Nombres de pieza obligatorios y distintos (sin distinguir mayúsculas), también al preparar el modelo | Evita piezas indistinguibles en el panel y en Blender | Fase 11 |
+| Cuentas con Supabase Auth (correo y contraseña, confirmación por correo, flujo implícito) | Un solo servicio para login, base de datos y archivos; plan gratuito | Fase 12 |
+| `public.designs` y `public.shares` con RLS por `auth.uid()`; anónimos sin acceso a las tablas | Cada usuario solo ve y toca lo suyo; probado con pgTAP (`supabase/tests`) | Fase 12 |
+| Lectura pública de lo compartido solo mediante `get_shared_design` y `is_shared_model` (security definer) | El visitante ve el diseño compartido y su archivo, nunca el dueño ni lo no compartido | Fase 12 |
+| Bucket privado `modelos`, ruta `{usuario}/{diseño}.glb` comprobada también por CHECK en `designs` | Nadie escribe en la carpeta de otro; un diseño no puede apuntar a un archivo ajeno | Fase 12 |
+| Límite de 50 diseños por usuario con un trigger | El mismo tope que en el navegador, aplicado en el servidor | Fase 12 |
+| supabase-js (≈56 KB gz) y los diálogos de cuenta se cargan a demanda | Solo con sesión guardada, enlace del correo, `?s=` o al abrir «Cuenta»; la interfaz sigue bajo 110 KB | Fase 12 |
+| «Mis diseños» cambia de repositorio con la sesión (`useRepository`); el archivo de un modelo en la nube se descarga al abrirlo | El resto de la app no distingue navegador y cuenta | Fase 12 |
 
 ## Requisitos no funcionales
 Ver `PROJECT_BRIEF.md`. Objetivo de peso del GLB < 3 MB; WebGL 2; `prefers-reduced-motion` respetado.

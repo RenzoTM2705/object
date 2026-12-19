@@ -65,3 +65,10 @@ export const IconDesigns = () => (
     <path d="M13.75 11v5.5M11 13.75h5.5" />
   </svg>
 )
+
+export const IconAccount = () => (
+  <svg {...base}>
+    <circle cx="10" cy="7" r="3.2" />
+    <path d="M3.8 16.5a6.2 6.2 0 0 1 12.4 0" />
+  </svg>
+)

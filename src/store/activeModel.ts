@@ -47,6 +47,17 @@ export function activateImport(model: ModelFileProduct, blob: Blob, configuratio
   return { warnings: normalized !== null && (!normalized.ok || normalized.warnings.length > 0) }
 }
 
+/**
+ * Cambia los nombres y grupos del modelo importado activo. El archivo, el
+ * diseño y su historial se conservan; falla si las piezas no coinciden.
+ */
+export function renameImport(next: ModelFileProduct): boolean {
+  if (!active || !activeUrl || configuratorStore.getState().product.origin !== 'importado') return false
+  if (!configuratorStore.getState().replaceProduct(importedProduct(next, activeUrl))) return false
+  active = { ...active, model: next }
+  return true
+}
+
 /** Vuelve a la zapatilla de la demo con el diseño que tenía. */
 export function returnToDemo(): void {
   if (configuratorStore.getState().product.origin !== 'importado') return

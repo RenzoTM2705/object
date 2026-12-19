@@ -1,23 +1,20 @@
 # CURRENT_TASK.md
 
 ## Objetivo actual
-Fase 10: exportar e importar modelos GLB.
+Fase 12: cuentas con Supabase (correo y contraseña), «Mis diseños» en la nube y compartir modelos propios por enlace.
 
 ## Estado
-- Fase: aprobada, integrada en `main`, subida a GitHub (con todas las ramas de trabajo) y publicada en Vercel.
-- Ramas: `feat/exportar-glb`, `feat/reabrir-glb`, `feat/importar-modelo`.
+- Fase 11: aprobada, integrada en `develop` (local). Sin push ni deploy.
+- Fase 12: aprobada, integrada en `develop` (local). Sin push ni deploy; producción sigue sin cuentas.
 
 ## Trabajo completado
-- [x] Exportar el diseño como GLB editable (verificado en Blender por CLI).
-- [x] Reabrir GLB exportados (paso deshacible) y avisos de error.
-- [x] Producto intercambiable, catálogo compartido, importar modelos propios con «Preparar modelo», guardarlos en «Mis diseños».
-- [x] Pruebas: unitarias de extras, lector GLB, productFromModel y diseños; e2e `e2e/glb.spec.ts` en los 4 proyectos.
+- [x] Tests primero (commit `probar:` antes del código): pgTAP (36), Vitest (auth, errores, configuración, repositorio en la nube, cambio de repositorio) y e2e `cuentas.spec.ts` + `sin-cuentas.spec.ts`.
+- [x] Migración `supabase/migrations/20261219120000_cuentas.sql` (+ reversión en `supabase/rollback/`).
+- [x] Cliente diferido, store de sesión, diálogos «Cuenta» y «Nueva contraseña», diseños en la nube, enlaces `?s=`.
 
-## Próxima acción
-Ninguna. Siguiente fase por decidir con el usuario.
-
-## Bloqueos y decisiones pendientes
-- Ninguno.
+## Pendiente de decisión del usuario
+- Test `designsCloud.test.ts` corregido con aprobación del usuario (compara contenido, no identidad). Unitarias 117/117.
+- Publicar: proyecto de Supabase, claves con /secreto, CSP de producción, nota de privacidad, SMTP (Resend opcional).
 
 ## Última actualización
-- Fecha: 2026-12-18
+- Fecha: 2026-12-19
