@@ -1,7 +1,8 @@
-import { lazy, Suspense, useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { useLocalized, useMessages } from '@/i18n/locale'
 import { configuratorStore, useConfigurator } from '@/store/configurator'
 import { anchorBus } from '@/features/viewer/anchorBus'
+import { orbitBus, type OrbitNudge } from '@/features/viewer/orbitBus'
 import { ViewerBoundary } from '@/features/viewer/ViewerBoundary'
 import { findPart } from './catalog'
 import { Poster } from './Poster'
@@ -18,8 +19,27 @@ const ViewerProgress = lazy(() => loadViewer().then((m) => ({ default: m.ViewerP
  * Escenario: visor 3D y editor flotante unido a la pieza por una línea de
  * cota que sigue a la pieza al girar la cámara.
  */
+/** Teclas del visor: 15° de giro horizontal, 10° vertical, 15 % de zoom. */
+const ORBIT_KEYS: Record<string, OrbitNudge> = {
+  ArrowLeft: { azimuth: -Math.PI / 12 },
+  ArrowRight: { azimuth: Math.PI / 12 },
+  ArrowUp: { polar: Math.PI / 18 },
+  ArrowDown: { polar: -Math.PI / 18 },
+  '+': { zoom: 0.85 },
+  '=': { zoom: 0.85 },
+  '-': { zoom: 1 / 0.85 },
+}
+
+function onViewerKey(e: ReactKeyboardEvent) {
+  const nudge = ORBIT_KEYS[e.key]
+  if (!nudge || e.altKey || e.ctrlKey || e.metaKey) return
+  e.preventDefault()
+  orbitBus.nudge(nudge)
+}
+
 export function Stage() {
   const t = useMessages()
+  const modelName = useConfigurator((s) => s.product.name)
   const L = useLocalized()
   const product = useConfigurator((s) => s.product)
   const selectedId = useConfigurator((s) => s.selectedPartId)
@@ -78,7 +98,13 @@ export function Stage() {
             </Poster>
           }
         >
-          <div className="absolute inset-0 lg:right-[20rem] xl:right-[22rem]">
+          {/* Lienzo 3D con manejo propio de flechas y +/−: role=application deja pasar esas teclas al lector de pantalla. */}
+          {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/no-noninteractive-tabindex */}
+          <div tabIndex={0} role="application"
+            aria-label={t.stage.canvas(modelName)}
+            onKeyDown={onViewerKey}
+            className="absolute inset-0 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-cobalto lg:right-[20rem] xl:right-[22rem]"
+          >
             <Viewer />
           </div>
           <ViewerProgress />

@@ -17,11 +17,12 @@ export function LocaleSwitch() {
           type="button"
           lang={code}
           aria-pressed={locale === code}
-          aria-label={t.locale[code]}
           onClick={() => setLocale(code)}
-          className="px-1.5 py-1 uppercase text-tinta-suave sm:px-2 aria-pressed:text-tinta aria-pressed:underline underline-offset-4 decoration-cobalto decoration-2"
+          className="px-1 py-1 text-tinta-suave min-[360px]:px-1.5 sm:px-2 aria-pressed:text-tinta aria-pressed:underline underline-offset-4 decoration-cobalto decoration-2"
         >
-          {code}
+          {/* Lo visible forma parte del nombre accesible: «ES, Español». */}
+          {code.toUpperCase()}
+          <span className="sr-only">, {t.locale[code]}</span>
         </button>
       ))}
     </fieldset>

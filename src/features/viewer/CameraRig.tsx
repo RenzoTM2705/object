@@ -1,9 +1,10 @@
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useRef } from 'react'
-import { Vector3, type PerspectiveCamera } from 'three'
+import { MathUtils, Spherical, Vector3, type PerspectiveCamera } from 'three'
 import { configuratorStore } from '@/store/configurator'
 import { viewStore } from '@/store/view'
 import { fitDistance, framingDistance, interpolatePose, partPose, viewPose, type OrbitPose, type Vec3 } from './camera'
+import { orbitBus } from './orbitBus'
 import { partRegistry } from './partRegistry'
 
 /** Lo que la cámara usa de OrbitControls (drei lo registra con `makeDefault`). */
@@ -28,7 +29,8 @@ interface Flight {
  * predefinidas o al encuadre de una pieza. Cualquier gesto del usuario
  * interrumpe el vuelo.
  */
-export function CameraRig({ target, minDistance }: { target: Vec3; minDistance: number }) {
+export function CameraRig(props: { target: Vec3; minDistance: number; maxDistance: number; minPolar: number; maxPolar: number }) {
+  const { target, minDistance, maxDistance, minPolar, maxPolar } = props
   const camera = useThree((s) => s.camera) as PerspectiveCamera
   const controls = useThree((s) => s.controls) as unknown as OrbitLike | null
   const { width, height } = useThree((s) => s.size)
@@ -108,6 +110,24 @@ export function CameraRig({ target, minDistance }: { target: Vec3; minDistance: 
     if (f.elapsed >= DURATION) flight.current = null
     invalidate()
   })
+
+  // Teclado: pasos de giro y zoom dentro de los mismos límites que el ratón.
+  useEffect(() => {
+    if (!controls) return
+    const spherical = new Spherical()
+    orbitBus.register(({ azimuth = 0, polar = 0, zoom = 1 }) => {
+      flight.current = null
+      const offset = camera.position.clone().sub(controls.target)
+      spherical.setFromVector3(offset)
+      spherical.theta += azimuth
+      spherical.phi = MathUtils.clamp(spherical.phi - polar, minPolar, maxPolar)
+      spherical.radius = MathUtils.clamp(spherical.radius * zoom, minDistance, maxDistance)
+      camera.position.copy(controls.target).add(offset.setFromSpherical(spherical))
+      controls.update()
+      invalidate()
+    })
+    return () => orbitBus.register(null)
+  }, [camera, controls, invalidate, minDistance, maxDistance, minPolar, maxPolar])
 
   return null
 }

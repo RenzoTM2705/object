@@ -3,7 +3,7 @@ export function SwitchTrack({ on, className = '' }: { on: boolean; className?: s
   return (
     <span
       aria-hidden="true"
-      className={`relative h-4 w-7 shrink-0 rounded-pieza border-[1.5px] border-control transition-colors peer-checked:border-cobalto peer-checked:bg-cobalto ${className}`}
+      className={`relative h-4 w-7 shrink-0 rounded-pieza border-[1.5px] border-control transition-colors peer-checked:border-cobalto peer-checked:bg-cobalto peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cobalto ${className}`}
     >
       <span
         className={[
