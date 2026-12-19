@@ -6,6 +6,7 @@ import { activateImport, getActiveImport } from '@/store/activeModel'
 import { configuratorStore } from '@/store/configurator'
 import { designsStore, localDesigns } from '@/store/designs'
 import { noticeStore } from '@/store/notice'
+import { MAX_GLB_BYTES, readGlb } from '@/features/import/readGlb'
 import { authStore } from './accounts'
 import { SHARED_PARAM } from './cloudSync'
 
@@ -87,8 +88,11 @@ export async function openSharedModel(): Promise<void> {
     if (!product.success || typeof shared.model_path !== 'string') return unavailable()
     noticeStore.getState().show('abriendoModelo')
     const file = await client.storage.from('modelos').download(shared.model_path)
-    if (file.error || !file.data || file.data.size === 0 || file.data.size > 25 * 1024 * 1024) return unavailable()
-    activateImport(product.data, new Blob([file.data], { type: 'model/gltf-binary' }), shared.configuration)
+    if (file.error || !file.data || file.data.size === 0 || file.data.size > MAX_GLB_BYTES) return unavailable()
+    // Lo descargado se comprueba igual que un archivo abierto desde el equipo.
+    const buffer = await file.data.arrayBuffer()
+    if (!readGlb(buffer).ok) return unavailable()
+    activateImport(product.data, new Blob([buffer], { type: 'model/gltf-binary' }), shared.configuration)
     noticeStore.getState().show('modeloImportado', product.data.name)
   } catch {
     noticeStore.getState().show('errorAbrirModelo')
