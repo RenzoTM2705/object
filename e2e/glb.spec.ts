@@ -121,7 +121,7 @@ test('importa un modelo propio, lo guarda y vuelve a la demo', async ({ page }) 
   await designs.getByRole('button', { name: 'Guardar este diseño' }).click()
   await expect(designs.getByText('Lampara, guardado el', { exact: false })).toBeVisible()
   await designs.getByRole('button', { name: 'Volver a Zancada' }).click()
-  await expect(page).toHaveTitle('OBJECT · Configurador de la zapatilla Zancada')
+  await expect(page).toHaveTitle('OBJECT · Zancada')
 
   await page.reload()
   await page.getByRole('button', { name: 'Mis diseños' }).click()
