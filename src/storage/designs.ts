@@ -12,6 +12,8 @@ export interface SavedDesign {
   /** Milisegundos desde época. */
   readonly savedAt: number
   readonly configuration: unknown
+  /** Solo en diseños de un modelo importado: el archivo y su definición (sin validar). */
+  readonly model?: { readonly blob: unknown; readonly product: unknown }
 }
 
 export interface DesignRepository {
