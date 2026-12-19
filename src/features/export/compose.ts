@@ -247,7 +247,7 @@ export function composeExport(
 }
 
 /** Nombre de archivo seguro: modelo, nombre del diseño y formato. */
-export function exportFileName(summary: DesignSummary, format: ExportFormat): string {
+export function exportFileName(summary: DesignSummary, format: string, extension = 'png'): string {
   const slug = (text: string) =>
     text
       .normalize('NFD')
@@ -256,12 +256,17 @@ export function exportFileName(summary: DesignSummary, format: ExportFormat): st
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-+|-+$/g, '')
       .slice(0, 40)
-  return [slug(summary.model), summary.name ? slug(summary.name) : '', format].filter(Boolean).join('-') + '.png'
+  return [slug(summary.model), summary.name ? slug(summary.name) : '', format].filter(Boolean).join('-') + '.' + extension
 }
 
 export async function downloadCanvas(canvas: HTMLCanvasElement, fileName: string) {
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'))
   if (!blob) throw new Error('No se pudo generar la imagen')
+  downloadBlob(blob, fileName)
+}
+
+/** Descarga un archivo generado en el navegador. */
+export function downloadBlob(blob: Blob, fileName: string) {
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
   link.href = url
