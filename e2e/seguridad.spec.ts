@@ -16,7 +16,7 @@ test('sirve las cabeceras de seguridad y la CSP no bloquea nada', async ({ page 
   await expect(page.locator('canvas')).toBeVisible()
   // Recorre lo que más recursos usa: modelo, texturas y exportación.
   await page.waitForTimeout(1500)
-  await page.getByRole('button', { name: /Cotizar|Get a quote/ }).click()
+  await page.getByRole('button', { name: /^(Exportar|Export)$/ }).click()
   const download = page.waitForEvent('download')
   await page.getByRole('button', { name: /Cuadrada|Square/ }).click()
   await download
