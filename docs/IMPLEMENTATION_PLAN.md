@@ -14,7 +14,7 @@ Cada fase se trabaja en su rama, se integra en `develop` con `--no-ff` y **requi
 | 7 Exportación y cotización | `feat/exportacion-cotizacion` | 3 formatos PNG, resumen, cotización demo | Aprobada e integrada |
 | 8 Calidad y optimización | `fix/calidad`, `feat/optimizacion` | QA, accesibilidad, rendimiento | Aprobada e integrada |
 | 9 Documentación y despliegue | `doc/despliegue` | README, Vercel (con autorización) | Hecha y publicada |
-| 10 Exportar e importar GLB | `feat/exportar-glb`, `feat/reabrir-glb`, `feat/importar-modelo` | Exportar el diseño como GLB editable, reabrirlo, importar modelos propios | Pendiente de aprobación |
+| 10 Exportar e importar GLB | `feat/exportar-glb`, `feat/reabrir-glb`, `feat/importar-modelo` | Exportar el diseño como GLB editable, reabrirlo, importar modelos propios | Aprobada y publicada |
 
 ## Spike del modelo 3D (Fase 1)
 

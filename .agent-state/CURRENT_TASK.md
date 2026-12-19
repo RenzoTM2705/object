@@ -4,7 +4,7 @@
 Fase 10: exportar e importar modelos GLB.
 
 ## Estado
-- Fase: terminada, pendiente de aprobación. Integrada en `develop` (no en `main`, sin push ni deploy).
+- Fase: aprobada, integrada en `main`, subida a GitHub (con todas las ramas de trabajo) y publicada en Vercel.
 - Ramas: `feat/exportar-glb`, `feat/reabrir-glb`, `feat/importar-modelo`.
 
 ## Trabajo completado
@@ -14,10 +14,10 @@ Fase 10: exportar e importar modelos GLB.
 - [x] Pruebas: unitarias de extras, lector GLB, productFromModel y diseños; e2e `e2e/glb.spec.ts` en los 4 proyectos.
 
 ## Próxima acción
-Esperar aprobación de la Fase 10; después, con autorización, integrar en `main`, subir y desplegar.
+Ninguna. Siguiente fase por decidir con el usuario.
 
 ## Bloqueos y decisiones pendientes
-- Aprobación de la Fase 10.
+- Ninguno.
 
 ## Última actualización
 - Fecha: 2026-12-18
