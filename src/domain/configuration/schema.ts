@@ -5,7 +5,7 @@ export const CONFIGURATION_SCHEMA_VERSION = 1
 
 export const HEX_COLOR = /^#[0-9a-f]{6}$/
 
-const idSchema = z.string().check(z.minLength(1), z.maxLength(48), z.regex(/^[a-z0-9-]+$/, 'identificador inválido'))
+export const idSchema = z.string().check(z.minLength(1), z.maxLength(48), z.regex(/^[a-z0-9-]+$/, 'identificador inválido'))
 
 export const partStateSchema = z.object({
   materialId: idSchema,

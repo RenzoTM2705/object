@@ -9,6 +9,7 @@ import { reliefUrls } from '@/app/preloadViewerAssets'
 import { configuratorStore, useConfigurator } from '@/store/configurator'
 import { viewStore } from '@/store/view'
 import { anchorBus } from './anchorBus'
+import { modelBus } from './modelBus'
 import { pickAnchor, sampleAnchors, type AnchorCandidates } from './anchors'
 import { partRegistry } from './partRegistry'
 import { applyPartState, createPartMaterial, stepPartMaterial } from './materials'
@@ -152,6 +153,12 @@ export function ShoeModel() {
   }, [parts, product])
 
   useEffect(() => partRegistry.set(anchors), [anchors])
+
+  // La exportación GLB lee el modelo cargado.
+  useEffect(() => {
+    modelBus.register(scene)
+    return () => modelBus.register(null)
+  }, [scene])
 
   useFrame(({ camera, size }) => {
     const selected = configuratorStore.getState().selectedPartId

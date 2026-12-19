@@ -89,6 +89,8 @@ export interface ProductDefinition {
   readonly name: string
   readonly label: LocalizedText
   readonly modelUrl: string
+  /** "importado" si viene de un GLB del usuario; sin valor, un producto del catálogo. */
+  readonly origin?: 'importado'
   readonly groups: readonly PartGroup[]
   readonly parts: readonly PartDefinition[]
   readonly accessories: readonly AccessoryDefinition[]
